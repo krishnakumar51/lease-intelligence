@@ -1,0 +1,23 @@
+{
+ "doc_id": "D04",
+ "url": "https://www.sec.gov/Archives/edgar/data/724910/000072491011000022/lease-4.htm",
+ "filer_cik": "724910",
+ "title": "FOURTH AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "NVE CORPORATION, A MINNESOTA CORPORATION",
+ "landlord": "THE BARBARA C. GAGE REVOCABLE TRUST",
+ "premises": "Bryant Lake Business Center, 11405 Valley View Road, Eden Prairie, Minnesota",
+ "signed_date": "2011-08-02",
+ "effective_date": null,
+ "original_lease_date": "1998-10-01",
+ "amendment_ordinal": 4,
+ "amends": [
+  "lease dated October 1, 1998",
+  "First Amendment to Lease dated September 18, 2002",
+  "Second Amendment to Lease dated December 1, 2003",
+  "Third Amendment to Lease dated December 17, 2007"
+ ],
+ "succession": [],
+ "summary": "This document is a fourth amendment to lease that extends the lease term for an additional five years through December 31, 2020, adjusts annual base rent, and modifies provisions related to operating expenses, management fees, and termination rights."
+}

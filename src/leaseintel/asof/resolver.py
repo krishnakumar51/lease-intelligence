@@ -1,0 +1,181 @@
+"""The heart of the system: deterministic as-of resolution.
+
+No LLM, no I/O. Given the extracted facts of one lease and a date, decide which fact
+was in force. Keeping this pure makes the hardest requirement testable.
+
+Rules (also in DECISIONS.md):
+  1. A fact is *known* on date D only if its document was signed on or before D.
+  2. A fact is *in force* on D if effective_from <= D <= effective_to (open ends allowed).
+  3. For single-valued facts the latest effective_from wins; ties go to the later-signed doc.
+  4. If the top candidates tie on both and disagree on value, the answer is `conflicting`,
+     unless they all come from one document: then its clearest mention is used (quote names
+     the unit or label, then earliest position) and a note says so.
+  5. Multi-valued facts (options, termination rights...) return every applicable fact.
+  6. Expiration and commencement dates never end by themselves, so an older one is never revived.
+     Only a later one replaces them. A new expiration counts from its document's signing date.
+     After the latest expiration it is still the answer, with a note that the term has passed.
+  7. Facts from non-authoritative documents (cover pages) count only if no lease or amendment
+     states that fact type, and never for rent. A rent of 0 (abatement) is never a rent.
+  8. A delete or replace_all fact ends every fact of its type from EARLIER documents of the lease,
+     from its effective date. A delete is never itself an answer. Cover pages remove nothing.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+from datetime import date
+
+from leaseintel.domain.models import (
+    MULTI_VALUED,
+    NEVER_SELF_EXPIRING,
+    Fact,
+    FactAction,
+    FactType,
+    coerce_date,
+)
+
+
+@dataclass
+class Resolution:
+    status: str  # answered | not_found | conflicting
+    facts: list[Fact] = field(default_factory=list)  # chosen fact(s)
+    alternatives: list[Fact] = field(default_factory=list)  # conflicting candidates
+    notes: list[str] = field(default_factory=list)
+
+
+# Words showing that a quote says what its value is. Compared with whitespace removed, because
+# badly converted filings split words ("squar e feet").
+_LABELS: dict[FactType, tuple[str, ...]] = {
+    FactType.PREMISES_AREA_SQFT: ("squarefeet", "squarefoot", "rentable"),
+    FactType.MONTHLY_BASE_RENT: ("rent",),
+    FactType.SECURITY_DEPOSIT: ("deposit",),
+    FactType.TENANT_SHARE_PCT: ("share", "percent", "%"),
+    FactType.PARKING_SPACES: ("parking",),
+    FactType.IMPROVEMENT_ALLOWANCE: ("allowance",),
+    FactType.COMMENCEMENT_DATE: ("commenc",),
+    FactType.EXPIRATION_DATE: ("expir",),
+}
+
+
+def _clarity(fact: Fact) -> tuple[bool, int]:
+    """Sort key within one document: labelled quotes first, then the earliest one."""
+    quote = "".join(fact.span.quote.split()).lower()
+    labelled = any(word in quote for word in _LABELS.get(fact.type, ()))
+    return (not labelled, fact.span.char_start)
+
+
+def _starts(fact: Fact) -> date | None:
+    # An extension fixes the new expiration once signed, even if the added term begins later.
+    if fact.type == FactType.EXPIRATION_DATE and fact.signed_date is not None:
+        return fact.signed_date
+    return fact.effective_from
+
+
+def _in_force(fact: Fact, as_of: date) -> bool:
+    if fact.signed_date is not None and fact.signed_date > as_of:
+        return False
+    starts = _starts(fact)
+    if starts is not None and starts > as_of:
+        return False
+    if fact.type in NEVER_SELF_EXPIRING:
+        return True
+    return not (fact.effective_to is not None and fact.effective_to < as_of)
+
+
+def _rank(fact: Fact) -> tuple[date, date]:
+    return (_starts(fact) or date.min, fact.signed_date or date.min)
+
+
+def _document_date(fact: Fact) -> date:
+    return fact.signed_date or fact.effective_from or date.min
+
+
+def _apply_removals(facts: list[Fact], fact_type: FactType) -> tuple[list[Fact], list[str]]:
+    """The terms still standing among facts in force, and a note for each removing document."""
+    removals = [f for f in facts if f.action != FactAction.ADD and f.authoritative]
+    live = [
+        f
+        for f in facts
+        if f.action != FactAction.DELETE
+        and not any(
+            r.doc_id != f.doc_id and _document_date(f) < _document_date(r) for r in removals
+        )
+    ]
+    label = fact_type.value.replace("_", " ")
+    notes = [
+        f"{r.doc_id} removed earlier {label} terms as of {r.effective_from or _document_date(r)}."
+        for r in sorted(removals, key=_rank)
+    ]
+    return live, list(dict.fromkeys(notes))
+
+
+def _eligible(facts: Iterable[Fact], fact_type: FactType) -> list[Fact]:
+    """Facts allowed to answer at all, judged over the whole lease rather than one date."""
+    pool = [f for f in facts if f.type == fact_type]
+    if fact_type == FactType.MONTHLY_BASE_RENT:
+        return [f for f in pool if f.authoritative and float(f.value) != 0]
+    return [f for f in pool if f.authoritative] or pool
+
+
+def _same_value(a: Fact, b: Fact) -> bool:
+    if isinstance(a.value, (int, float)) and isinstance(b.value, (int, float)):
+        return abs(float(a.value) - float(b.value)) < 0.005
+    return str(a.value).strip().lower() == str(b.value).strip().lower()
+
+
+def resolve(facts: Iterable[Fact], fact_type: FactType, as_of: date) -> Resolution:
+    candidates = [f for f in _eligible(facts, fact_type) if _in_force(f, as_of)]
+    if not candidates:
+        return Resolution(status="not_found")
+
+    if fact_type in MULTI_VALUED:
+        live, notes = _apply_removals(candidates, fact_type)
+        status = "answered" if live else "not_found"
+        return Resolution(status=status, facts=sorted(live, key=_rank), notes=notes)
+
+    top_rank = max(_rank(f) for f in candidates)
+    top = [f for f in candidates if _rank(f) == top_rank]
+    winner = top[0]
+    notes: list[str] = []
+
+    disagree = any(not _same_value(winner, other) for other in top[1:])
+    if disagree and len({f.doc_id for f in top}) == 1:
+        winner = min(top, key=_clarity)
+        notes.append("document states more than one value; used the clearest mention")
+    elif disagree:
+        return Resolution(
+            status="conflicting",
+            facts=[],
+            alternatives=top,
+            notes=[
+                "Documents of equal standing give different values: "
+                + "; ".join(f"{f.doc_id}={f.value}" for f in top)
+            ],
+        )
+
+    if fact_type == FactType.EXPIRATION_DATE:
+        expires = coerce_date(winner.value)
+        if expires is not None and expires < as_of:
+            notes.append(
+                f"The lease term has passed: it expired on {expires.isoformat()}, "
+                "the latest expiration the documents state."
+            )
+
+    if winner.effective_inferred and fact_type != FactType.EXPIRATION_DATE:
+        notes.append(
+            f"Effective date of this value was not stated in {winner.doc_id}; "
+            "the document's own date was used."
+        )
+    superseded = [
+        f
+        for f in candidates
+        if f is not winner and _rank(f) < top_rank and not _same_value(f, winner)
+    ]
+    if superseded:
+        notes.append(
+            "Supersedes earlier value(s) from "
+            + ", ".join(sorted({f.doc_id for f in superseded}))
+            + "."
+        )
+    return Resolution(status="answered", facts=[winner], notes=notes)

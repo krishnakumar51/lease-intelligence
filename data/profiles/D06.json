@@ -1,0 +1,25 @@
+{
+ "doc_id": "D06",
+ "url": "https://www.sec.gov/Archives/edgar/data/882508/000110465902005849/j5930_ex10d25.htm",
+ "filer_cik": "882508",
+ "title": "FIRST AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "QuickLogic Corporation",
+ "landlord": "Orchard Moffett Investors",
+ "premises": "1277 Orleans Drive, City of Sunnyvale, California",
+ "signed_date": "2002-07-31",
+ "effective_date": null,
+ "original_lease_date": "1996-06-17",
+ "amendment_ordinal": 1,
+ "amends": [
+  "Lease dated June 17, 1996"
+ ],
+ "succession": [
+  {
+   "old": "Kairos, LLC and Orchard Moffett Investors, a California general partnership",
+   "new": "Orchard Moffett Investors, a California general partnership"
+  }
+ ],
+ "summary": "This document is the first amendment to extend the lease term through March 31, 2009, adjust base monthly rent, outline rental abatement terms for sublease space, and provide for HVAC replacement."
+}

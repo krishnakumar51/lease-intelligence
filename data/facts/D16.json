@@ -1,0 +1,62 @@
+[
+ {
+  "id": "D16-e9ebbf9d9f",
+  "doc_id": "D16",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "Lundy Associates, LLC",
+  "unit": null,
+  "effective_from": "2020-09-23",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-09-23",
+  "span": {
+   "doc_id": "D16",
+   "quote": "Lundy Associates, LLC a California limited liability company (Lessor)",
+   "char_start": 227,
+   "char_end": 296,
+   "location": "2, char 227"
+  },
+  "note": null
+ },
+ {
+  "id": "D16-7d38b2bfa3",
+  "doc_id": "D16",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "QuickLogic Corporation",
+  "unit": null,
+  "effective_from": "2020-09-23",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-09-23",
+  "span": {
+   "doc_id": "D16",
+   "quote": "QuickLogic Corporation, a Delaware corporation (Lessee)",
+   "char_start": 301,
+   "char_end": 356,
+   "location": "2, char 301"
+  },
+  "note": null
+ },
+ {
+  "id": "D16-705406f2c5",
+  "doc_id": "D16",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "2220 Lundy Avenue, San Jose, California, 95131",
+  "unit": null,
+  "effective_from": "2020-09-23",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-09-23",
+  "span": {
+   "doc_id": "D16",
+   "quote": "premises commonly known as 2220 Lundy Avenue, San Jose, California, 95131",
+   "char_start": 636,
+   "char_end": 709,
+   "location": "2, char 636"
+  },
+  "note": null
+ }
+]

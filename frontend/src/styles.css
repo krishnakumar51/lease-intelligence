@@ -1,0 +1,27 @@
+:root { font-family: system-ui, sans-serif; color: #1c2024; background: #f5f6f8; }
+body { margin: 0; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { margin-bottom: 4px; }
+.panel { background: #fff; border: 1px solid #dde1e6; border-radius: 10px; padding: 16px; margin: 16px 0; display: grid; gap: 12px; }
+label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+textarea, input, select { font: inherit; padding: 8px; border: 1px solid #c3c9d0; border-radius: 6px; }
+button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid #2457d6; background: #2457d6; color: #fff; cursor: pointer; justify-self: start; }
+button:disabled { opacity: 0.6; cursor: wait; }
+button.link { background: none; border: none; color: #2457d6; padding: 0; text-decoration: underline; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.muted { color: #5c6670; font-size: 14px; }
+.error { color: #b42318; }
+.badge { padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.badge.answered { background: #dcf5e4; color: #146c2e; }
+.badge.not_found { background: #eceff3; color: #3d4752; }
+.badge.conflicting { background: #fde7c8; color: #8a4b00; }
+.answer { font-size: 18px; margin: 0; }
+.values, .viewer pre { background: #f1f3f6; padding: 10px; border-radius: 6px; overflow: auto; white-space: pre-wrap; margin: 0; }
+.citations { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 3px solid #c3c9d0; color: #3d4752; font-size: 14px; }
+mark { background: #ffe58f; }
+.timeline { list-style: none; padding: 0; display: grid; gap: 14px; margin: 0; }
+.timeline li { border-left: 3px solid #2457d6; padding-left: 12px; }
+.tag { background: #eef2ff; color: #2457d6; padding: 1px 8px; border-radius: 4px; font-size: 12px; text-transform: capitalize; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #e6e9ed; }

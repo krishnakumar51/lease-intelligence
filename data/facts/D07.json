@@ -1,0 +1,104 @@
+[
+ {
+  "id": "D07-8d836c5448",
+  "doc_id": "D07",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 62781.0,
+  "unit": "USD/month",
+  "effective_from": "2016-01-01",
+  "effective_to": "2016-12-31",
+  "effective_inferred": false,
+  "signed_date": "2014-04-02",
+  "span": {
+   "doc_id": "D07",
+   "quote": "January 1, 2016 through December 31, 2016 | $ | 62,781.00",
+   "char_start": 2892,
+   "char_end": 2949,
+   "location": "3., char 2892"
+  },
+  "note": null
+ },
+ {
+  "id": "D07-de1441ad6f",
+  "doc_id": "D07",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 64664.0,
+  "unit": "USD/month",
+  "effective_from": "2017-01-01",
+  "effective_to": "2017-12-31",
+  "effective_inferred": false,
+  "signed_date": "2014-04-02",
+  "span": {
+   "doc_id": "D07",
+   "quote": "January 1, 2017 through December 31, 2017 | $ | 64,664.00",
+   "char_start": 2950,
+   "char_end": 3007,
+   "location": "3., char 2950"
+  },
+  "note": null
+ },
+ {
+  "id": "D07-7d3aabc87e",
+  "doc_id": "D07",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 66604.0,
+  "unit": "USD/month",
+  "effective_from": "2018-01-01",
+  "effective_to": "2018-12-31",
+  "effective_inferred": false,
+  "signed_date": "2014-04-02",
+  "span": {
+   "doc_id": "D07",
+   "quote": "January 1, 2018 through December 31, 2018 | $ | 66,604.00",
+   "char_start": 3008,
+   "char_end": 3065,
+   "location": "3., char 3008"
+  },
+  "note": null
+ },
+ {
+  "id": "D07-c483f3ab3b",
+  "doc_id": "D07",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2018-12-31",
+  "unit": null,
+  "effective_from": "2016-01-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2014-04-02",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D07",
+   "quote": "The Term of the Lease shall expire on December 31, 2018 (the Expiration Date).",
+   "char_start": 2580,
+   "char_end": 2660,
+   "location": "2., char 2580"
+  },
+  "note": null
+ },
+ {
+  "id": "D07-e1507bb52b",
+  "doc_id": "D07",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 42624.0,
+  "unit": "sq ft",
+  "effective_from": "2014-04-02",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2014-04-02",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D07",
+   "quote": "with respect to that certain premises consisting of approximately 42,624 square feet of office space located within that certain\nbuilding commonly known as 1277 Orleans Drive in Sunnyvale, California (the Premises).",
+   "char_start": 1266,
+   "char_end": 1483,
+   "location": "2, char 1266"
+  },
+  "note": null
+ }
+]

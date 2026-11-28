@@ -1,0 +1,47 @@
+{
+ "doc_id": "D21",
+ "url": "https://www.sec.gov/Archives/edgar/data/882508/000088250815000035/a1042fifthamendmenttolease.htm",
+ "filer_cik": "882508",
+ "title": "FIFTH AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "QuickLogic Corporation",
+ "landlord": "NETAPP, INC.",
+ "premises": "1277 Orleans Drive in Sunnyvale, California",
+ "signed_date": "2015-05-22",
+ "effective_date": "2015-07-01",
+ "original_lease_date": "1996-06-17",
+ "amendment_ordinal": 5,
+ "amends": [
+  "Lease dated June 17, 1996",
+  "First Addendum to Lease date June 17, 1996",
+  "Acceptance Agreement dated December 10, 1996",
+  "First Amendment to Lease dated July 31, 2002",
+  "Second Amendment to Lease dated September 25, 2008",
+  "Third Amendment to Lease dated July 16, 2012",
+  "Fourth Amendment to Lease dated April 2, 2014"
+ ],
+ "succession": [
+  {
+   "old": "Network Appliance, Inc.",
+   "new": "NETAPP, INC."
+  },
+  {
+   "old": "Orleans Properties, LLC",
+   "new": "Network Appliance, Inc."
+  },
+  {
+   "old": "Westcore OP Orleans, LP",
+   "new": "Orleans Properties, LLC"
+  },
+  {
+   "old": "Orchard Moffett Investors",
+   "new": "Westcore OP Orleans, LP"
+  },
+  {
+   "old": "Kairos, LLC",
+   "new": "Orchard Moffett Investors"
+  }
+ ],
+ "summary": "This document is a fifth amendment to lease which reduces the square footage of the premises, adjusts the base monthly rent, and updates tenant's share and parking allocation."
+}

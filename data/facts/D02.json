@@ -1,0 +1,522 @@
+[
+ {
+  "id": "D02-5344db8efe",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "QuickLogic Corporation",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "QuickLogic\n\nCorporation,\n\na\n\nDelaware\n\ncorporation,\n\nwhich\n\nis\n\ndoing business\n\nin\n\nCalifornia\n\nas\n\nDelaware\n\nQuicklogic\n\nCorporation\n\n(\"lessee\")",
+   "char_start": 351,
+   "char_end": 496,
+   "location": "2019, char 351"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-b2028a302b",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "2220 Lundy Avenue, San Jose, California",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "2220\n\nLundy\n\nAvenue,\nSan\n\nJose,\n\nCalifornia\n\n(\"Premises\").",
+   "char_start": 784,
+   "char_end": 842,
+   "location": "2019, char 784"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-7c125d1dc2",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 24164.0,
+  "unit": "sq ft",
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "Approxirna\n\ntely\n\n24,164\n\nsquar\ne\n\nfeet\n\nof\n\na\n\n35,549\n\ns\nq\nu\nr\na\n\ne\n\n-\n\nf\n\noo\n\nt\n\nbuilding\n\n.",
+   "char_start": 1017,
+   "char_end": 1111,
+   "location": "2220, char 1017"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-b7d69f9163",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "commencement_date",
+  "value": "2019-04-15",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "comm  e ncing\nApril\n\n15\n,\n2019\n\n(\"CommencementDate\")",
+   "char_start": 1909,
+   "char_end": 1961,
+   "location": "1.3, char 1909"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-72bb09f4b1",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2024-04-14",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "and ending\nApril\n\n14\n,\n2024\n\n('Expiration Date\").",
+   "char_start": 1962,
+   "char_end": 2011,
+   "location": "2019, char 1962"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-f97913015f",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 31413.3,
+  "unit": "USD/month",
+  "effective_from": "2019-04-15",
+  "effective_to": "2024-04-14",
+  "effective_inferred": false,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "$31 , 413. 30 per month (\"Base Rent\"), payable on the fifteenth (15th ) day of eac h month comme ncing\n\nApril\n\n15\n,\n2019\n .",
+   "char_start": 2276,
+   "char_end": 2399,
+   "location": "1.5, char 2276"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-185476a108",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "tenant_share_pct",
+  "value": 68.0,
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "Sixty-eight\n\npercent\n\n(\n\n68\n%)\n(\"Lessee's Share'l",
+   "char_start": 2653,
+   "char_end": 2702,
+   "location": "1.6, char 2653"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-944838df4c",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "security_deposit",
+  "value": 112441.41,
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "$112 , 4 41 . 41 (\"Security Deposit\").",
+   "char_start": 3142,
+   "char_end": 3180,
+   "location": "2019, char 3142"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-c0c5d9b14e",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "Lundy Associates, LLC",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "Lessor:\n\nLundy Associates, LLC",
+   "char_start": 171727,
+   "char_end": 171757,
+   "location": "58., char 171727"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-dccb6294bb",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "QuickLogic Corporation, a Delaware corporation, which is doing business in California as Delaware Quicklogic Corporation",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "Lessee: | Qui c kL o g i c Corporation, a Delaware corporation, which is doi ng business in Ca l i f or ni a as Delaware Ouicklogic Corporation",
+   "char_start": 151453,
+   "char_end": 151596,
+   "location": "2019, char 151453"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-8f113f6798",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "LUNDY ASSOCIATES , LLC, a California limited liability company",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "THIS ADDENDUM\n(\"Addendum\")\nis made by and between LUNDY ASSOCIATES , LLC, a California limited liability company\n(\"Lessor\")",
+   "char_start": 158298,
+   "char_end": 158421,
+   "location": "11, char 158298"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-de82a24129",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "QUICKLOGIC CORPORATION, a Delaware corporation",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "and QUICKLOGIC CORPORATION, a Delaware corporation\n(\"Lessee\")",
+   "char_start": 158423,
+   "char_end": 158484,
+   "location": "11, char 158423"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-67938af5ae",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "2220 Lundy Avenue, San Jose, Santa Clara County, California",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "the Premises located at 2220 Lundy Avenue, San Jose,  Santa Clara County, California.",
+   "char_start": 158648,
+   "char_end": 158733,
+   "location": "11, char 158648"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-e980535444",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 31413.2,
+  "unit": "USD/month",
+  "effective_from": "2019-04-15",
+  "effective_to": "2020-04-14",
+  "effective_inferred": false,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "4/15/19 to 4/14/20 | $31,413.20",
+   "char_start": 159463,
+   "char_end": 159494,
+   "location": "50., char 159463"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-3e494ca2f2",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 32379.76,
+  "unit": "USD/month",
+  "effective_from": "2020-04-15",
+  "effective_to": "2021-04-14",
+  "effective_inferred": false,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "4/15/20 to 4/14/21 | $32,379.76",
+   "char_start": 159495,
+   "char_end": 159526,
+   "location": "50., char 159495"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-5e6bc9b6b7",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 33351.15,
+  "unit": "USD/month",
+  "effective_from": "2021-04-15",
+  "effective_to": "2022-04-14",
+  "effective_inferred": false,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "4/15/21 to 4/14/22 | $33,351.15",
+   "char_start": 159527,
+   "char_end": 159558,
+   "location": "50., char 159527"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-cc5834f464",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 34351.69,
+  "unit": "USD/month",
+  "effective_from": "2022-04-15",
+  "effective_to": "2023-04-14",
+  "effective_inferred": false,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "4/15/22 to 4/14/23 | $34,351.69",
+   "char_start": 159559,
+   "char_end": 159590,
+   "location": "50., char 159559"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-4c38edac7b",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 35382.24,
+  "unit": "USD/month",
+  "effective_from": "2023-04-15",
+  "effective_to": "2024-04-14",
+  "effective_inferred": false,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "4/15/23 to 4/14/24 | $35,382.24",
+   "char_start": 159591,
+   "char_end": 159622,
+   "location": "50., char 159591"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-7506c0b819",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "renewal_option",
+  "value": "In ordl!!!r to exercise an option to extend, Lessee mustgtve written notice of such election to lessor and Lessor must receive the same at least --'9 _ but not more than 12 months prior to the date that the option period would commence",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "In ordl!!!r to exercise an option\nto\nextend, Lessee mustgtve written notice of such election to\nlessor\nand Lessor must receive\nthe\nsame at least --'9 _\n\nbut not  more\n\nthan\n\n12\nmonths prior to  the  date that the option  period would  commence",
+   "char_start": 151982,
+   "char_end": 152225,
+   "location": "3, char 151982"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-65d6a7014e",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "improvement_allowance",
+  "value": 24164.0,
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "Lessee shall be entitled to a one-time tenant improvement allowance (the \"Tenant Improvement Allowance\") in the amount ofup to Twenty-Four Thousand One Hundred Sixty-Four and 00/100 Dollars ($24,164.00) (based on$ 1.00 per square foot in the Premises)",
+   "char_start": 167100,
+   "char_end": 167351,
+   "location": "56., char 167100"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-190ba9ed9a",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "renewal_option",
+  "value": "Lessee shall be granted one (1) option to extend the lease for an additional three (3) years, in accordance with the terms and conditions of that certain AIRCR Option To Extend - Standard Lease Addendum attached to the Lease Form.",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "Lessee shall be granted one (1) option to extend the lease for an additional three (3) years, in accordance with the terms and conditions of that certain AIRCR Option To Extend - Standard Lease Addendum attached to the Lease Form.",
+   "char_start": 172141,
+   "char_end": 172371,
+   "location": "59., char 172141"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-64e12324d3",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "QUICKLOGIC CORPORATION",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "Lessee:\nQUICKLOGIC\n\nCORPORATION,\n\na Delaware corporation, doing business as Delaware Quicklogic Corporation",
+   "char_start": 180295,
+   "char_end": 180402,
+   "location": "70., char 180295"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-8945e54027",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "2220 Lundy Avenue, San Jose, CA",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "2220\n\nLundy\n\nAvenue\nSan  Jose, CA",
+   "char_start": 195030,
+   "char_end": 195063,
+   "location": "1, char 195030"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-761fb11b43",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 24161.0,
+  "unit": "sq ft",
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "Approx. 24,16-1\n\nRSF",
+   "char_start": 195064,
+   "char_end": 195084,
+   "location": "2220, char 195064"
+  },
+  "note": "Area stated as Approx. 24,161 RSF including Tenant's pro rata share of electrical room."
+ },
+ {
+  "id": "D02-21deb4cd51",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "Lundy Associates, LLC",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "Lundy Asso\nciates,\n\nLLC",
+   "char_start": 214378,
+   "char_end": 214401,
+   "location": "2220, char 214378"
+  },
+  "note": null
+ },
+ {
+  "id": "D02-03fdf83cd4",
+  "doc_id": "D02",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "2220 Lundy Ave., San Jose, CA",
+  "unit": null,
+  "effective_from": "2019-02-13",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2019-02-13",
+  "span": {
+   "doc_id": "D02",
+   "quote": "2220  Lundy\n\nAve.,  San  Jose,\n\nCA",
+   "char_start": 213298,
+   "char_end": 213332,
+   "location": "article\n\nor, char 213298"
+  },
+  "note": null
+ }
+]

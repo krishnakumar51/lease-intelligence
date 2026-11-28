@@ -1,0 +1,9 @@
+{
+  "doc_id": "D05",
+  "url": "https://www.sec.gov/Archives/edgar/data/724910/000072491004000005/a-2lease.txt",
+  "sha256": "9433f2437f9899be45a5f32f13ddc5ab379c0ce02ba47a2e34c41493f62fc0f3",
+  "raw_file": "D05.txt",
+  "fetched_at": "2026-11-28T07:11:17.308148+00:00",
+  "cleaner_version": "1",
+  "chars": 12406
+}

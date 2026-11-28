@@ -1,0 +1,22 @@
+{
+ "doc_id": "D11",
+ "url": "https://www.sec.gov/Archives/edgar/data/882508/000143774925009211/ex_784691.htm",
+ "filer_cik": "882508",
+ "title": "THIRD AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "QUICKLOGIC CORPORATION, a Delaware corporation",
+ "landlord": "LUNDY ASSOCIATES, LLC, a California limited liability company",
+ "premises": "2220 Lundy Ave., San Jose, California",
+ "signed_date": "2023-10-24",
+ "effective_date": null,
+ "original_lease_date": "2019-02-13",
+ "amendment_ordinal": 3,
+ "amends": [
+  "AIR Standard Industrial/Commercial Multi-Tenant Lease -NET and Addendum dated as of February 13, 2019",
+  "First Amendment to Lease dated September 23, 2020",
+  "Second Amendment to Lease dated June 24, 2021"
+ ],
+ "succession": [],
+ "summary": "This third amendment to lease extends the lease term for an additional three years, adjusts base rent and abatement periods, addresses unpermitted work and remedial work requirements, and modifies provisions related to security deposits, options to extend, and bonus rent."
+}

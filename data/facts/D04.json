@@ -1,0 +1,166 @@
+[
+ {
+  "id": "D04-8f7e05f665",
+  "doc_id": "D04",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 13422.46,
+  "unit": "USD/month",
+  "effective_from": "2016-01-01",
+  "effective_to": "2016-12-31",
+  "effective_inferred": false,
+  "signed_date": "2011-08-02",
+  "span": {
+   "doc_id": "D04",
+   "quote": "01/01/16-12/31/16 | $161,069.48 | $13,422.46",
+   "char_start": 1497,
+   "char_end": 1541,
+   "location": "3., char 1497"
+  },
+  "note": null
+ },
+ {
+  "id": "D04-ee3195c166",
+  "doc_id": "D04",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 13760.69,
+  "unit": "USD/month",
+  "effective_from": "2017-01-01",
+  "effective_to": "2017-12-31",
+  "effective_inferred": false,
+  "signed_date": "2011-08-02",
+  "span": {
+   "doc_id": "D04",
+   "quote": "01/01/17-12/31/17 | $165,128.26 | $13,760.69",
+   "char_start": 1542,
+   "char_end": 1586,
+   "location": "3., char 1542"
+  },
+  "note": null
+ },
+ {
+  "id": "D04-9e4d12057b",
+  "doc_id": "D04",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 14098.92,
+  "unit": "USD/month",
+  "effective_from": "2018-01-01",
+  "effective_to": "2018-12-31",
+  "effective_inferred": false,
+  "signed_date": "2011-08-02",
+  "span": {
+   "doc_id": "D04",
+   "quote": "01/01/18-12/31/18 | $169,187.04 | $14,098.92",
+   "char_start": 1587,
+   "char_end": 1631,
+   "location": "3., char 1587"
+  },
+  "note": null
+ },
+ {
+  "id": "D04-97d6b07b60",
+  "doc_id": "D04",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 14454.95,
+  "unit": "USD/month",
+  "effective_from": "2019-01-01",
+  "effective_to": "2019-12-31",
+  "effective_inferred": false,
+  "signed_date": "2011-08-02",
+  "span": {
+   "doc_id": "D04",
+   "quote": "01/01/19-12/31/19 | $173,459.44 | $14,454.95",
+   "char_start": 1632,
+   "char_end": 1676,
+   "location": "3., char 1632"
+  },
+  "note": null
+ },
+ {
+  "id": "D04-4bd0329aae",
+  "doc_id": "D04",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 14810.99,
+  "unit": "USD/month",
+  "effective_from": "2020-01-01",
+  "effective_to": "2020-12-31",
+  "effective_inferred": false,
+  "signed_date": "2011-08-02",
+  "span": {
+   "doc_id": "D04",
+   "quote": "01/01/20-12/31/20 | $177,731.84 | $14,810.99",
+   "char_start": 1677,
+   "char_end": 1721,
+   "location": "3., char 1677"
+  },
+  "note": null
+ },
+ {
+  "id": "D04-f4fd3925e6",
+  "doc_id": "D04",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2020-12-31",
+  "unit": null,
+  "effective_from": "2016-01-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2011-08-02",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D04",
+   "quote": "The Term of the Lease is hereby extended, pursuant to\nall of the terms and conditions of the Lease as amended, for an additional\nperiod of five (5) years, commencing on January 1, 2016 and ending December 31, 2020 (the \nSecond Extended Term\n)",
+   "char_start": 1070,
+   "char_end": 1314,
+   "location": "2., char 1070"
+  },
+  "note": null
+ },
+ {
+  "id": "D04-ae20dfa25d",
+  "doc_id": "D04",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 21362.0,
+  "unit": "sq ft",
+  "effective_from": "2011-08-02",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2011-08-02",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D04",
+   "quote": "relating to approximately 21,362 square feet of space (the  Premises ) located in Bryant Lake Business Center, 11405 Valley View Road, Eden Prairie, Minnesota.",
+   "char_start": 541,
+   "char_end": 702,
+   "location": "2, char 541"
+  },
+  "note": null
+ },
+ {
+  "id": "D04-ba92028aa7",
+  "doc_id": "D04",
+  "lease_id": "",
+  "type": "termination_right",
+  "value": "As of the date of this Fourth Amendment to Lease, Paragraph 6 of the Third Amendment to Lease is hereby deleted in its entirety and is of no further force or effect.",
+  "unit": null,
+  "effective_from": "2011-08-02",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2011-08-02",
+  "authoritative": true,
+  "action": "delete",
+  "span": {
+   "doc_id": "D04",
+   "quote": "As of the date of this Fourth Amendment to Lease, Paragraph 6 of the Third Amendment to Lease is hereby deleted in its entirety and is of no further force or effect.",
+   "char_start": 3289,
+   "char_end": 3454,
+   "location": "6., char 3289"
+  },
+  "note": null
+ }
+]

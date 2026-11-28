@@ -1,0 +1,206 @@
+[
+ {
+  "id": "D01-ce538aab32",
+  "doc_id": "D01",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "Bryant Lake Business Center, 11409 Valley View Road, Eden Prairie, Minnesota",
+  "unit": null,
+  "effective_from": "2021-01-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D01",
+   "quote": "located in Bryant Lake Business Center, 11409 Valley View Road, Eden Prairie, Minnesota.",
+   "char_start": 686,
+   "char_end": 774,
+   "location": "2, char 686"
+  },
+  "note": null
+ },
+ {
+  "id": "D01-bf74692319",
+  "doc_id": "D01",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 14241.33,
+  "unit": "USD/month",
+  "effective_from": "2021-01-01",
+  "effective_to": "2021-12-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D01",
+   "quote": "01/01/21-12/31/21 | $170,896.00 | $14,241.33",
+   "char_start": 1676,
+   "char_end": 1720,
+   "location": "4., char 1676"
+  },
+  "note": null
+ },
+ {
+  "id": "D01-685e800016",
+  "doc_id": "D01",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 14526.16,
+  "unit": "USD/month",
+  "effective_from": "2022-01-01",
+  "effective_to": "2022-12-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D01",
+   "quote": "01/01/22-12/31/22 | $174,313.92 | $14,526.16",
+   "char_start": 1721,
+   "char_end": 1765,
+   "location": "4., char 1721"
+  },
+  "note": null
+ },
+ {
+  "id": "D01-bd5633adc8",
+  "doc_id": "D01",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 14810.99,
+  "unit": "USD/month",
+  "effective_from": "2023-01-01",
+  "effective_to": "2023-12-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D01",
+   "quote": "01/01/23-12/31/23 | $177,731.84 | $14,810.99",
+   "char_start": 1766,
+   "char_end": 1810,
+   "location": "4., char 1766"
+  },
+  "note": null
+ },
+ {
+  "id": "D01-7b585ced50",
+  "doc_id": "D01",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 15113.62,
+  "unit": "USD/month",
+  "effective_from": "2024-01-01",
+  "effective_to": "2024-12-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D01",
+   "quote": "01/01/24-12/31/24 | $181,363.38 | $15,113.62",
+   "char_start": 1834,
+   "char_end": 1878,
+   "location": "5, char 1834"
+  },
+  "note": null
+ },
+ {
+  "id": "D01-7fec91a1fe",
+  "doc_id": "D01",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 15416.24,
+  "unit": "USD/month",
+  "effective_from": "2025-01-01",
+  "effective_to": "2026-03-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D01",
+   "quote": "01/01/25-03/31/26 | $184,994.92 | $15,416.24",
+   "char_start": 1879,
+   "char_end": 1923,
+   "location": "5, char 1879"
+  },
+  "note": null
+ },
+ {
+  "id": "D01-297cdede36",
+  "doc_id": "D01",
+  "lease_id": "",
+  "type": "improvement_allowance",
+  "value": 100000.0,
+  "unit": null,
+  "effective_from": "2020-03-02",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D01",
+   "quote": "Landlord shall pay Tenant a maximum of One Hundred\nThousand and 00/100 ($100,000.00) Dollars for Tenants improvements to the\nPremises.",
+   "char_start": 8942,
+   "char_end": 9077,
+   "location": "7., char 8942"
+  },
+  "note": null
+ },
+ {
+  "id": "D01-7bdb792850",
+  "doc_id": "D01",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 21362.0,
+  "unit": "sq ft",
+  "effective_from": "2021-01-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-03-02",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D01",
+   "quote": "relating to approximately 21,362 square feet of space (the  Premises  ) located in Bryant Lake Business Center, 11409 Valley View Road, Eden Prairie, Minnesota.",
+   "char_start": 612,
+   "char_end": 774,
+   "location": "2, char 612"
+  },
+  "note": null
+ },
+ {
+  "id": "D01-d00fbb73e8",
+  "doc_id": "D01",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2026-03-31",
+  "unit": null,
+  "effective_from": "2021-01-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D01",
+   "quote": "The Term of the Lease is hereby extended, pursuant to all\nof the terms and conditions of the Lease as amended, for an additional period\nof five (5) years and three (3) months, commencing on January 1,\n2021 and ending March 31, 2026 (the\n\nThird Extended Term\n\n).",
+   "char_start": 1244,
+   "char_end": 1507,
+   "location": "3., char 1244"
+  },
+  "note": null
+ },
+ {
+  "id": "D01-4231fc4f77",
+  "doc_id": "D01",
+  "lease_id": "",
+  "type": "renewal_option",
+  "value": "At the expiration of the Third Extended Term of this Lease, if this Lease shall then be in full force and effect and no default beyond the applicable cure period then exists, Tenant shall have the option to extend this Lease for an extended term of five (5) Lease Years (the “ Fourth Extended Term ” ), upon the same terms and conditions stated in this Lease, except that the Annual Base Rent during the Fourth Extended Term shall be at the Market Rent as determined below, provided further, however, that (a) the Annual Base Rent payable during the Fourth Extended Term shall not be less than that payable during the final year of the Third Extended Term of this Lease; (b) Landlord shall have no obligation to do any work in the Premises or give any work allowance; (c) there shall be no rent abatement period; and (d) there shall be no further option to extend beyond the expiration of the Fourth Extended Term.",
+  "unit": null,
+  "effective_from": "2021-01-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-03-02",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D01",
+   "quote": "At the expiration of the Third Extended Term of this Lease,\nif this Lease shall then be in full force and effect and no default beyond the\napplicable cure period then exists, Tenant shall have the option to extend this\nLease for an extended term of five (5) Lease Years (the\n\nFourth Extended\nTerm\n\n), upon the same terms and conditions stated in this Lease,\nexcept that the Annual Base Rent during the Fourth Extended Term shall be at the\nMarket Rent as determined below, provided further, however, that (a) the\nAnnual Base Rent payable during the Fourth Extended Term shall not be less than\nthat payable during the final year of the Third Extended Term of this Lease; (b) Landlord\nshall have no obligation to do any work in the Premises or give any work allowance;\n(c) there shall be no rent abatement period; and (d) there shall be\nno further option to extend beyond the expiration of the Fourth Extended Term.",
+   "char_start": 2623,
+   "char_end": 3537,
+   "location": "6., char 2623"
+  },
+  "note": null
+ }
+]

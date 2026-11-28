@@ -1,0 +1,25 @@
+{
+ "doc_id": "D08",
+ "url": "https://www.sec.gov/Archives/edgar/data/724910/000137647424000647/nve_ex10z7.htm",
+ "filer_cik": "724910",
+ "title": "SIXTH AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "NVE CORPORATION, A MINNESOTA CORPORATION",
+ "landlord": "GRE – BRYANT LAKE, LLC, A MINNESOTA LIMITED LIABILITY COMPANY",
+ "premises": "Bryant Lake Business Center, 11409 Valley View Road, Eden Prairie, Minnesota",
+ "signed_date": "2024-11-04",
+ "effective_date": "2026-04-01",
+ "original_lease_date": "1998-10-01",
+ "amendment_ordinal": 6,
+ "amends": [
+  "lease dated October 1, 1998",
+  "First Amendment to Lease dated September 18, 2002",
+  "Second Amendment to Lease dated December 1, 2003",
+  "Third Amendment to Lease dated December 17, 2007",
+  "Fourth Amendment to Lease dated August 2, 2011",
+  "Fifth Amendment to Lease dated March 2, 2020"
+ ],
+ "succession": [],
+ "summary": "This sixth amendment extends the lease term for an additional five years and two months through May 31, 2031, sets annual base rent, provides a free rent period, and outlines options to extend and landlord improvement allowances."
+}

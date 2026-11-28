@@ -1,0 +1,166 @@
+[
+ {
+  "id": "D13-39efec953a",
+  "doc_id": "D13",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 32000.0,
+  "unit": "USD/month",
+  "effective_from": "2008-12-01",
+  "effective_to": "2009-03-31",
+  "effective_inferred": false,
+  "signed_date": "2008-09-25",
+  "span": {
+   "doc_id": "D13",
+   "quote": "December 1, 2008 through March 31, 2009 | $ | 32,000.00",
+   "char_start": 2941,
+   "char_end": 2996,
+   "location": "3., char 2941"
+  },
+  "note": null
+ },
+ {
+  "id": "D13-71e79846fd",
+  "doc_id": "D13",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 32000.0,
+  "unit": "USD/month",
+  "effective_from": "2009-04-01",
+  "effective_to": "2009-09-30",
+  "effective_inferred": false,
+  "signed_date": "2008-09-25",
+  "span": {
+   "doc_id": "D13",
+   "quote": "April 1, 2009 through September 30, 2009 | $ | 32,000.00",
+   "char_start": 2997,
+   "char_end": 3053,
+   "location": "3., char 2997"
+  },
+  "note": null
+ },
+ {
+  "id": "D13-02d20b4f15",
+  "doc_id": "D13",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 33000.0,
+  "unit": "USD/month",
+  "effective_from": "2009-10-01",
+  "effective_to": "2010-09-30",
+  "effective_inferred": false,
+  "signed_date": "2008-09-25",
+  "span": {
+   "doc_id": "D13",
+   "quote": "October 1, 2009 through September 30, 2010 | $ | 33,000.00",
+   "char_start": 3054,
+   "char_end": 3112,
+   "location": "3., char 3054"
+  },
+  "note": null
+ },
+ {
+  "id": "D13-412c3d9609",
+  "doc_id": "D13",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 33000.0,
+  "unit": "USD/month",
+  "effective_from": "2010-10-01",
+  "effective_to": "2011-09-30",
+  "effective_inferred": false,
+  "signed_date": "2008-09-25",
+  "span": {
+   "doc_id": "D13",
+   "quote": "October 1, 2010 through September 30, 2011 | $ | 33,000.00",
+   "char_start": 3113,
+   "char_end": 3171,
+   "location": "3., char 3113"
+  },
+  "note": null
+ },
+ {
+  "id": "D13-7da5195ec9",
+  "doc_id": "D13",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 33000.0,
+  "unit": "USD/month",
+  "effective_from": "2011-10-01",
+  "effective_to": "2012-12-31",
+  "effective_inferred": false,
+  "signed_date": "2008-09-25",
+  "span": {
+   "doc_id": "D13",
+   "quote": "October 1, 2011 through December 31, 2012 | $ | 33,000.00",
+   "char_start": 3172,
+   "char_end": 3229,
+   "location": "3., char 3172"
+  },
+  "note": null
+ },
+ {
+  "id": "D13-ffbade8a1e",
+  "doc_id": "D13",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 42624.0,
+  "unit": "sq ft",
+  "effective_from": "2008-09-25",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2008-09-25",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D13",
+   "quote": "with respect to that certain premises consisting of approximately 42,624 square\nfeet of office space located within that certain building commonly known as\n1277 Orleans Drive in Sunnyvale, California (the Premises).",
+   "char_start": 1134,
+   "char_end": 1351,
+   "location": "2002, char 1134"
+  },
+  "note": null
+ },
+ {
+  "id": "D13-94bc52fd77",
+  "doc_id": "D13",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2012-12-31",
+  "unit": null,
+  "effective_from": "2008-09-25",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2008-09-25",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D13",
+   "quote": "The Term of the\nLease shall expire on December 31, 2012 (the Expiration Date).",
+   "char_start": 2633,
+   "char_end": 2713,
+   "location": "2., char 2633"
+  },
+  "note": null
+ },
+ {
+  "id": "D13-6de0e9f83a",
+  "doc_id": "D13",
+  "lease_id": "",
+  "type": "renewal_option",
+  "value": "The parties acknowledge that the option to extend the Lease Term granted to Tenant under Section 1 of the First Amendment to Lease is hereby rendered null and void.",
+  "unit": null,
+  "effective_from": "2008-09-25",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2008-09-25",
+  "authoritative": true,
+  "action": "delete",
+  "span": {
+   "doc_id": "D13",
+   "quote": "The parties acknowledge that the option to extend the Lease Term granted\nto Tenant under Section 1 of the First Amendment to Lease is hereby\nrendered null and void.",
+   "char_start": 4632,
+   "char_end": 4796,
+   "location": "7., char 4632"
+  },
+  "note": null
+ }
+]

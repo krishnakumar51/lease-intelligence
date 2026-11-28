@@ -1,0 +1,18 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+node_modules/
+frontend/dist/
+out/
+# data/ is intentionally NOT ignored: the processed cache (public SEC filings, profiles, facts)
+# lets the deployed app start without calling SEC or an LLM.
+
+# other local env files, logs and run outputs
+.env.*
+!.env.example
+*.log
+/*.jsonl

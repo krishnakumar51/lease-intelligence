@@ -1,0 +1,183 @@
+[
+ {
+  "id": "D21-9b5d224493",
+  "doc_id": "D21",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "NETAPP, INC., a Delaware corporation",
+  "unit": null,
+  "effective_from": "2015-07-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2015-05-22",
+  "span": {
+   "doc_id": "D21",
+   "quote": "NETAPP, INC., a Delaware corporation (“Landlord”)",
+   "char_start": 233,
+   "char_end": 282,
+   "location": "4, char 233"
+  },
+  "note": null
+ },
+ {
+  "id": "D21-3842948b70",
+  "doc_id": "D21",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "QuickLogic Corporation, a Delaware corporation",
+  "unit": null,
+  "effective_from": "2015-07-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2015-05-22",
+  "span": {
+   "doc_id": "D21",
+   "quote": "QuickLogic Corporation, a Delaware corporation (“Tenant”)",
+   "char_start": 288,
+   "char_end": 345,
+   "location": "4, char 288"
+  },
+  "note": null
+ },
+ {
+  "id": "D21-0b1f6a4646",
+  "doc_id": "D21",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "1277 Orleans Drive in Sunnyvale, California",
+  "unit": null,
+  "effective_from": "2015-07-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2015-05-22",
+  "span": {
+   "doc_id": "D21",
+   "quote": "premises consisting of approximately 42,624 square feet of office space located within that certain building commonly known as 1277 Orleans Drive in Sunnyvale, California (the “Premises”)",
+   "char_start": 1403,
+   "char_end": 1590,
+   "location": "4, char 1403"
+  },
+  "note": null
+ },
+ {
+  "id": "D21-0860107d90",
+  "doc_id": "D21",
+  "lease_id": "",
+  "type": "parking_spaces",
+  "value": 122.0,
+  "unit": null,
+  "effective_from": "2015-07-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2015-05-22",
+  "span": {
+   "doc_id": "D21",
+   "quote": "Tenant’s Allocated Parking Stalls, as set forth in Section H of the Summary of Basic Lease Terms of the Original Lease, shall be reduced to 122.",
+   "char_start": 3257,
+   "char_end": 3401,
+   "location": "1, char 3257"
+  },
+  "note": null
+ },
+ {
+  "id": "D21-5bb88a6d18",
+  "doc_id": "D21",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 48910.03,
+  "unit": "USD/month",
+  "effective_from": "2015-07-01",
+  "effective_to": "2015-12-31",
+  "effective_inferred": false,
+  "signed_date": "2015-05-22",
+  "span": {
+   "doc_id": "D21",
+   "quote": "7/1/2015 - 12/31/2015 | $48,910.03",
+   "char_start": 3597,
+   "char_end": 3631,
+   "location": "4., char 3597"
+  },
+  "note": null
+ },
+ {
+  "id": "D21-67ac2ffb8b",
+  "doc_id": "D21",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 50377.69,
+  "unit": "USD/month",
+  "effective_from": "2016-01-01",
+  "effective_to": "2016-12-31",
+  "effective_inferred": false,
+  "signed_date": "2015-05-22",
+  "span": {
+   "doc_id": "D21",
+   "quote": "1/1/2016 - 12/31/2016 | $50,377.69",
+   "char_start": 3632,
+   "char_end": 3666,
+   "location": "4., char 3632"
+  },
+  "note": null
+ },
+ {
+  "id": "D21-7ffc3cc9cf",
+  "doc_id": "D21",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 51888.67,
+  "unit": "USD/month",
+  "effective_from": "2017-01-01",
+  "effective_to": "2017-12-31",
+  "effective_inferred": false,
+  "signed_date": "2015-05-22",
+  "span": {
+   "doc_id": "D21",
+   "quote": "1/1/2017 - 12/31/2017 | $51,888.67",
+   "char_start": 3667,
+   "char_end": 3701,
+   "location": "4., char 3667"
+  },
+  "note": null
+ },
+ {
+  "id": "D21-b617c033f7",
+  "doc_id": "D21",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 53445.4,
+  "unit": "USD/month",
+  "effective_from": "2018-01-01",
+  "effective_to": "2018-12-31",
+  "effective_inferred": false,
+  "signed_date": "2015-05-22",
+  "span": {
+   "doc_id": "D21",
+   "quote": "1/1/2018 - 12/31/2018 | $53.445.40",
+   "char_start": 3702,
+   "char_end": 3736,
+   "location": "4., char 3702"
+  },
+  "note": null
+ },
+ {
+  "id": "D21-c86c5845e3",
+  "doc_id": "D21",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 34203.0,
+  "unit": "sq ft",
+  "effective_from": "2015-07-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2015-05-22",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D21",
+   "quote": "Effective as of July 1, 2015 (the “Reduction Date”), the Lease is terminated with respect to the Reduction Space and the term “Premises” shall be amended to only include the approximately 34,203 square feet of office space, as depicted in the attached\nExhibit A\n.",
+   "char_start": 2368,
+   "char_end": 2631,
+   "location": "2., char 2368"
+  },
+  "note": null
+ }
+]

@@ -1,0 +1,142 @@
+[
+ {
+  "id": "D03-d16070fd9f",
+  "doc_id": "D03",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "NVE Corporation",
+  "unit": null,
+  "effective_from": "2020-03-02",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D03",
+   "quote": "NVE Corporation",
+   "char_start": 352,
+   "char_end": 367,
+   "location": "2007, char 352"
+  },
+  "note": null
+ },
+ {
+  "id": "D03-6a1158e0c2",
+  "doc_id": "D03",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "11409 Valley View Road, Eden Prairie, Minnesota",
+  "unit": null,
+  "effective_from": "2020-03-02",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D03",
+   "quote": "11409 Valley View Road, Eden Prairie, Minnesota",
+   "char_start": 571,
+   "char_end": 618,
+   "location": "2007, char 571"
+  },
+  "note": null
+ },
+ {
+  "id": "D03-1f6479cfe5",
+  "doc_id": "D03",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 21362.0,
+  "unit": "sq ft",
+  "effective_from": "2020-03-02",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D03",
+   "quote": "The building consists of 21,362 square feet of offices,\nlaboratories, and production areas.",
+   "char_start": 2689,
+   "char_end": 2780,
+   "location": "11409, char 2689"
+  },
+  "note": null
+ },
+ {
+  "id": "D03-4bb66d854e",
+  "doc_id": "D03",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2026-03-31",
+  "unit": null,
+  "effective_from": "2020-03-02",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D03",
+   "quote": "The Fifth Amendment extends the lease for an additional\nterm of 63 months",
+   "char_start": 2921,
+   "char_end": 2994,
+   "location": "2020, char 2921"
+  },
+  "note": "Calculated from lease expiration date of December 31, 2020 plus 63 months."
+ },
+ {
+  "id": "D03-9b94697080",
+  "doc_id": "D03",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 14241.33,
+  "unit": "USD/month",
+  "effective_from": "2021-01-01",
+  "effective_to": "2021-12-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D03",
+   "quote": "decreases our monthly base rent to $14,241.33 in 2021\nfrom $14,810.99 in 2020 under the current lease.",
+   "char_start": 2999,
+   "char_end": 3101,
+   "location": "2020, char 2999"
+  },
+  "note": null
+ },
+ {
+  "id": "D03-08cc358ac6",
+  "doc_id": "D03",
+  "lease_id": "",
+  "type": "renewal_option",
+  "value": "allows us to extend the lease at our option",
+  "unit": null,
+  "effective_from": "2020-03-02",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D03",
+   "quote": "allows us to extend the lease at our option",
+   "char_start": 3227,
+   "char_end": 3270,
+   "location": "2020, char 3227"
+  },
+  "note": null
+ },
+ {
+  "id": "D03-18672a1fc1",
+  "doc_id": "D03",
+  "lease_id": "",
+  "type": "improvement_allowance",
+  "value": 100000.0,
+  "unit": null,
+  "effective_from": "2020-03-02",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D03",
+   "quote": "provides a $100,000\nallowance for tenant improvements",
+   "char_start": 3272,
+   "char_end": 3325,
+   "location": "2020, char 3272"
+  },
+  "note": null
+ }
+]

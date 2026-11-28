@@ -1,0 +1,29 @@
+{
+ "doc_id": "D09",
+ "url": "https://www.sec.gov/Archives/edgar/data/724910/000072491002000010/newlease.txt",
+ "filer_cik": "724910",
+ "title": "FIRST AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "NVE Corporation",
+ "landlord": "Glenborough Fund IX, LLC",
+ "premises": "11405 Valley View Road (Suites 11405, 11409, 11411, 11413, and 11415), Bryant Lake Business Center - Phase III, Eden Prairie, Minnesota",
+ "signed_date": "2002-09-18",
+ "effective_date": null,
+ "original_lease_date": "1998-10-01",
+ "amendment_ordinal": 1,
+ "amends": [
+  "Lease and Addendum to Lease dated as of October 1, 1998"
+ ],
+ "succession": [
+  {
+   "old": "Glenborough Properties, L.P.",
+   "new": "Glenborough Fund IX, LLC"
+  },
+  {
+   "old": "Nonvolatile Electronics, Inc.",
+   "new": "NVE Corporation"
+  }
+ ],
+ "summary": "This document is the First Amendment to Lease, expanding the premises to add additional suites, extending the lease term to December 31, 2006, adjusting the base rent and proportionate share, and updating landlord and tenant entity names."
+}

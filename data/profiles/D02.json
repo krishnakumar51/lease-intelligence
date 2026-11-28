@@ -1,0 +1,18 @@
+{
+ "doc_id": "D02",
+ "url": "https://www.sec.gov/Archives/edgar/data/882508/000156459020010836/quik-ex102_208.htm",
+ "filer_cik": "882508",
+ "title": "STANDARD INDUSTRIAL/COMMERCIAL MULTI-TENANT LEASE - NET",
+ "doc_type": "original_lease",
+ "relevant": true,
+ "tenant": "QuickLogic Corporation",
+ "landlord": "Lundy Associates, LLC",
+ "premises": "2220 Lundy Avenue, San Jose, California",
+ "signed_date": "2019-02-13",
+ "effective_date": null,
+ "original_lease_date": "2019-02-13",
+ "amendment_ordinal": null,
+ "amends": [],
+ "succession": [],
+ "summary": "This document is an original net lease agreement between Lundy Associates, LLC and QuickLogic Corporation for approximately 24,164 square feet of space located at 2220 Lundy Avenue, San Jose, California, for a term of five years commencing on April 15, 2019."
+}

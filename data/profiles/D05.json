@@ -1,0 +1,29 @@
+{
+ "doc_id": "D05",
+ "url": "https://www.sec.gov/Archives/edgar/data/724910/000072491004000005/a-2lease.txt",
+ "filer_cik": "724910",
+ "title": "SECOND AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "NVE Corporation",
+ "landlord": "Glenborough Fund IX, LLC",
+ "premises": "11405-11415 Valley View Road (Suites 11405, 11409, 11411, and 11415), Eden Prairie, Minnesota",
+ "signed_date": "2003-12-01",
+ "effective_date": null,
+ "original_lease_date": "1998-10-01",
+ "amendment_ordinal": 2,
+ "amends": [
+  "Lease dated October 1, 1998"
+ ],
+ "succession": [
+  {
+   "old": "Glenborough Properties, L.P.",
+   "new": "Glenborough Fund IX, LLC"
+  },
+  {
+   "old": "Nonvolatile Electronics, Inc.",
+   "new": "NVE Corporation"
+  }
+ ],
+ "summary": "This document is a second amendment to the lease, extending the lease term expiration date to December 31, 2008, adding base rent schedules for 2007 and 2008, and providing a construction allowance for tenant improvements."
+}

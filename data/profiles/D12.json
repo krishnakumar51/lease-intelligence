@@ -1,0 +1,21 @@
+{
+ "doc_id": "D12",
+ "url": "https://www.sec.gov/Archives/edgar/data/882508/000143774925009211/ex_784690.htm",
+ "filer_cik": "882508",
+ "title": "SECOND AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "QuickLogic Corporation",
+ "landlord": "Lundy Associates, LLC",
+ "premises": "2220 Lundy Avenue, San Jose, California, 95131",
+ "signed_date": "2021-06-24",
+ "effective_date": null,
+ "original_lease_date": "2019-02-13",
+ "amendment_ordinal": 2,
+ "amends": [
+  "Lease dated February 13, 2019",
+  "First Amendment to Lease dated September 23, 2020"
+ ],
+ "succession": [],
+ "summary": "This second amendment to lease modifies the lease to have the lessor pay a city permit fee in exchange for eliminating the lessor's obligation to pay the tenant improvement allowance."
+}

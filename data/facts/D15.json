@@ -1,0 +1,142 @@
+[
+ {
+  "id": "D15-1e521a3676",
+  "doc_id": "D15",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "Bryant Lake Business Center, 11409 Valley View Road, Eden Prairie, Minnesota",
+  "unit": null,
+  "effective_from": "2021-01-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D15",
+   "quote": "Bryant Lake Business Center, 11409 Valley View Road, Eden Prairie, Minnesota",
+   "char_start": 696,
+   "char_end": 772,
+   "location": "4, char 696"
+  },
+  "note": null
+ },
+ {
+  "id": "D15-b39ed96e4d",
+  "doc_id": "D15",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 14241.33,
+  "unit": "USD/month",
+  "effective_from": "2021-01-01",
+  "effective_to": "2021-12-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D15",
+   "quote": "01/01/21-12/31/21 | $170,896.00 | $14,241.33",
+   "char_start": 1675,
+   "char_end": 1719,
+   "location": "4., char 1675"
+  },
+  "note": null
+ },
+ {
+  "id": "D15-19fb2c62a7",
+  "doc_id": "D15",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 14526.16,
+  "unit": "USD/month",
+  "effective_from": "2022-01-01",
+  "effective_to": "2022-12-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D15",
+   "quote": "01/01/22-12/31/22 | $174,313.92 | $14,526.16",
+   "char_start": 1720,
+   "char_end": 1764,
+   "location": "4., char 1720"
+  },
+  "note": null
+ },
+ {
+  "id": "D15-41b762fc11",
+  "doc_id": "D15",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 14810.99,
+  "unit": "USD/month",
+  "effective_from": "2023-01-01",
+  "effective_to": "2023-12-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D15",
+   "quote": "01/01/23-12/31/23 | $177,731.84 | $14,810.99",
+   "char_start": 1765,
+   "char_end": 1809,
+   "location": "4., char 1765"
+  },
+  "note": null
+ },
+ {
+  "id": "D15-4a0a2ffad0",
+  "doc_id": "D15",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 15113.62,
+  "unit": "USD/month",
+  "effective_from": "2024-01-01",
+  "effective_to": "2024-12-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D15",
+   "quote": "01/01/24-12/31/24 | $181,363.38 | $15,113.62",
+   "char_start": 1833,
+   "char_end": 1877,
+   "location": "5, char 1833"
+  },
+  "note": null
+ },
+ {
+  "id": "D15-15db284a62",
+  "doc_id": "D15",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 15416.24,
+  "unit": "USD/month",
+  "effective_from": "2025-01-01",
+  "effective_to": "2026-03-31",
+  "effective_inferred": false,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D15",
+   "quote": "01/01/25-03/31/26 | $184,994.92 | $15,416.24",
+   "char_start": 1878,
+   "char_end": 1922,
+   "location": "5, char 1878"
+  },
+  "note": null
+ },
+ {
+  "id": "D15-95c49348e9",
+  "doc_id": "D15",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "NVE CORPORATION, A MINNESOTA CORPORATION",
+  "unit": null,
+  "effective_from": "2021-01-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2020-03-02",
+  "span": {
+   "doc_id": "D15",
+   "quote": "TENANT:\nNVE CORPORATION, A MINNESOTA CORPORATION",
+   "char_start": 14340,
+   "char_end": 14388,
+   "location": "5, char 14340"
+  },
+  "note": null
+ }
+]

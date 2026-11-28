@@ -1,0 +1,105 @@
+[
+ {
+  "id": "D12-f677a0530d",
+  "doc_id": "D12",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "Lundy Associates, LLC",
+  "unit": null,
+  "effective_from": "2021-06-24",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2021-06-24",
+  "span": {
+   "doc_id": "D12",
+   "quote": "Lundy Associates, LLC, a California limited liability company (the \"Lessor\")",
+   "char_start": 227,
+   "char_end": 303,
+   "location": "3, char 227"
+  },
+  "note": null
+ },
+ {
+  "id": "D12-1021d28f66",
+  "doc_id": "D12",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "QuickLogic Corporation",
+  "unit": null,
+  "effective_from": "2021-06-24",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2021-06-24",
+  "span": {
+   "doc_id": "D12",
+   "quote": "QuickLogic Corporation, a Delaware corporation (the \"Lessee\")",
+   "char_start": 308,
+   "char_end": 369,
+   "location": "3, char 308"
+  },
+  "note": null
+ },
+ {
+  "id": "D12-8f40694b55",
+  "doc_id": "D12",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "2220 Lundy Avenue, San Jose, California, 95131",
+  "unit": null,
+  "effective_from": "2021-06-24",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2021-06-24",
+  "span": {
+   "doc_id": "D12",
+   "quote": "premises commonly known as 2220 Lundy Avenue, San Jose, California, 95131 consisting of approximately 24,164 rentable square feet (the \"Premises\").",
+   "char_start": 651,
+   "char_end": 798,
+   "location": "3, char 651"
+  },
+  "note": null
+ },
+ {
+  "id": "D12-52a87d36c7",
+  "doc_id": "D12",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 24164.0,
+  "unit": "sq ft",
+  "effective_from": "2021-06-24",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2021-06-24",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D12",
+   "quote": "premises commonly known as 2220 Lundy Avenue, San Jose, California, 95131 consisting of approximately 24,164 rentable square feet (the \"Premises\").",
+   "char_start": 651,
+   "char_end": 798,
+   "location": "3, char 651"
+  },
+  "note": null
+ },
+ {
+  "id": "D12-d914f7989b",
+  "doc_id": "D12",
+  "lease_id": "",
+  "type": "improvement_allowance",
+  "value": "In exchange for Lessor paying the Permit Fee, Lessor and Lessee acknowledge and agree that Lessor shall have no obligation nor be required to pay Lessee the Tenant Improvement Allowance as originally called for in the Lease and that Paragraph 56 of the Lease is hereby deleted in its entirety.",
+  "unit": null,
+  "effective_from": "2021-06-24",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2021-06-24",
+  "authoritative": true,
+  "action": "delete",
+  "span": {
+   "doc_id": "D12",
+   "quote": "In exchange for Lessor paying the Permit Fee, Lessor and Lessee acknowledge and agree that Lessor shall have no obligation nor be required to pay Lessee the Tenant Improvement Allowance as originally called for in the Lease and that Paragraph 56 of the Lease is hereby deleted in its entirety.",
+   "char_start": 1857,
+   "char_end": 2150,
+   "location": "1., char 1857"
+  },
+  "note": "Paragraph 56 of the Lease providing the Tenant Improvement Allowance is deleted in its entirety."
+ }
+]

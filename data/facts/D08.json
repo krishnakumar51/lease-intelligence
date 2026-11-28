@@ -1,0 +1,243 @@
+[
+ {
+  "id": "D08-23d2e9c9cb",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "GRE – BRYANT LAKE, LLC",
+  "unit": null,
+  "effective_from": "2026-04-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "GRE – BRYANT LAKE, LLC,\n\nA MINNESOTA LIMITED LIABILITY COMPANY\n\n\"\nLandlord\n\"",
+   "char_start": 128,
+   "char_end": 204,
+   "location": "4, char 128"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-6087b16d2c",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "NVE CORPORATION",
+  "unit": null,
+  "effective_from": "2026-04-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "NVE CORPORATION,\n\nA MINNESOTA CORPORATION\n\n\"\nTenant\n\"",
+   "char_start": 206,
+   "char_end": 259,
+   "location": "4, char 206"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-3a3f15a4e7",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "Bryant Lake Business Center, 11409 Valley View Road, Eden Prairie, Minnesota",
+  "unit": null,
+  "effective_from": "2026-04-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "located in Bryant Lake Business Center, 11409 Valley View Road, Eden Prairie, Minnesota.",
+   "char_start": 756,
+   "char_end": 844,
+   "location": "4, char 756"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-651d56084a",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 21362.0,
+  "unit": "sq ft",
+  "effective_from": "2026-04-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "relating to approximately 21,362 square feet of space (the \"\nPremises\n\")",
+   "char_start": 683,
+   "char_end": 755,
+   "location": "4, char 683"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-4d89369800",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 17214.21,
+  "unit": "USD/month",
+  "effective_from": "2026-04-01",
+  "effective_to": "2027-03-31",
+  "effective_inferred": false,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "04/01/26 – 03/31/27\n$206,570.54\n$17,214.21",
+   "char_start": 1705,
+   "char_end": 1747,
+   "location": "6, char 1705"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-1861a7600a",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 17773.67,
+  "unit": "USD/month",
+  "effective_from": "2027-04-01",
+  "effective_to": "2028-03-31",
+  "effective_inferred": false,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "04/01/27 – 03/31/28\n$213,284.08\n$17,773.67",
+   "char_start": 1749,
+   "char_end": 1791,
+   "location": "6, char 1749"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-bcc039141b",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 18351.32,
+  "unit": "USD/month",
+  "effective_from": "2028-04-01",
+  "effective_to": "2029-03-31",
+  "effective_inferred": false,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "04/01/28 – 03/31/29\n$220,215.82\n$18,351.32",
+   "char_start": 1793,
+   "char_end": 1835,
+   "location": "6, char 1793"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-7b75227ec3",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 18947.74,
+  "unit": "USD/month",
+  "effective_from": "2029-04-01",
+  "effective_to": "2030-03-31",
+  "effective_inferred": false,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "04/01/29 – 03/31/30\n$227,372.83\n$18,947.74",
+   "char_start": 1837,
+   "char_end": 1879,
+   "location": "6, char 1837"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-c73aa7bc76",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 19563.54,
+  "unit": "USD/month",
+  "effective_from": "2030-04-01",
+  "effective_to": "2031-03-31",
+  "effective_inferred": false,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "04/01/30 – 03/31/31\n$234,762.45\n$19,563.54",
+   "char_start": 1881,
+   "char_end": 1923,
+   "location": "6, char 1881"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-f823d0b3c9",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 20199.35,
+  "unit": "USD/month",
+  "effective_from": "2031-04-01",
+  "effective_to": "2031-05-31",
+  "effective_inferred": false,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "04/01/31 – 05/31/31\n$242,392.23\n$20,199.35",
+   "char_start": 1925,
+   "char_end": 1967,
+   "location": "6, char 1925"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-dfbbd8705a",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "improvement_allowance",
+  "value": 100000.0,
+  "unit": null,
+  "effective_from": "2026-04-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2024-11-04",
+  "span": {
+   "doc_id": "D08",
+   "quote": "Landlord shall pay Tenant a maximum of One Hundred Thousand and 00/100 ($100,000.00) Dollars for Tenant's improvements to the Premises.",
+   "char_start": 8884,
+   "char_end": 9019,
+   "location": "7., char 8884"
+  },
+  "note": null
+ },
+ {
+  "id": "D08-05e40355c6",
+  "doc_id": "D08",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2031-05-31",
+  "unit": null,
+  "effective_from": "2026-04-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2024-11-04",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D08",
+   "quote": "The Term of the Lease is hereby extended, pursuant to all of the terms and conditions of the Lease as amended, for an additional period of five (5) years and two (2) months, commencing on April 1, 2026, and ending May 31, 2031 (the \"\nThird\n\nExtended Term\n\").",
+   "char_start": 1268,
+   "char_end": 1526,
+   "location": "3., char 1268"
+  },
+  "note": null
+ }
+]

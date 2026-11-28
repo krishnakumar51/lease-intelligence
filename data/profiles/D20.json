@@ -1,0 +1,35 @@
+{
+ "doc_id": "D20",
+ "url": "https://www.sec.gov/Archives/edgar/data/724910/000072491007000020/lease-3.htm",
+ "filer_cik": "724910",
+ "title": "THIRD AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "NVE Corporation",
+ "landlord": "Carlson Real Estate Company",
+ "premises": "Bryant Lake Business Center, Eden Prairie, Minnesota",
+ "signed_date": "2007-12-17",
+ "effective_date": "2009-01-01",
+ "original_lease_date": "1998-10-01",
+ "amendment_ordinal": 3,
+ "amends": [
+  "Lease dated October 1, 1998",
+  "First Amendment to Lease dated September 18, 2002",
+  "Second Amendment to Lease dated December 1, 2003"
+ ],
+ "succession": [
+  {
+   "old": "Nonvolatile Electronics, Inc.",
+   "new": "NVE Corporation"
+  },
+  {
+   "old": "Glenborough Properties, L.P.",
+   "new": "Glenborough Fund IX, LLC"
+  },
+  {
+   "old": "Glenborough Fund IX, LLC",
+   "new": "Carlson Real Estate Company"
+  }
+ ],
+ "summary": "This document is a third amendment to extend the lease term for seven years through December 31, 2015, adjust the annual base rent, provide a tenant improvement allowance, and grant a one-time termination right."
+}

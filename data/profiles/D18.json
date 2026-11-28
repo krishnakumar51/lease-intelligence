@@ -1,0 +1,18 @@
+{
+ "doc_id": "D18",
+ "url": "https://www.sec.gov/Archives/edgar/data/724910/000072491002000010/oldlease.txt",
+ "filer_cik": "724910",
+ "title": "LEASE",
+ "doc_type": "original_lease",
+ "relevant": true,
+ "tenant": "Nonvolatile Electronics, Inc.",
+ "landlord": "Glenborough Properties, L.P.",
+ "premises": "11405-11411 Valley View Road, Unit 4, Eden Prairie, Minnesota",
+ "signed_date": "1998-10-01",
+ "effective_date": null,
+ "original_lease_date": "1998-10-01",
+ "amendment_ordinal": null,
+ "amends": [],
+ "succession": [],
+ "summary": "This document is an original commercial lease agreement for approximately 12,832 square feet of usable area located at 11405-11411 Valley View Road, Unit 4, Eden Prairie, Minnesota, between Glenborough Properties, L.P. and Nonvolatile Electronics, Inc."
+}

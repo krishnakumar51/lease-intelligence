@@ -1,0 +1,42 @@
+{
+ "doc_id": "D07",
+ "url": "https://www.sec.gov/Archives/edgar/data/882508/000119312514135469/d707577dex1037.htm",
+ "filer_cik": "882508",
+ "title": "FOURTH AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "QUICKLOGIC CORPORATION",
+ "landlord": "NETAPP, INC.",
+ "premises": "1277 Orleans Drive in Sunnyvale, California",
+ "signed_date": "2014-04-02",
+ "effective_date": null,
+ "original_lease_date": "1996-06-17",
+ "amendment_ordinal": 4,
+ "amends": [
+  "Lease dated June 17, 1996",
+  "First Addendum to Lease date June 17, 1996",
+  "Acceptance Agreement dated December 10, 1996",
+  "First Amendment to Lease dated July 31, 2002",
+  "Second Amendment to Lease dated September 25, 2008",
+  "Third Amendment to Lease dated July 16, 2012"
+ ],
+ "succession": [
+  {
+   "old": "Orleans Properties, LLC",
+   "new": "Network Appliance, Inc."
+  },
+  {
+   "old": "Network Appliance, Inc.",
+   "new": "NETAPP, INC."
+  },
+  {
+   "old": "Westcore OP Orleans, LP",
+   "new": "Orleans Properties, LLC"
+  },
+  {
+   "old": "Orchard Moffett Investors and Kairos, LLC",
+   "new": "Westcore OP Orleans, LP"
+  }
+ ],
+ "summary": "This document is a fourth amendment to lease that extends the lease term by thirty-six months to December 31, 2018, and sets the base monthly rent for the extended period."
+}

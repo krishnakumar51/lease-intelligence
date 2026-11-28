@@ -1,0 +1,252 @@
+[
+ {
+  "id": "D11-b3b97d3fa5",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 30205.0,
+  "unit": "USD/month",
+  "effective_from": "2024-04-15",
+  "effective_to": "2025-03-14",
+  "effective_inferred": false,
+  "signed_date": "2023-10-24",
+  "span": {
+   "doc_id": "D11",
+   "quote": "April 15, 2024 – March 14, 2025 | $ | 30,205.00",
+   "char_start": 5689,
+   "char_end": 5736,
+   "location": "4., char 5689"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-e89d03b079",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 31111.15,
+  "unit": "USD/month",
+  "effective_from": "2025-04-15",
+  "effective_to": "2026-03-14",
+  "effective_inferred": false,
+  "signed_date": "2023-10-24",
+  "span": {
+   "doc_id": "D11",
+   "quote": "April 15, 2025 – March 14, 2026 | $ | 31,111.15",
+   "char_start": 5781,
+   "char_end": 5828,
+   "location": "4., char 5781"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-b3bdab3647",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 32044.48,
+  "unit": "USD/month",
+  "effective_from": "2026-04-15",
+  "effective_to": "2027-03-14",
+  "effective_inferred": false,
+  "signed_date": "2023-10-24",
+  "span": {
+   "doc_id": "D11",
+   "quote": "April 15, 2026 – March 14, 2027 | $ | 32,044.48",
+   "char_start": 5873,
+   "char_end": 5920,
+   "location": "4., char 5873"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-8f0df129ae",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "security_deposit",
+  "value": 112441.41,
+  "unit": null,
+  "effective_from": "2023-10-24",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2023-10-24",
+  "span": {
+   "doc_id": "D11",
+   "quote": "The Security Deposit due under the Lease shall remain One Hundred Twelve Thousand Four Hundred Forty-One and 41/100 Dollars ($112,441.41)",
+   "char_start": 7126,
+   "char_end": 7263,
+   "location": "6., char 7126"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-35a9d00246",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "LUNDY ASSOCIATES, LLC",
+  "unit": null,
+  "effective_from": "2023-10-24",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2023-10-24",
+  "span": {
+   "doc_id": "D11",
+   "quote": "LESSOR: | LESSEE:\nLUNDY ASSOCIATES, LLC, a California | QUICKLOGIC CORPORATION, a Delaware\nlimited liability company | corporation",
+   "char_start": 15725,
+   "char_end": 15855,
+   "location": "17., char 15725"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-bd12ebe692",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "QUICKLOGIC CORPORATION",
+  "unit": null,
+  "effective_from": "2023-10-24",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2023-10-24",
+  "span": {
+   "doc_id": "D11",
+   "quote": "LESSOR: | LESSEE:\nLUNDY ASSOCIATES, LLC, a California | QUICKLOGIC CORPORATION, a Delaware\nlimited liability company | corporation",
+   "char_start": 15725,
+   "char_end": 15855,
+   "location": "17., char 15725"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-87a2a53f9e",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 24164.0,
+  "unit": "sq ft",
+  "effective_from": "2023-10-24",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2023-10-24",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D11",
+   "quote": "whereby Lessor leased to Lessee, and Lessee leased from Lessor, certain premises consisting of approximately 24,164 rentable square feet (the “\nPremises\n”) located in that certain building at 2220 Lundy Ave., San Jose, California (the “\nBuilding\n”).",
+   "char_start": 718,
+   "char_end": 967,
+   "location": "4, char 718"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-4905b13425",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2027-04-14",
+  "unit": null,
+  "effective_from": "2023-10-24",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2023-10-24",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D11",
+   "quote": "commencing on April 15, 2024 (the “\nExtension Term Commencement Date\n”) and expiring on April 14, 2027 (the “\nExpiration Date\n”) on the terms and conditions set forth in this Amendment.",
+   "char_start": 5334,
+   "char_end": 5519,
+   "location": "3., char 5334"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-6ad29f7f68",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "termination_right",
+  "value": "If Lessee fails to obtain the City's final approval and sign off of all the Remedial Work by January 31, 2024, Lessor has the right to terminate the Lease by written notice effective nine months from the termination notice date.",
+  "unit": null,
+  "effective_from": "2023-10-24",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2023-10-24",
+  "authoritative": true,
+  "action": "add",
+  "span": {
+   "doc_id": "D11",
+   "quote": "If Lessee fails to obtain the City’s final approval and sign off of all the Remedial Work by January 31, 2024 (“\nRemedial Work Deadline\n”), Lessor shall have the right, in Lessor’s sole discretion, to terminate the Lease by written notice to Lessee effective as of a date (the “\nTermination Date\n”) that is nine (9) months from the date of termination notice (“\nTermination\n”), and the Term shall be extended until the Termination Date at the same Base Rent payable during the last year of the Term.",
+   "char_start": 3618,
+   "char_end": 4117,
+   "location": "2., char 3618"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-ce1339fd28",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "renewal_option",
+  "value": "Section 59 of the Lease and the AIRCR Option to Extend – Standard Lease Addendum attached to the Lease Form are hereby deleted in their entirety.",
+  "unit": null,
+  "effective_from": "2023-10-24",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2023-10-24",
+  "authoritative": true,
+  "action": "delete",
+  "span": {
+   "doc_id": "D11",
+   "quote": "Section 59 of the Lease and the AIRCR Option to Extend – Standard Lease Addendum attached to the Lease Form are hereby deleted in their entirety.",
+   "char_start": 7523,
+   "char_end": 7668,
+   "location": "7., char 7523"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-3f7cdfdb59",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "renewal_option",
+  "value": "Lessee shall have one (1) option to extend the term of the Lease for an additional five (5) years on the terms and conditions set forth in Exhibit A attached hereto.",
+  "unit": null,
+  "effective_from": "2023-10-24",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2023-10-24",
+  "authoritative": true,
+  "action": "add",
+  "span": {
+   "doc_id": "D11",
+   "quote": "Lessee shall have one (1) option to extend the term of the Lease for an additional five (5) years on the terms and conditions set forth in\nExhibit A\n\nattached hereto.",
+   "char_start": 7669,
+   "char_end": 7835,
+   "location": "7., char 7669"
+  },
+  "note": null
+ },
+ {
+  "id": "D11-f75851c9a2",
+  "doc_id": "D11",
+  "lease_id": "",
+  "type": "renewal_option",
+  "value": "Subject to the provisions of this Exhibit A , and provided the Lease is not terminated per the terms of Section 2 of the Third Amendment to Lease, Lessee shall have the right (the “ Extension Option ”) to extend the Term for one (1) additional period of five (5) years commencing on the day following the Expiration Date and ending on April 14, 2032 (the “ Second Extension Term ”).",
+  "unit": null,
+  "effective_from": "2023-10-24",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2023-10-24",
+  "authoritative": true,
+  "action": "add",
+  "span": {
+   "doc_id": "D11",
+   "quote": "Subject to the provisions of this\nExhibit A\n, and provided the Lease is not terminated per the terms of Section 2 of the Third Amendment to Lease, Lessee shall have the right (the “\nExtension Option\n”) to extend the Term for one (1) additional period of five (5) years commencing on the day following the Expiration Date and ending on April 14, 2032 (the “\nSecond Extension Term\n”).",
+   "char_start": 16084,
+   "char_end": 16466,
+   "location": "1., char 16084"
+  },
+  "note": null
+ }
+]

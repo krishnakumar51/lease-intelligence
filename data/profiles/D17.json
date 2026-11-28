@@ -1,0 +1,45 @@
+{
+ "doc_id": "D17",
+ "url": "https://www.sec.gov/Archives/edgar/data/882508/000088250812000010/quick_20120701x10qex1034.htm",
+ "filer_cik": "882508",
+ "title": "THIRD AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "QUICKLOGIC CORPORATION, a Delaware corporation",
+ "landlord": "NETAPP, INC., a Delaware corporation",
+ "premises": "1277 Orleans Drive, Sunnyvale, California",
+ "signed_date": "2012-07-16",
+ "effective_date": null,
+ "original_lease_date": "1996-06-17",
+ "amendment_ordinal": 3,
+ "amends": [
+  "Lease dated June 17, 1996",
+  "First Addendum to Lease date June 17, 1996",
+  "Acceptance Agreement dated December 10, 1996",
+  "First Amendment to Lease dated July 31, 2002",
+  "Second Amendment to Lease dated September 25, 2008"
+ ],
+ "succession": [
+  {
+   "old": "Network Appliance, Inc.",
+   "new": "NetApp, Inc."
+  },
+  {
+   "old": "Orleans Properties, LLC",
+   "new": "Network Appliance, Inc."
+  },
+  {
+   "old": "Westcore OP Orleans, LP",
+   "new": "Orleans Properties, LLC"
+  },
+  {
+   "old": "Orchard Moffett Investors",
+   "new": "Westcore OP Orleans, LP"
+  },
+  {
+   "old": "Kairos, LLC",
+   "new": "Orchard Moffett Investors"
+  }
+ ],
+ "summary": "This document extends the lease term by thirty-six months until December 31, 2015, and establishes the base monthly rent for the remainder of the term."
+}

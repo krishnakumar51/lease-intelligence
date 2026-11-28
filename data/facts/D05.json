@@ -1,0 +1,122 @@
+[
+ {
+  "id": "D05-c1021d9204",
+  "doc_id": "D05",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "Glenborough Fund IX, LLC",
+  "unit": null,
+  "effective_from": "2003-12-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2003-12-01",
+  "span": {
+   "doc_id": "D05",
+   "quote": "This Second Amendment to Lease (\"Agreement\") is made and entered\ninto as of December 1, 2003, by and between Glenborough Fund IX, LLC, a\nDelaware limited liability company, (\"Landlord\") and NVE Corporation, a\nMinnesota corporation (\"Tenant\").",
+   "char_start": 228,
+   "char_end": 470,
+   "location": "char 228"
+  },
+  "note": null
+ },
+ {
+  "id": "D05-aeed4e9bcf",
+  "doc_id": "D05",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "NVE Corporation",
+  "unit": null,
+  "effective_from": "2003-12-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2003-12-01",
+  "span": {
+   "doc_id": "D05",
+   "quote": "This Second Amendment to Lease (\"Agreement\") is made and entered\ninto as of December 1, 2003, by and between Glenborough Fund IX, LLC, a\nDelaware limited liability company, (\"Landlord\") and NVE Corporation, a\nMinnesota corporation (\"Tenant\").",
+   "char_start": 228,
+   "char_end": 470,
+   "location": "char 228"
+  },
+  "note": null
+ },
+ {
+  "id": "D05-62ce149407",
+  "doc_id": "D05",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2008-12-31",
+  "unit": null,
+  "effective_from": "2003-12-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2003-12-01",
+  "span": {
+   "doc_id": "D05",
+   "quote": "Effective immediately, Section 2.5. of the Lease is modified and\namended to set forth a new Expiration Date of December 31, 2008.",
+   "char_start": 1892,
+   "char_end": 2021,
+   "location": "1., char 1892"
+  },
+  "note": null
+ },
+ {
+  "id": "D05-c2cefa0b9b",
+  "doc_id": "D05",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 10243.35,
+  "unit": "USD/month",
+  "effective_from": "2007-01-01",
+  "effective_to": "2007-12-31",
+  "effective_inferred": false,
+  "signed_date": "2003-12-01",
+  "span": {
+   "doc_id": "D05",
+   "quote": "January 1, 2007,      through      December 31, 2007,      $10,243.35 / month",
+   "char_start": 2220,
+   "char_end": 2297,
+   "location": "2., char 2220"
+  },
+  "note": null
+ },
+ {
+  "id": "D05-6a8b403c42",
+  "doc_id": "D05",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 10550.65,
+  "unit": "USD/month",
+  "effective_from": "2008-01-01",
+  "effective_to": "2008-12-31",
+  "effective_inferred": false,
+  "signed_date": "2003-12-01",
+  "span": {
+   "doc_id": "D05",
+   "quote": "January 1, 2008,      through      December 31, 2008,      $10,550.65 / month",
+   "char_start": 2300,
+   "char_end": 2377,
+   "location": "2., char 2300"
+  },
+  "note": null
+ },
+ {
+  "id": "D05-712da54a8d",
+  "doc_id": "D05",
+  "lease_id": "",
+  "type": "improvement_allowance",
+  "value": 50000.0,
+  "unit": null,
+  "effective_from": "2003-12-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2003-12-01",
+  "span": {
+   "doc_id": "D05",
+   "quote": "Landlord shall provide an allowance (the \"Allowance\") in an amount\nnot to exceed the lesser of $50,000.00, or Tenant's actual construction costs,\nfor construction of its clean room and other improvements in its Premises",
+   "char_start": 2592,
+   "char_end": 2811,
+   "location": "3., char 2592"
+  },
+  "note": null
+ }
+]

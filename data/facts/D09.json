@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D09-e06da68b1c",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "Glenborough Fund IX, LLC, a Delaware limited liability company",
+  "unit": null,
+  "effective_from": "2002-09-18",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "Glenborough Fund IX, LLC, a Delaware\nlimited liability company (\"Landlord\")",
+   "char_start": 291,
+   "char_end": 366,
+   "location": "char 291"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-fc8fa38923",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "NVE Corporation, a Minnesota corporation",
+  "unit": null,
+  "effective_from": "2002-09-18",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "NVE Corporation, a Minnesota\ncorporation (\"Tenant\").",
+   "char_start": 371,
+   "char_end": 423,
+   "location": "char 371"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-ff9bc04a7d",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "11405 Valley View Road, Eden Prairie, Minnesota",
+  "unit": null,
+  "effective_from": "2002-09-18",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "The actual mailing address for the Premises is\n11405 Valley View Road, Eden Prairie, Minnesota",
+   "char_start": 1123,
+   "char_end": 1217,
+   "location": "char 1123"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-91f36a00dc",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2006-12-31",
+  "unit": null,
+  "effective_from": "2002-09-18",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "Effective immediately, Section 2.5. of the Lease is modified and\namended to set forth a new Expiration Date of December 31, 2006.",
+   "char_start": 1883,
+   "char_end": 2012,
+   "location": "1., char 1883"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-e611941d8d",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 18772.0,
+  "unit": "sq ft",
+  "effective_from": "2003-01-01",
+  "effective_to": "2003-05-31",
+  "effective_inferred": false,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "As of the First Expansion Effective Date, Section 2.13. of the Lease\nshall be modified and amended to add Suite 11415 to the list of Suites\ncomprising the Premises, and to state the new total Premises \"are deemed to\ncontain approximately 18,772 square feet of Usable Area.\"",
+   "char_start": 3080,
+   "char_end": 3353,
+   "location": "3., char 3080"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-3497e78d9b",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "tenant_share_pct",
+  "value": 20.56,
+  "unit": null,
+  "effective_from": "2003-01-01",
+  "effective_to": "2003-05-31",
+  "effective_inferred": false,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "As of the First Expansion Effective Date, Section 2.18. of the Lease\nshall be modified and amended to set forth a new Tenant's Proportionate Share\nof 20.56%.",
+   "char_start": 3413,
+   "char_end": 3570,
+   "location": "4., char 3413"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-a1bada3e97",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 9375.0,
+  "unit": "USD/month",
+  "effective_from": "2003-01-01",
+  "effective_to": "2003-12-31",
+  "effective_inferred": false,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "January 1, 2003,  through  December 31, 2003,  $9,375.00 / month",
+   "char_start": 3893,
+   "char_end": 3957,
+   "location": "5., char 3893"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-0f13467dee",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 9570.0,
+  "unit": "USD/month",
+  "effective_from": "2004-01-01",
+  "effective_to": "2004-12-31",
+  "effective_inferred": false,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "January 1, 2004,  through  December 31, 2004,  $9,570.00 / month",
+   "char_start": 3969,
+   "char_end": 4033,
+   "location": "5., char 3969"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-da9160e718",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 9750.0,
+  "unit": "USD/month",
+  "effective_from": "2005-01-01",
+  "effective_to": "2005-12-31",
+  "effective_inferred": false,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "January 1, 2005,  through  December 31, 2005,  $9,750.00 / month",
+   "char_start": 4045,
+   "char_end": 4109,
+   "location": "5., char 4045"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-dfe93877d8",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 9945.0,
+  "unit": "USD/month",
+  "effective_from": "2006-01-01",
+  "effective_to": "2006-12-31",
+  "effective_inferred": false,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "January 1, 2006,  through  December 31, 2006,  $9,945.00 / month",
+   "char_start": 4121,
+   "char_end": 4185,
+   "location": "5., char 4121"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-5d92d1d28c",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "security_deposit",
+  "value": 0.0,
+  "unit": null,
+  "effective_from": "2003-01-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "As of the First Expansion Effective Date, Landlord shall refund\nTenant's Security Deposit and Section 2.15. of the Lease shall be modified and\namended to replace the text inserted in the blank with \"no Security Deposit\nshall be required absent future defaults of Tenant; see Section 8.\"",
+   "char_start": 4197,
+   "char_end": 4483,
+   "location": "6., char 4197"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-f9a04a1695",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 21362.0,
+  "unit": "sq ft",
+  "effective_from": "2003-06-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "Effective as of June 1, 2003, (the \"Second Expansion Effective\nDate\"), Tenant shall lease Suite 11413 from Landlord, and Section 2.13. of the\nLease shall be modified and amended to add Suite 11413 to the list of Suites\ncomprising the Premises and to specify that the new total Premises are \"deemed\nto contain approximately 21,362 square feet of Usable Area.\"",
+   "char_start": 4495,
+   "char_end": 4853,
+   "location": "7., char 4495"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-04589c50d9",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "tenant_share_pct",
+  "value": 23.4,
+  "unit": null,
+  "effective_from": "2003-06-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "As of the Second Expansion Effective Date, Section 2.18. of the\nLease shall be modified and amended to set forth a new Tenant's Proportionate\nShare of 23.40%.",
+   "char_start": 5453,
+   "char_end": 5611,
+   "location": "8., char 5453"
+  },
+  "note": null
+ },
+ {
+  "id": "D09-9c01248513",
+  "doc_id": "D09",
+  "lease_id": "",
+  "type": "improvement_allowance",
+  "value": 12694.0,
+  "unit": null,
+  "effective_from": "2002-09-18",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2002-09-18",
+  "span": {
+   "doc_id": "D09",
+   "quote": "Landlord shall provide Tenant with a credit in the amount of\n$12,694.00, which Tenant may apply to any desired remodeling, or credit against\nRent coming due at any time after full execution of this Agreement.",
+   "char_start": 5705,
+   "char_end": 5913,
+   "location": "9., char 5705"
+  },
+  "note": null
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "doc_id": "D01",
+ "url": "https://www.sec.gov/Archives/edgar/data/724910/000072491020000010/lease-a5.htm",
+ "filer_cik": "724910",
+ "title": "FIFTH AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "NVE CORPORATION, A MINNESOTA CORPORATION",
+ "landlord": "GRE – BRYANT LAKE, LLC, A MINNESOTA LIMITED LIABILITY COMPANY",
+ "premises": "Bryant Lake Business Center, 11409 Valley View Road, Eden Prairie, Minnesota",
+ "signed_date": "2020-03-02",
+ "effective_date": "2021-01-01",
+ "original_lease_date": "1998-10-01",
+ "amendment_ordinal": 5,
+ "amends": [
+  "lease dated October 1, 1998",
+  "First Amendment to Lease dated September 18, 2002",
+  "Second Amendment to Lease dated December 1, 2003",
+  "Third Amendment to Lease dated December 17, 2007",
+  "Fourth Amendment to Lease dated August 2, 2011"
+ ],
+ "succession": [],
+ "summary": "This document is a fifth amendment to lease which extends the lease term for an additional five years and three months, sets the annual base rent schedule, provides a free rent period, and outlines the option to extend and market rent determination process."
+}

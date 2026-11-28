@@ -1,0 +1,162 @@
+[
+ {
+  "id": "D17-06e019ff5c",
+  "doc_id": "D17",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "NETAPP, INC., a Delaware corporation",
+  "unit": null,
+  "effective_from": "2012-07-16",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2012-07-16",
+  "span": {
+   "doc_id": "D17",
+   "quote": "NETAPP, INC., a Delaware corporation (\u201cLandlord\u201d), and QUICKLOGIC CORPORATION, a Delaware corporation (\u201cTenant\u201d).",
+   "char_start": 318,
+   "char_end": 431,
+   "location": "2, char 318"
+  },
+  "note": null
+ },
+ {
+  "id": "D17-a6c019cef1",
+  "doc_id": "D17",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "QUICKLOGIC CORPORATION, a Delaware corporation",
+  "unit": null,
+  "effective_from": "2012-07-16",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2012-07-16",
+  "span": {
+   "doc_id": "D17",
+   "quote": "NETAPP, INC., a Delaware corporation (\u201cLandlord\u201d), and QUICKLOGIC CORPORATION, a Delaware corporation (\u201cTenant\u201d).",
+   "char_start": 318,
+   "char_end": 431,
+   "location": "2, char 318"
+  },
+  "note": null
+ },
+ {
+  "id": "D17-c2b0029ac3",
+  "doc_id": "D17",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "1277 Orleans Drive in Sunnyvale, California",
+  "unit": null,
+  "effective_from": "2012-07-16",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2012-07-16",
+  "span": {
+   "doc_id": "D17",
+   "quote": "with respect to that certain premises consisting of approximately 42,624 square feet of office space located within that certain building commonly known as 1277 Orleans Drive in Sunnyvale, California (the \u201cPremises\u201d).",
+   "char_start": 1308,
+   "char_end": 1525,
+   "location": "2, char 1308"
+  },
+  "note": null
+ },
+ {
+  "id": "D17-9aab0f4612",
+  "doc_id": "D17",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 42624.0,
+  "unit": "sq ft",
+  "effective_from": "2012-07-16",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2012-07-16",
+  "span": {
+   "doc_id": "D17",
+   "quote": "with respect to that certain premises consisting of approximately 42,624 square feet of office space located within that certain building commonly known as 1277 Orleans Drive in Sunnyvale, California (the \u201cPremises\u201d).",
+   "char_start": 1308,
+   "char_end": 1525,
+   "location": "2, char 1308"
+  },
+  "note": null
+ },
+ {
+  "id": "D17-f907208d00",
+  "doc_id": "D17",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2015-12-31",
+  "unit": null,
+  "effective_from": "2013-01-01",
+  "effective_to": "2015-12-31",
+  "effective_inferred": false,
+  "signed_date": "2012-07-16",
+  "span": {
+   "doc_id": "D17",
+   "quote": "The Term of the Lease shall expire on December 31, 2015 (the \u201cExpiration Date\u201d).",
+   "char_start": 2623,
+   "char_end": 2703,
+   "location": "2., char 2623"
+  },
+  "note": null
+ },
+ {
+  "id": "D17-a81a2d8bc3",
+  "doc_id": "D17",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 57542.0,
+  "unit": "USD/month",
+  "effective_from": "2013-01-01",
+  "effective_to": "2013-12-31",
+  "effective_inferred": false,
+  "signed_date": "2012-07-16",
+  "span": {
+   "doc_id": "D17",
+   "quote": "January 1, 2013 through December 31, 2013 | $57,542",
+   "char_start": 2939,
+   "char_end": 2990,
+   "location": "3., char 2939"
+  },
+  "note": null
+ },
+ {
+  "id": "D17-6829969aa8",
+  "doc_id": "D17",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 59246.0,
+  "unit": "USD/month",
+  "effective_from": "2014-01-01",
+  "effective_to": "2014-12-31",
+  "effective_inferred": false,
+  "signed_date": "2012-07-16",
+  "span": {
+   "doc_id": "D17",
+   "quote": "January 1, 2014 through December 31, 2014 | $59,246",
+   "char_start": 2991,
+   "char_end": 3042,
+   "location": "3., char 2991"
+  },
+  "note": null
+ },
+ {
+  "id": "D17-a272f1c1eb",
+  "doc_id": "D17",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 60952.0,
+  "unit": "USD/month",
+  "effective_from": "2015-01-01",
+  "effective_to": "2015-12-31",
+  "effective_inferred": false,
+  "signed_date": "2012-07-16",
+  "span": {
+   "doc_id": "D17",
+   "quote": "January 1, 2015 through December 31, 2015 | $60,952",
+   "char_start": 3043,
+   "char_end": 3094,
+   "location": "3., char 3043"
+  },
+  "note": null
+ }
+]

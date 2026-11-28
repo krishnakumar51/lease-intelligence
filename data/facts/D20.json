@@ -1,0 +1,263 @@
+[
+ {
+  "id": "D20-9ebf48a082",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "Carlson Real Estate Company, a Minnesota Limited Partnership",
+  "unit": null,
+  "effective_from": "2009-01-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "PARTIES: | Carlson Real Estate Company, a Minnesota Limited Partnership \"Landlord\"",
+   "char_start": 103,
+   "char_end": 185,
+   "location": "2, char 103"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-128dcabcc9",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "NVE Corporation, a Minnesota corporation",
+  "unit": null,
+  "effective_from": "2009-01-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "NVE Corporation, a Minnesota corporation \"Tenant\"",
+   "char_start": 186,
+   "char_end": 235,
+   "location": "2, char 186"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-dc85869e21",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2015-12-31",
+  "unit": null,
+  "effective_from": "2009-01-01",
+  "effective_to": "2015-12-31",
+  "effective_inferred": false,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "commencing January 1, 2009, and ending December 31, 2015 (the \"Extended Term\").",
+   "char_start": 1520,
+   "char_end": 1599,
+   "location": "3., char 1520"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-c31c808bef",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 11571.08,
+  "unit": "USD/month",
+  "effective_from": "2009-01-01",
+  "effective_to": "2009-12-31",
+  "effective_inferred": false,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "01/01/09-12/31/09 | $6.50 | $11,571.08 | $138,853.00",
+   "char_start": 1792,
+   "char_end": 1844,
+   "location": "4., char 1792"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-51c43c5d9a",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 11855.91,
+  "unit": "USD/month",
+  "effective_from": "2010-01-01",
+  "effective_to": "2010-12-31",
+  "effective_inferred": false,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "01/01/10-12/31/10 | $6.66 | $11,855.91 | $142,270.92",
+   "char_start": 1846,
+   "char_end": 1898,
+   "location": "4., char 1846"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-715e36277f",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 12158.54,
+  "unit": "USD/month",
+  "effective_from": "2011-01-01",
+  "effective_to": "2011-12-31",
+  "effective_inferred": false,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "01/01/11-12/31/11 | $6.83 | $12,158.54 | $145,902.46",
+   "char_start": 1899,
+   "char_end": 1951,
+   "location": "4., char 1899"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-3d5407b9e4",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 12461.17,
+  "unit": "USD/month",
+  "effective_from": "2012-01-01",
+  "effective_to": "2012-12-31",
+  "effective_inferred": false,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "01/01/12-12/31/12 | $7.00 | $12,461.17 | $149,534.00",
+   "char_start": 1952,
+   "char_end": 2004,
+   "location": "4., char 1952"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-ab126c98cc",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 12763.8,
+  "unit": "USD/month",
+  "effective_from": "2013-01-01",
+  "effective_to": "2013-12-31",
+  "effective_inferred": false,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "01/01/13-12/31/13 | $7.17 | $12,763.80 | $153,165.54",
+   "char_start": 2005,
+   "char_end": 2057,
+   "location": "4., char 2005"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-7a77582856",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 13084.22,
+  "unit": "USD/month",
+  "effective_from": "2014-01-01",
+  "effective_to": "2014-12-31",
+  "effective_inferred": false,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "01/01/14-12/31/14 | $7.35 | $13,084.22 | $157,010.70",
+   "char_start": 2058,
+   "char_end": 2110,
+   "location": "4., char 2058"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-78ea151e8f",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 13422.46,
+  "unit": "USD/month",
+  "effective_from": "2015-01-01",
+  "effective_to": "2015-12-31",
+  "effective_inferred": false,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "01/01/15-12/31/15 | $7.54 | $13,422.46 | $161,069.48",
+   "char_start": 2111,
+   "char_end": 2163,
+   "location": "4., char 2111"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-479768ad5c",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "improvement_allowance",
+  "value": 213620.0,
+  "unit": null,
+  "effective_from": "2009-01-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "Landlord shall pay Tenant a maximum of Two Hundred Thirteen Thousand Six Hundred twenty and 00/100 ($213,620.00) Dollars for Tenant's improvements to the Premises.",
+   "char_start": 2202,
+   "char_end": 2365,
+   "location": "5., char 2202"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-71260d3ebf",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "termination_right",
+  "value": "Provided Tenant is not in default, Tenant has a one-time option to cancel the Lease on December 31, 2012 by providing written notice on or before April 1, 2012, and paying a termination fee equal to unamortized leasing commissions and tenant improvements (at 10% interest per annum) plus 4 months of Annual Base Rent simultaneously with the notice.",
+  "unit": null,
+  "effective_from": "2009-01-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "2007-12-17",
+  "span": {
+   "doc_id": "D20",
+   "quote": "Provided Tenant is not then in default of this Lease, Tenant shall have the onetime option to cancel the Lease on December 31, 2012 (\"Termination Right\") by providing Landlord written notice on or before April 1, 2012 (the \"Termination Notice\"). Additionally, Tenant shall pay Landlord a termination fee equal to the sum of the unamortized balance of leasing commissions and Tenant Improvement costs, using an interest factor of ten percent (10%) per annum plus four (4) months of Annual Base Rent (the \"Termination Fee\").",
+   "char_start": 3271,
+   "char_end": 3793,
+   "location": "6., char 3271"
+  },
+  "note": null
+ },
+ {
+  "id": "D20-89d9ddc785",
+  "doc_id": "D20",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 21362.0,
+  "unit": "sq ft",
+  "effective_from": "2009-01-01",
+  "effective_to": null,
+  "effective_inferred": false,
+  "signed_date": "2007-12-17",
+  "authoritative": true,
+  "span": {
+   "doc_id": "D20",
+   "quote": "relating to approximately 21,362 square feet of space (the \"Premises\") located in Bryant Lake Business Center, Eden Prairie, Minnesota.",
+   "char_start": 715,
+   "char_end": 850,
+   "location": "2, char 715"
+  },
+  "note": null
+ }
+]

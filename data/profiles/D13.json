@@ -1,0 +1,28 @@
+{
+ "doc_id": "D13",
+ "url": "https://www.sec.gov/Archives/edgar/data/882508/000110465908068698/a08-25643_1ex10d20.htm",
+ "filer_cik": "882508",
+ "title": "SECOND AMENDMENT TO LEASE",
+ "doc_type": "amendment",
+ "relevant": true,
+ "tenant": "QUICKLOGIC CORPORATION, a Delaware corporation",
+ "landlord": "NETAPP, INC., a Delaware corporation",
+ "premises": "1277 Orleans Drive in Sunnyvale, California",
+ "signed_date": "2008-09-25",
+ "effective_date": null,
+ "original_lease_date": "1996-06-17",
+ "amendment_ordinal": 2,
+ "amends": [
+  "Lease dated June 17, 1996",
+  "First Addendum to Lease date June 17, 1996",
+  "Acceptance Agreement dated December 10, 1996",
+  "First Amendment to Lease dated July 31, 2002"
+ ],
+ "succession": [
+  {
+   "old": "Network Appliance, Inc., a Delaware corporation, successor-in-interest to Orleans Properties, LLC, a Delaware limited liability company, successor-in-interest to Westcore OP Orleans, LP, a Delaware limited partnership, successor-in-interest to Orchard Moffett Investors, a California general partnership, and Kairos, LLC, a California limited liability company",
+   "new": "NETAPP, INC., a Delaware corporation"
+  }
+ ],
+ "summary": "This document extends the lease term by 45 months to December 31, 2012, adjusts the Base Monthly Rent, and modifies certain other lease terms for the premises located at 1277 Orleans Drive, Sunnyvale, California."
+}

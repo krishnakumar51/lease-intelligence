@@ -1,0 +1,2 @@
+# Keep the cached filings byte for byte: citations are character offsets into data/text.
+data/** -text

@@ -1,0 +1,282 @@
+[
+ {
+  "id": "D18-199433af98",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "landlord",
+  "value": "Glenborough Properties, L.P., a California limited partnership",
+  "unit": null,
+  "effective_from": "1998-10-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "This Lease between Glenborough Properties, L.P., a California limited\npartnership (herein Landlord) and Nonvolatile Electronics, Inc., a Minnesota\ncorporation (herein Tenant), is dated for reference purposes only as of this 1\nday of October, 1998.",
+   "char_start": 150,
+   "char_end": 397,
+   "location": "char 150"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-f961f5db98",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "tenant",
+  "value": "Nonvolatile Electronics, Inc., a Minnesota corporation",
+  "unit": null,
+  "effective_from": "1998-10-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "This Lease between Glenborough Properties, L.P., a California limited\npartnership (herein Landlord) and Nonvolatile Electronics, Inc., a Minnesota\ncorporation (herein Tenant), is dated for reference purposes only as of this 1\nday of October, 1998.",
+   "char_start": 150,
+   "char_end": 397,
+   "location": "char 150"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-f28423655f",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "premises_address",
+  "value": "11405-11411 Valley View Road, Unit 4, Eden Prairie, Minnesota",
+  "unit": null,
+  "effective_from": "1998-10-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "PREMISES: That portion of the Building containing approximately 12,832\nsquare feet of Usable Area (consisting of 8,373 square feet of office space\nand 4,459 square feet of warehouse space), shown by diagonal lines on Exhibit\n\"A\", located at 11405-11411 Valley View Road, Eden Prairie, Minnesota, and\nknown as Unit 4.",
+   "char_start": 3959,
+   "char_end": 4275,
+   "location": "2.13., char 3959"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-0da588f462",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "premises_area_sqft",
+  "value": 12832.0,
+  "unit": "sq ft",
+  "effective_from": "1998-10-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "PREMISES: That portion of the Building containing approximately 12,832\nsquare feet of Usable Area (consisting of 8,373 square feet of office space\nand 4,459 square feet of warehouse space), shown by diagonal lines on Exhibit\n\"A\", located at 11405-11411 Valley View Road, Eden Prairie, Minnesota, and\nknown as Unit 4. For purposes of this lease, the Premises is deemed to contain\napproximately 12,832 square feet of Usable Area.",
+   "char_start": 3959,
+   "char_end": 4386,
+   "location": "2.13., char 3959"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-6cf0c9bd95",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "commencement_date",
+  "value": "1998-11-01",
+  "unit": null,
+  "effective_from": "1998-10-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "2.3. COMMENCEMENT DATE: November 1,1998.",
+   "char_start": 1752,
+   "char_end": 1792,
+   "location": "2.2., char 1752"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-2509bc26d8",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "expiration_date",
+  "value": "2003-12-31",
+  "unit": null,
+  "effective_from": "1998-10-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "2.5. EXPIRATION DATE: December 31, 2003, unless otherwise sooner terminated in\naccordance with the provisions of this Lease.",
+   "char_start": 2092,
+   "char_end": 2216,
+   "location": "2.4., char 2092"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-c9f3c17c5b",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 7879.09,
+  "unit": "USD/month",
+  "effective_from": "1998-11-01",
+  "effective_to": "1998-12-31",
+  "effective_inferred": false,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "$ 7,879.09 beginning 11/1/98 ending 12/31/98",
+   "char_start": 2748,
+   "char_end": 2792,
+   "location": "2.9., char 2748"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-be011cc741",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 8287.0,
+  "unit": "USD/month",
+  "effective_from": "1999-01-01",
+  "effective_to": "1999-12-31",
+  "effective_inferred": false,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "$ 8,287.00 beginning 1/1/99  ending 12/31/99",
+   "char_start": 2798,
+   "char_end": 2842,
+   "location": "2.9., char 2798"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-f6a69ef87f",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 8533.0,
+  "unit": "USD/month",
+  "effective_from": "2000-01-01",
+  "effective_to": "2000-12-31",
+  "effective_inferred": false,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "$ 8,533.00 beginning 1/1/00  ending 12/31/00",
+   "char_start": 2848,
+   "char_end": 2892,
+   "location": "2.9., char 2848"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-526dc350cc",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 8790.0,
+  "unit": "USD/month",
+  "effective_from": "2001-01-01",
+  "effective_to": "2001-12-31",
+  "effective_inferred": false,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "$ 8.790.00 beginning 1/1/01  ending 12/31/01",
+   "char_start": 2898,
+   "char_end": 2942,
+   "location": "2.9., char 2898"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-7230b56467",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 9057.0,
+  "unit": "USD/month",
+  "effective_from": "2002-01-01",
+  "effective_to": "2002-12-31",
+  "effective_inferred": false,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "$ 9,057.00 beginning 1/1/02  ending 12/31/02",
+   "char_start": 2948,
+   "char_end": 2992,
+   "location": "2.9., char 2948"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-ecf245d43f",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "monthly_base_rent",
+  "value": 9325.0,
+  "unit": "USD/month",
+  "effective_from": "2003-01-01",
+  "effective_to": "2003-12-31",
+  "effective_inferred": false,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "$ 9,325.00 beginning 1/1/03  ending 12/31/03",
+   "char_start": 2998,
+   "char_end": 3042,
+   "location": "2.9., char 2998"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-94c28b3277",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "tenant_share_pct",
+  "value": 14.0,
+  "unit": null,
+  "effective_from": "1998-10-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "2.18. TENANT'S PROPORTIONATE SHARE: l4%.",
+   "char_start": 4815,
+   "char_end": 4855,
+   "location": "2.16., char 4815"
+  },
+  "note": null
+ },
+ {
+  "id": "D18-0fe9e333bf",
+  "doc_id": "D18",
+  "lease_id": "",
+  "type": "parking_spaces",
+  "value": 0.0,
+  "unit": null,
+  "effective_from": "1998-10-01",
+  "effective_to": null,
+  "effective_inferred": true,
+  "signed_date": "1998-10-01",
+  "span": {
+   "doc_id": "D18",
+   "quote": "2.12. PARKING: Tenant shall be entitled to the nonexclusive use of 0 parking\nspaces and the exclusive use 0 parking spaces located on the Property.",
+   "char_start": 3541,
+   "char_end": 3688,
+   "location": "2.11., char 3541"
+  },
+  "note": null
+ }
+]

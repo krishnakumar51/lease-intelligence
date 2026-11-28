@@ -1,0 +1,9 @@
+{
+  "doc_id": "D18",
+  "url": "https://www.sec.gov/Archives/edgar/data/724910/000072491002000010/oldlease.txt",
+  "sha256": "5b2e5559de8776c03c13d54b4fcf4e9e48bc540438932e35d84aeb06a75d14e0",
+  "raw_file": "D18.txt",
+  "fetched_at": "2026-11-28T07:11:20.692376+00:00",
+  "cleaner_version": "1",
+  "chars": 125404
+}

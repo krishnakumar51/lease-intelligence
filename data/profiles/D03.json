@@ -1,0 +1,22 @@
+{
+ "doc_id": "D03",
+ "url": "https://www.sec.gov/Archives/edgar/data/724910/000072491020000010/bldg-lease-renewal_8K.htm",
+ "filer_cik": "724910",
+ "title": "CURRENT REPORT ON FORM 8-K (AMENDMENT NO. 4)",
+ "doc_type": "other_lease_doc",
+ "relevant": true,
+ "tenant": "NVE Corporation",
+ "landlord": "GRE – Bryant Lake, LLC",
+ "premises": "11409 Valley View Road, Eden Prairie, Minnesota",
+ "signed_date": "2020-03-02",
+ "effective_date": null,
+ "original_lease_date": "1998-10-01",
+ "amendment_ordinal": 5,
+ "amends": [
+  "Lease dated October 1, 1998"
+ ],
+ "succession": [],
+ "summary": "This document is a Form 8-K/A reporting the execution of the Fifth Amendment to the lease agreement between NVE Corporation and GRE – Bryant Lake, LLC, extending the lease term for 63 months, adjusting base rent, and providing tenant improvements and other terms.",
+ "original_doc_type": "amendment",
+ "manual_correction": "doc_type changed from amendment to other_lease_doc: this is an 8-K/A cover body that summarises the Fifth Amendment; the amendment text is a separate exhibit (D01)."
+}
