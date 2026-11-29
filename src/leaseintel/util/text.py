@@ -40,6 +40,47 @@ def readable_quote(quote: str) -> str:
     return normalize_ws(quote.translate(_C1_TO_CP1252))
 
 
+# A numbered heading: at the start of a line, "4.", "2.9." or "4.2.1" (parts of at most two digits,
+# so not a year or a house number), perhaps with "(a)", then a title that starts with a capital or a
+# quotation mark. A bare number is never one: in these filings it is often a page number.
+_HEADING = re.compile(
+    r"(?m)^[ \t|]*((?:\d{1,2}(?:\.\d{1,2})+\.?|\d{1,2}\.)(?:\([a-z]\))?)"
+    r"(?=[\s|]+[A-Z\"\u201c\x93(])"
+)
+# Between a heading and a quote, any of these means the quote may no longer be under that heading:
+# a signature block, a line opening another part, or a lettered number such as "4.A" or "4.2a".
+_SECTION_END = re.compile(
+    r"(?i:in\s+witness\s+whereof)"
+    r"|(?m:^[ \t|]*(?:EXHIBIT|ADDENDUM|SCHEDULE|ATTACHMENT|ARTICLE|SECTION|RIDER)\b)"
+    r"|(?m:^[ \t|]*\d{1,2}\.(?:\d{1,2}\.?)*[A-Za-z]\b)"
+)
+
+
+def citation_location(text: str, hint: str | None, start: int, end: int) -> str:
+    """The `location` of a citation: "characters START-END", led by "section N, " if N is certain.
+
+    `hint` is what extraction cached ("4., char 1792"): the nearest number before the quote, which
+    can be a page number, a year or a word. Its number is kept only if it is also the nearest real
+    heading in `text` at or before `start`, with nothing between that ends the section. This is
+    still a reading of layout: a numbered list item, or numbering that restarts in an exhibit,
+    looks the same as a section.
+    """
+    offsets = f"characters {start}-{end}"
+    cached = (hint or "").rpartition(", char ")[0]
+    if not cached:
+        return offsets
+    nearest = None
+    for heading in _HEADING.finditer(text):
+        if heading.start(1) > start:
+            break
+        nearest = heading  # includes a heading that the quote itself starts with
+    if nearest is None or nearest.group(1) != cached:
+        return offsets
+    if _SECTION_END.search(text, nearest.end(1), start):
+        return offsets
+    return f"section {cached.rstrip('.')}, {offsets}"
+
+
 # EDGAR wrapper lines ("EX-10 4 lease-5.htm"), which differ between copies of one document.
 _FILING_HEADER = re.compile(
     r"\A\s*(?:<DOCUMENT>.*?<TEXT>|EX-[\d.]+\s+\d+\s+\S+\.(?:html?|txt))", re.DOTALL

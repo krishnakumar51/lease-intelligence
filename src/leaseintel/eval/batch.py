@@ -11,6 +11,7 @@ import asyncio
 import csv
 import io
 import json
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
@@ -134,11 +135,15 @@ async def answer_rows(
     return answers
 
 
+# JSON allows these unescaped, but quotes are stored text and some readers split lines at U+0085
+# or U+2028. Written as \uXXXX they decode to the same characters.
+_ESCAPED = re.compile("[\x7f-\x9f\u2028\u2029]")
+
+
 def to_jsonl(answers: Sequence[Answer]) -> str:
     """The output format, defined here only: one answer as JSON on each line."""
-    return "".join(
-        json.dumps(a.model_dump(mode="json"), ensure_ascii=False) + "\n" for a in answers
-    )
+    lines = (json.dumps(a.model_dump(mode="json"), ensure_ascii=False) for a in answers)
+    return "".join(_ESCAPED.sub(lambda m: f"\\u{ord(m[0]):04x}", line) + "\n" for line in lines)
 
 
 async def run_batch(
@@ -149,7 +154,11 @@ async def run_batch(
     concurrency: int = 3,
     per_question_timeout_s: float = 150.0,
 ) -> list[Answer]:
-    rows = parse_questions(csv_path.read_text(encoding="utf-8-sig"))
+    try:
+        text = csv_path.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise BatchFileError("the file is not UTF-8 text; save it as CSV UTF-8") from exc
+    rows = parse_questions(text)
     answers = await answer_rows(
         agent, rows, concurrency=concurrency, per_question_timeout_s=per_question_timeout_s
     )

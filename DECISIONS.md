@@ -43,9 +43,10 @@ Detail is in [ARCHITECTURE.md](ARCHITECTURE.md).
 - Three cached values predate the number check; D21 rent is deliberately not re-extracted.
 - Cached facts were hand-corrected (D03, D08, D11, D13, D20).
 - Old allowances and options may look current or repeat.
-- No remove command: delete five files (raw, text, meta, profiles, facts), restart; Neo4j needs clearing.
+- No remove command; see README.
 - Only text files are checked before a load.
-- Batch command `leaseintel eval`: format unchecked against brief section 5.
+- `leaseintel eval` vs section 5: blank `as_of_date` is null; error lines exit 0; `/ask` rejects an empty date; fix C unapplied.
+- Citation section numbers are read from layout.
 - The Neo4j adapter is thinly tested.
 - Python dependencies are unpinned.
 - The container runs as root.

@@ -55,6 +55,9 @@ per the author.
 - Network calls need a deadline; use `run_bounded` for fan-out. (Known gap: some Neo4j reads have none.)
 - Tests are offline: `MemoryGraphStore` and fake models. A change in answers needs a test.
 - `util/dates.py` and `frontend/src/dates.ts` must change together (`tests/date_cases.json`).
+- `sources[].quote` is the stored text at `char_start:char_end`: never clean it on the server. The UI
+  cleans it on screen; `display_clean` and `frontend/src/text.ts` change together
+  (`tests/display_cases.json`).
 - Never fall back from lxml to `html.parser`: citation offsets depend on lxml's output.
 
 ## Sharp edges

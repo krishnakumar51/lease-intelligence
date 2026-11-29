@@ -125,8 +125,10 @@ flowchart LR
 5. **retrieve_text**: only if every asked term is `not_found` without a removal.
 6. **compose**: deterministic sentences. *LLM rephrasing only if `LLM_POLISH=true`* and the status is
    `answered`; it is sent the draft and quotes, not the question.
-7. **verify**: each cited quote is located again. If one fails (or the text cannot be read), the whole
-   answer is withheld: `not_found`, `source_unavailable`. The finished answer is cleaned for display.
+7. **verify**: each cited quote is located again in the stored text. If one fails (or the text cannot be
+   read), the whole answer is withheld: `not_found`, `source_unavailable`. A source's `quote` is then
+   set to the stored text at the offsets found, and its `location` is built (below). The rest of the
+   finished answer is cleaned for display; `sources` are not.
 
 So a typical question uses **no model call**. The model never chooses a value or a date.
 
@@ -183,7 +185,12 @@ cells; `frontend/src/dates.ts` is its copy for the date box, tested against `tes
 - `reason`: `not_found`, `removed_term`, `needs_date`, `multiple_companies`, `source_unavailable`,
   `error`, or `multiple_values_same_document` (with `conflicting`).
 - Shown text maps cp1252 control characters to punctuation and drops unmappable ones. Verification
-  uses the stored text; a shown quote can therefore differ from the raw characters.
+  uses the stored text. `sources[].quote` is the exception: it is returned unchanged, and the UI cleans
+  it on screen (`frontend/src/text.ts`, the twin of `display_clean`, both tested against
+  `tests/display_cases.json`). The source viewer's text, `closest_text`, `facts_used`, `superseded`,
+  the lease pages and change reports are cleaned by the server. Clicking a citation sends its offsets,
+  and the server splits the stored text there before cleaning, so the highlight does not depend on the
+  quote's characters.
 - The LLM rephrasing check compares numbers, dates, amounts and capitalised words, **not meaning**: a
   negation would pass.
 
@@ -208,9 +215,33 @@ cells; `frontend/src/dates.ts` is its copy for the date box, tested against `tes
 - `check-config` masks secrets, the budget and both prices.
 - A one-off `bs4.FeatureNotFound` on the development machine was Windows Smart App Control blocking an
   `lxml` file; the cleaner now reports the real cause but cannot prevent such a block.
-- The batch line format (an `/ask` reply per line) was the user's choice while section 5 of the brief
-  was unavailable; it is defined only in `eval/batch.py: to_jsonl`. `POST /batch` takes the CSV as the
-  request body (no upload library); requiring `text/csv` makes browsers preflight it.
+- The batch line format (an `/ask` reply per line) was chosen before section 5 of the brief was
+  compared; it is defined only in `eval/batch.py: to_jsonl`. C1 characters, U+2028 and U+2029 are
+  written as `\uXXXX` so that no reader splits a line inside a quote. `POST /batch` takes the CSV as
+  the request body (no upload library); requiring `text/csv` makes browsers preflight it.
+- **Section 5 comparison** (offline, memory graph, no model; four samples through `eval`, one through
+  `/ask`): the required fields and `status` words match; README lists the limits (blank `as_of_date`
+  is `null`, error lines exit 0, `/ask` rejects `""`, an invalid question's row does not return its
+  date). That last one has a proposed fix that was not applied.
+
+## Citation location
+
+Extraction caches a hint such as `4., char 1792`: the nearest preceding number at the start of a line.
+It can be a page number, a year or a word, so `util/text.py: citation_location` builds the returned
+value when answering (cached facts are unchanged). The result is `characters START-END`, led by
+`section N, ` only if all of these hold:
+
+- N is the cached number, and also the nearest **real heading** at or before the quote's start: a line
+  starting with a dotted number (`4.`, `2.9.`, `4.2.1`; parts of at most two digits), followed by a
+  title that starts with a capital or a quotation mark;
+- nothing between them ends the section: "IN WITNESS WHEREOF", a line starting `EXHIBIT`, `ADDENDUM`,
+  `SCHEDULE`, `ATTACHMENT`, `ARTICLE`, `SECTION` or `RIDER`, or a lettered number such as `4.A`.
+
+Of the 171 loaded facts, 97 get a section. 58 had a bare cached number; 8 had a dotted one that is not
+used. Seven of those 8 were wrong (signature blocks, or a quote starting under the next heading); one
+(D02 1.5) is right but its damaged title fails the check. It is still a reading of layout: a numbered
+list item, or numbering that restarts in an exhibit, looks like a section. `GET /leases/{id}/current`
+still returns the cached hint (the UI does not show `location`).
 
 ## Retrieval
 
@@ -346,7 +377,8 @@ The short list is in DECISIONS.md.
 
 Tests are offline, with the memory graph and fake model and download objects. The shared fixtures in
 `tests/conftest.py` are synthetic text modelled on figures in the real filings; some tests quote short
-passages from them. Earlier live runs used Gemini (`gemini-3.5-flash-lite`): targeted re-extractions
+passages from them. `tests/test_citations_output.py` also reads the committed `data/` (without writing
+to it) to check the citation of every loaded fact. Earlier live runs used Gemini (`gemini-3.5-flash-lite`): targeted re-extractions
 (25 requests) and behaviour questions through `/ask` (18 requests, 17 of 22 passed; after fixes, 2
 requests and 21 of 22, the failure being a rent-free month, with one expected value changed to match
 the chosen date rule).

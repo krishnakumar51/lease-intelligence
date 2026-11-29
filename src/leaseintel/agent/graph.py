@@ -37,7 +37,7 @@ from leaseintel.graph.store import GraphStore
 from leaseintel.llm.client import LLM
 from leaseintel.retrieval.bm25 import Passage
 from leaseintel.util.dates import AMBIGUOUS, IMPOSSIBLE, inferred_note, problem_message
-from leaseintel.util.text import display_clean, locate_quote
+from leaseintel.util.text import citation_location, display_clean, locate_quote
 
 log = logging.getLogger(__name__)
 
@@ -106,8 +106,11 @@ class LeaseAgent:
         try:
             async with asyncio.timeout(self._deadline_s):
                 result = await self._graph.ainvoke(state)
-            # cleaned last: quotes are verified against the unchanged text first
-            return Answer.model_validate(display_clean(result["answer"].model_dump()))
+            # cleaned last: quotes are verified against the unchanged text first. `sources` are
+            # left as they are: each quote is exactly the stored text at its offsets.
+            answer = result["answer"]
+            shown = display_clean(answer.model_dump(exclude={"sources"}))
+            return Answer.model_validate({**shown, "sources": answer.sources})
         except TimeoutError:
             return Answer(
                 question_id=question_id,
@@ -552,11 +555,19 @@ class LeaseAgent:
         verified: list[Source] = []
         failed: list[str] = []  # documents whose cited quote could not be verified
         for s in answer.sources:
-            span = self._locate(s.doc_id, s.quote)
-            if span is None:
+            text = self._text(s.doc_id)
+            span = None if text is None else locate_quote(text, s.quote)
+            if text is None or span is None:
                 failed.append(s.doc_id)
                 continue
-            verified.append(s.model_copy(update={"char_start": span[0], "char_end": span[1]}))
+            start, end = span
+            cited = {
+                "quote": text[start:end],  # the stored text itself, not the cached copy of it
+                "char_start": start,
+                "char_end": end,
+                "location": citation_location(text, s.location, start, end),
+            }
+            verified.append(s.model_copy(update=cited))
         # the listed facts are shown too, so each also needs its quote in the stored text
         facts_used, superseded = (
             [r for r in refs if self._locate(r.doc_id, r.quote) is not None]

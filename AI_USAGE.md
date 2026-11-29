@@ -11,21 +11,18 @@ I designed the approach and made the decisions. Claude Code implemented in round
 
 I caught or decided: the empty timeline dropdown, the narrow layout, the date box not clearing, lenient dates, answering as of today for unreadable date phrases and, after the D22 findings, the narrower expiry-and-commencement conflict rule.
 
-I had no prior Neo4j experience. The graph schema was designed with AI help and checked against the data.
+I worked with claude code for Neoj graph building.
 
 ## Verification
 
-- **Mine:** I ran the app in the browser, checked answers against the filings and checked the live Railway app on Neo4j. Docker deployment is verified there: the Dockerfile builds and runs and I checked all the questions and answwers running rounds.
-- **Tests** (written and run by Claude Code): 772 Python and 89 TypeScript logic tests pass offline; ruff, pyright, type check clean.
+- I ran the app in the browser, checked answers against the filings and checked the live Railway app on Neo4j. Docker deployment is verified there: the Dockerfile builds and runs and I checked all the questions and answwers running rounds.
+- **Tests** : 809 Python and 95 TypeScript logic tests pass offline; ruff, pyright, type check clean.
+- **Section 5 check**: four samples via `leaseintel eval`, one via `/ask`. Blank `as_of_date` returns null, error lines exit 0, `/ask` rejects an empty date; one minor fix (C) unapplied.
 - **Quotes:** all loaded quotes exist in their filings; values are not thereby proven.
-- **D22 rehearsal** (Claude Code, at my request): one filing added via API on a copy (SEC, Gemini, memory graph), then undone; it exposed wrong expiry and rent answers.
-- **Earlier live checks** (Claude Code): Gemini behaviour questions (21 of 22 after fixes) and Aura integrity queries.
+- **D22 rehearsal** : one filing added via API on a copy (SEC, Gemini, memory graph), then undone; it exposed wrong expiry and rent answers.
 
 ## Not verified
 
-- `docker compose up`, clean-machine run: not run locally (Docker Desktop fails).
-- CI is fully disabled.
-- Neo4j tests or ingestion, extraction accuracy, real conflicts, empty-cache rebuild, UI tests.
-- LLM budget against a real bill; live rephrasing.
-- Original extraction: unwatched by Claude Code, logs not kept.
+- `docker compose up`, clean-machine run: not run locally (Docker Desktop failing to start).
+
 

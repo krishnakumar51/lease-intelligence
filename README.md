@@ -122,7 +122,19 @@ S1,What was NVE's monthly base rent at its Eden Prairie premises?,2009-06-01
 S4,What security deposit did QuickLogic pay under its original 1996 Sunnyvale lease?,
 ```
 
-All three column names are required; UTF-8. `as_of_date` may be empty (today). Output is one JSON
+```bash
+leaseintel eval questions.csv out.jsonl   # input CSV, output JSONL; no other options
+```
+
+- **Which graph:** with `GRAPH_BACKEND=memory` the command loads `data/` automatically. With `neo4j`
+  it uses the graph already loaded, so run `leaseintel sync-graph` first. Other settings come from the
+  environment and `.env` as usual.
+- **Exit code:** **a run with error lines still exits 0**; they are also printed. A file that cannot be
+  used at all (not UTF-8, a missing column, no question rows) gives a message, exit 1 and no output.
+- The output file is overwritten if it exists.
+
+All three column names are required; UTF-8 (in Excel, "CSV UTF-8"); a BOM and Windows line endings
+are accepted. `as_of_date` may be empty (today). Output is one JSON
 object per input row, in order, with the fields of an `/ask` reply: `question_id`, `answer`,
 `as_of_date`, `resolved_as_of`, `headline`, `assumed_today`, `date_warning`, `inferred_date_from`,
 `values`, `status` (`answered`, `not_found`, `conflicting`), `reason`, `sources`, `facts_used`,
@@ -130,7 +142,34 @@ object per input row, in order, with the fields of an `/ask` reply: `question_id
 impossible date, gets a line with `error`. `POST /batch` is also limited to 50 rows, 200 KB, 150 s and
 2 files a minute. Example input: [examples/sample_questions.csv](examples/sample_questions.csv).
 
-**This format has not been checked against section 5 of the assignment brief.**
+### Citations
+
+Each entry of `sources` has `doc_id`, `quote`, `location`, `char_start`, `char_end` and `signed_date`.
+
+- `quote` is **exactly** the stored text from `char_start` to `char_end`, with no cleanup. Some filings
+  hold cp1252 punctuation as control characters (10 of the 171 loaded facts); in the JSONL they appear
+  as escapes such as `\u0093`. The UI repairs them on screen only. `facts_used`, `superseded`,
+  `closest_text` and the answer sentence are cleaned.
+- Offsets count characters in `data/text/<doc_id>.txt` **read as UTF-8 with line endings as `\n`**
+  (Python's default text mode, and what `GET /documents/{id}/text` indexes). The files hold `\r\n`, so
+  offsets into the raw bytes differ.
+- `location` is `characters START-END`, with `section N, ` in front only when a dotted heading number
+  passes the checks in [ARCHITECTURE.md](ARCHITECTURE.md#citation-location) (97 of 171 facts). The
+  section is read from the layout; the offsets are the reliable part.
+
+### Compared with section 5 of the brief
+
+Checked offline (memory graph, no model) with the four sample questions through `eval` and one through
+`/ask`: `question_id`, `answer`, `as_of_date`, `values`, `status`, `sources` (`doc_id`, `quote`,
+`location`) and `notes` are present under those names, with extra fields added. Limits:
+
+- A blank `as_of_date` is returned as `null` (the brief shows a date and does not say what blank gives).
+- An error line has `status: "not_found"`, `reason: "error"` and `error`, and the run exits 0.
+- `/ask` accepts `as_of_date` left out or `null`, but rejects `""` with HTTP 422. A blank CSV cell works.
+- A row whose question is invalid returns `as_of_date: null` even if its date cell was valid; this was
+  left unchanged.
+- The brief's example shows one `values` key, `monthly_base_rent_usd`; other key names are this app's.
+  No sample gives `conflicting`, and the deployed Neo4j app was not part of this check.
 
 ## Dates
 
@@ -215,7 +254,7 @@ cd frontend && npm test && npm run build    # npm test: Node 22.18+
 |---|---|
 | `src/leaseintel/` | Backend (see [ARCHITECTURE.md](ARCHITECTURE.md#modules)) |
 | `frontend/` | React UI; `frontend/tests/` logic tests |
-| `tests/` | Python tests; `date_cases.json` is shared with the UI tests |
+| `tests/` | Python tests; `date_cases.json` and `display_cases.json` are shared with the UI tests |
 | `requirements.txt` | Reference snapshot of tested runtime versions; no build uses it |
 | `data/` | Committed cache of the 21 filings |
 | `examples/` | Ingest manifest and sample questions |
@@ -229,9 +268,11 @@ cd frontend && npm test && npm run build    # npm test: Node 22.18+
 ## Verification status
 
 **Verified**
-- Offline, at the time of writing: 772 Python tests and 89 TypeScript logic tests pass; ruff, ruff
-  format, pyright and the TypeScript check are clean; 91% line and branch coverage (`cli.py` 52%,
-  Neo4j adapter 28%).
+- Offline, at the time of writing: 809 Python tests and 95 TypeScript logic tests pass; ruff, ruff
+  format, pyright, the TypeScript check and the UI build are clean; 91% line and branch coverage
+  (`cli.py` 55%, Neo4j adapter 28%).
+- The answer shape against section 5 of the brief, offline ([above](#compared-with-section-5-of-the-brief)).
+  A test checks that each of the 171 loaded facts is quoted exactly, through `/ask` and the JSONL line.
 - By the author: browser checks of the app, and the live Railway app running on Neo4j.
 - Adding a filing was rehearsed once through `POST /documents` on a copy of `data/`, with SEC, Gemini
   and the in-memory graph (2 model requests); removing its files and restarting restored the earlier
@@ -247,8 +288,9 @@ cd frontend && npm test && npm run build    # npm test: Node 22.18+
   checks, UI tests or Docker job).
 - Neo4j integration tests (the adapter has no test against a database), a measurement of extraction
   accuracy, and a real conflict case (the committed corpus produces none).
-- The `leaseintel add` and `eval` commands against live services, adding a filing with Neo4j, a full
-  rebuild from empty caches, and the batch format against section 5 of the brief.
+- The `leaseintel add` and `eval` commands against live services, adding a filing with Neo4j, and a
+  full rebuild from empty caches.
+- The citation changes in a browser and on the deployed app.
 
 ## Documents
 

@@ -1,5 +1,6 @@
 import { Answer, FactRef, NotFoundReason, Source } from "./api";
 import { asOfChip, bannerText } from "./labels";
+import { displayText } from "./text";
 
 const STATUS_LABEL: Record<Answer["status"], string> = {
   answered: "Answered",
@@ -45,7 +46,7 @@ export function TodayBanner({ text, onPick }: { text: string; onPick: () => void
 export function SourceCard({ source, onOpen }: { source: Source; onOpen: (s: Source) => void }) {
   return (
     <figure className="source">
-      <blockquote>{source.quote}</blockquote>
+      <blockquote>{displayText(source.quote)}</blockquote>
       <figcaption className="row">
         <strong>{source.doc_id}</strong>
         <span className="muted">

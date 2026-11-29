@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/dates.test.ts tests/chat.test.ts"
+    "test": "node --test tests/dates.test.ts tests/chat.test.ts tests/text.test.ts"
   },
   "dependencies": {
     "react": "^18.3.1",

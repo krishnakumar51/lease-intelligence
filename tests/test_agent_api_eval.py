@@ -1242,10 +1242,11 @@ async def test_no_broken_characters_in_answers_or_api_output(agent_and_graph, st
 
     agent = LeaseAgent(AgentDeps(graph=graph, load_text=load, retriever=TextRetriever(load)))
     a = await agent.ask("Can NVE terminate its Eden Prairie lease?", date(2010, 1, 1))
-    # the quote was verified against the unchanged text, then cleaned for display
-    assert [s.quote for s in a.sources if s.doc_id == "D22"] == [SHOWN]
+    # a source quote is the stored text unchanged; everything else in the answer is cleaned
+    assert [s.quote for s in a.sources if s.doc_id == "D22"] == [RAW]
     assert any(r.doc_id == "D22" for r in a.facts_used)
-    assert not _BROKEN.search(json.dumps(a.model_dump(mode="json"), ensure_ascii=False))
+    rest = a.model_dump(mode="json", exclude={"sources"})
+    assert not _BROKEN.search(json.dumps(rest, ensure_ascii=False))
     with TestClient(_client(agent, graph, store, tmp_path)) as c:
         for path in ("/leases", f"/leases/{nve.id}/timeline"):
             body = c.get(path).text
