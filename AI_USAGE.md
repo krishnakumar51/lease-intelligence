@@ -93,10 +93,22 @@
 - Build round: CI and the Dockerfile moved to Node 22, `npm test` added to the CI checks job, and a
   `.dockerignore` added. The frontend commands were run from clean installs, offline, in a copy of the
   files Git would hold, with Node 24; no Node 22, Docker build or CI run was possible.
+- An ingest rehearsal, on the user's instruction and with live requests: one new QuickLogic filing
+  was added to a copy of `data/` with the memory graph (1 SEC download, 2 Gemini requests). The
+  assistant compared the answers with the filing's text and found the expiration wrong from its
+  signing and the rent wrong on 183 days, each with a verified citation; undid it by deleting five
+  files and restarting; and showed by hashes that `data/` and `.env` were unchanged. Neo4j was not
+  used.
+- A narrow fix after it. The assistant first stopped, because the requested rule applied to every
+  term would have changed five existing D02 answers; the user chose to apply it to expiration and
+  commencement dates only. Added: `conflicting` with `multiple_values_same_document`, a change-report
+  warning for every single-valued term, synthetic tests, a test marked as a known limitation for
+  replaced rent schedules, and the documented limitations. Before and after, offline, 14 questions,
+  the sample CSV, 672 date points and all 751 earlier tests gave identical results.
 - Git: the assistant made the first two commits when asked. It made no commits for the fixes above.
 
 ## What was verified by running
-- `pytest` (offline, 751 tests): resolver, cleaner, quote location, BM25, concurrency/timeouts, LLM
+- `pytest` (offline, 772 tests): resolver, cleaner, quote location, BM25, concurrency/timeouts, LLM
   client retries, linker, extractor validation, pipeline, agent, question parsing, API access and rate
   limit, download allowlist, concurrent adds, forced-run backup, batch eval. 85% line and branch
   coverage.
@@ -120,15 +132,16 @@
 - The lenient date rules on real users' wording, and the cleared boxes, composer hint and date banner
   in a browser. The 89 UI-logic tests (`npm test`) cover plain functions, not the page, and CI, now on
   Node 22, is set to run them but has not run on GitHub.
-- The Ingest and Batch tabs and the badge in a browser; adding a real filing (SEC and a live model),
-  also with Neo4j; the batch output against the assignment brief's format.
+- The Ingest and Batch tabs (and the new warning lines) and the badge in a browser; adding a filing
+  with Neo4j; the batch output against the assignment brief's format.
 - The dollar budget against a real provider: the `usage` fields it returns (including whether reasoning
   tokens are counted), how close characters / 4 is, and the total against the provider's bill.
 - A repeat of the full download and `process` run from empty caches, including whether it fits the
   provider's free-tier limits.
 - Extraction accuracy over the whole corpus: verified quotes do not prove every value, and several
   documents have known missing facts (DECISIONS.md, Known limitations).
-- A live run of `leaseintel eval`, and `leaseintel add` / `POST /documents` with a new filing.
+- A live run of `leaseintel eval` and of `leaseintel add`. `POST /documents` with a new filing was
+  rehearsed once (see above): with SEC, Gemini and the memory graph, not Neo4j, and for one filing.
 - `process --force` on the real `data/` or with a real model (tested only on temporary copies with a
   fake model).
 - The LLM rephrasing option with a real model after its check was added.

@@ -215,6 +215,16 @@ def removed_sentence(ftype: FactType, removal: Fact, as_of: date) -> str:
     )
 
 
+def same_document_sentence(ftype: FactType, facts: list[Fact], as_of: date) -> str:
+    """One document states several values: all are listed and none is chosen."""
+    said = [_value_text(ftype, f.value) for f in facts]
+    listed = f"{'; '.join(said[:-1])} and {said[-1]}"
+    return (
+        f"{facts[0].doc_id} states more than one {LABELS[ftype]}: {listed}. "
+        f"The code cannot tell which applies on {fmt_date(as_of)}."
+    )
+
+
 NO_DOCUMENT_FROM_PERIOD = "No document from that period is in the provided filings."
 
 

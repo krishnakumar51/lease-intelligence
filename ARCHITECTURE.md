@@ -138,7 +138,8 @@ companies are named, or a date in the question is ambiguous. One deadline covers
    - **expiration and commencement dates never end by themselves**; after the latest expiration it is
      still the answer, with a note that the term has passed;
    - single-valued types: the latest start wins, then the later signing date. Equal rank with different
-     values is `conflicting`, except within one document, where the clearest mention wins with a note;
+     values is `conflicting`. Within one document the clearest mention wins with a note, except for
+     expiration and commencement dates, which are `conflicting` (`multiple_values_same_document`);
    - options, rights and allowances: every fact in force is returned. A `delete` or `replace_all`
      ends all facts of its type from **earlier** documents from its effective date; a delete is never
      itself an answer, and cover pages remove nothing.

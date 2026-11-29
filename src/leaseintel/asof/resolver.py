@@ -7,9 +7,11 @@ Rules (also in DECISIONS.md):
   1. A fact is *known* on date D only if its document was signed on or before D.
   2. A fact is *in force* on D if effective_from <= D <= effective_to (open ends allowed).
   3. For single-valued facts the latest effective_from wins; ties go to the later-signed doc.
-  4. If the top candidates tie on both and disagree on value, the answer is `conflicting`,
-     unless they all come from one document: then its clearest mention is used (quote names
-     the unit or label, then earliest position) and a note says so.
+  4. If the top candidates tie on both and disagree on value, the answer is `conflicting`.
+     One exception: when they all come from one document and the term is not a date, its clearest
+     mention is used (quote names the unit or label, then earliest position) and a note says so.
+     For expiration and commencement dates there is no such tie-break: the answer is
+     `conflicting` with reason `multiple_values_same_document`.
   5. Multi-valued facts (options, termination rights...) return every applicable fact.
   6. Expiration and commencement dates never end by themselves, so an older one is never revived.
      Only a later one replaces them. A new expiration counts from its document's signing date.
@@ -42,9 +44,16 @@ class Resolution:
     facts: list[Fact] = field(default_factory=list)  # chosen fact(s)
     alternatives: list[Fact] = field(default_factory=list)  # conflicting candidates
     removed_by: Fact | None = None  # not_found only because this removal ended the term
+    reason: str | None = None  # MULTIPLE_VALUES_SAME_DOCUMENT, when conflicting for that
     superseded: list[Fact] = field(default_factory=list)  # in force on the date but overridden
     rent_coverage: str | None = None  # rent not_found: "gap" | "outside" (None: no rent periods)
     notes: list[str] = field(default_factory=list)
+
+
+MULTIPLE_VALUES_SAME_DOCUMENT = "multiple_values_same_document"
+# One document giving two of these for the same start is never settled by where a quote stands.
+# Dates only: for other terms two values are often two spellings (see DECISIONS.md).
+_NO_TIE_BREAK = NEVER_SELF_EXPIRING
 
 
 # Words showing that a quote says what its value is. Compared with whitespace removed, because
@@ -156,6 +165,24 @@ def _same_value(a: Fact, b: Fact) -> bool:
     return str(a.value).strip().lower() == str(b.value).strip().lower()
 
 
+def same_start_values(facts: Iterable[Fact]) -> list[tuple[FactType, date | None, list[Fact]]]:
+    """Where `facts` (of one document) give a single-valued term two different values that the
+    resolver treats as starting on the same date: (term, that date, one fact per value)."""
+    groups: dict[tuple[FactType, date | None, date | None], list[Fact]] = {}
+    for fact in facts:
+        if fact.type not in MULTI_VALUED:
+            groups.setdefault((fact.type, _starts(fact), fact.signed_date), []).append(fact)
+    found = []
+    for (fact_type, start, _), group in groups.items():
+        values: list[Fact] = []
+        for fact in sorted(group, key=lambda f: f.span.char_start):
+            if not any(_same_value(fact, other) for other in values):
+                values.append(fact)
+        if len(values) > 1:
+            found.append((fact_type, start, values))
+    return sorted(found, key=lambda x: (x[0].value, x[1] or date.min))
+
+
 def resolve(facts: Iterable[Fact], fact_type: FactType, as_of: date) -> Resolution:
     eligible = _eligible(facts, fact_type)
     candidates = [f for f in eligible if _in_force(f, as_of)]
@@ -180,7 +207,20 @@ def resolve(facts: Iterable[Fact], fact_type: FactType, as_of: date) -> Resoluti
     notes: list[str] = []
 
     disagree = any(not _same_value(winner, other) for other in top[1:])
-    if disagree and len({f.doc_id for f in top}) == 1:
+    one_document = len({f.doc_id for f in top}) == 1
+    if disagree and one_document and fact_type in _NO_TIE_BREAK:
+        label = fact_type.value.replace("_", " ")
+        return Resolution(
+            status="conflicting",
+            facts=[],
+            alternatives=top,
+            reason=MULTIPLE_VALUES_SAME_DOCUMENT,
+            notes=[
+                f"{MULTIPLE_VALUES_SAME_DOCUMENT}: {top[0].doc_id} states more than one {label} "
+                f"that applies from {_starts(top[0])}: " + "; ".join(str(f.value) for f in top)
+            ],
+        )
+    if disagree and one_document:
         winner = min(top, key=_clarity)
         notes.append("document states more than one value; used the clearest mention")
     elif disagree:

@@ -173,6 +173,11 @@ export function ChangeReportView({ report }: { report: ChangeReport }) {
           ))}
         </ol>
       )}
+      {report.warnings.map((w) => (
+        <p key={w} className="warning" role="alert">
+          {w}
+        </p>
+      ))}
       {report.notes.map((n) => (
         <p key={n} className="warning" role="note">
           {n}

@@ -14,12 +14,18 @@ const NOT_FOUND_REASON: Record<NotFoundReason, string> = {
   needs_date: "A date in the question can be read in two ways.",
   multiple_companies: "The question names more than one company.",
   source_unavailable: "A source quote could not be verified, so the answer was withheld.",
+  multiple_values_same_document:
+    "One document states more than one value, and the code cannot tell which applies on this date.",
   error: "The answer could not be completed.",
 };
 
 function reasonText(answer: Answer): string {
   if (answer.status === "answered") return "These facts were in force on the date, by the as-of rules.";
-  if (answer.status === "conflicting") return "Documents of equal standing give different values.";
+  if (answer.status === "conflicting") {
+    return answer.reason
+      ? NOT_FOUND_REASON[answer.reason]
+      : "Documents of equal standing give different values.";
+  }
   return NOT_FOUND_REASON[answer.reason ?? "not_found"];
 }
 

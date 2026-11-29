@@ -202,6 +202,8 @@ class NotFoundReason(StrEnum):
     MULTIPLE_COMPANIES = "multiple_companies"
     # a quote the answer relies on could not be found in the stored text, so nothing is stated
     SOURCE_UNAVAILABLE = "source_unavailable"
+    # status `conflicting`: one document gives two dates and nothing says which applies
+    MULTIPLE_VALUES_SAME_DOCUMENT = "multiple_values_same_document"
     ERROR = "error"  # the answer could not be completed
 
 
@@ -220,7 +222,8 @@ class Answer(BaseModel):
     inferred_date_from: str | None = None
     values: dict[str, Any] = Field(default_factory=dict)
     status: str = "not_found"  # answered | not_found | conflicting
-    reason: NotFoundReason | None = None  # set only when status is not_found
+    # set when status is not_found, and for a conflict inside one document
+    reason: NotFoundReason | None = None
     sources: list[Source] = Field(default_factory=list)
     facts_used: list[FactRef] = Field(default_factory=list)
     superseded: list[FactRef] = Field(default_factory=list)  # overridden or removed on that date

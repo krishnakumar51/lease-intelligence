@@ -116,7 +116,7 @@ function ValueTile({ value, onOpen }: { value: CurrentValue; onOpen: (s: Source)
         <strong>{value.text}</strong>
       ) : (
         <strong className="none">
-          {value.status === "conflicting" ? "Documents conflict" : "No value"}
+          {value.status === "conflicting" ? "Conflicting values" : "No value"}
         </strong>
       )}
       {value.note && <p className="muted">{value.note}</p>}

@@ -12,7 +12,9 @@ const LINES = [
 const LIMITATIONS = [
   "Values are only as good as the model's reading. Some facts are known to be missing (for example the D05 and D16 areas and the D08 renewal option), and scanned pages can lose more.",
   "Rent waivers and abatements are not modelled. For San Jose, a waived month can show the full scheduled rent, or only that no amount is stated.",
-  "The San Jose extension in D11 is conditional, and the expiration answer does not say so.",
+  "Conditions on an extension are not modelled: the San Jose extension in D11 is conditional, and the expiration answer does not say so.",
+  "An amendment that replaces a rent schedule does not stop the older rents applying, and rent-free months are not stored, so an older rent can be shown for them.",
+  "There is no command to remove an added document.",
   "The original 1996 QuickLogic lease is not in the filings. With no document signed before 2002, answers for earlier dates are not found; so are its commencement date and security deposit.",
   "Old allowances can all appear current, D11's renewal option is listed twice, and D01's option may be out of date.",
   "After a lease ends, only the expiration answer says that it has ended.",

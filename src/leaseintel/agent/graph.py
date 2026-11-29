@@ -467,6 +467,11 @@ class LeaseAgent:
                 values[compose.key_for(ftype)] = compose.values_for(ftype, res.facts)
                 answered[ftype] = res.facts
                 facts_used.extend(res.facts)
+            elif res.reason is not None:  # several values inside one document
+                sentences.append(
+                    compose.same_document_sentence(ftype, res.alternatives, state["as_of"])
+                )
+                facts_used.extend(res.alternatives)  # each is cited, with its quote
             elif res.status == "conflicting":
                 alt = "; ".join(f"{f.doc_id}: {f.value}" for f in res.alternatives)
                 sentences.append(f"The documents conflict on the {compose.LABELS[ftype]} ({alt}).")
@@ -506,6 +511,8 @@ class LeaseAgent:
         if status == "not_found":
             removed = bool(resolutions) and all(r.removed_by for r in resolutions.values())
             reason = NotFoundReason.REMOVED_TERM if removed else NotFoundReason.NOT_FOUND
+        if status == "conflicting" and any(r.reason for r in resolutions.values()):
+            reason = NotFoundReason.MULTIPLE_VALUES_SAME_DOCUMENT
         sources = compose.sources_for(facts_used)
         text = draft
         if status == "answered" and self._d.polish:

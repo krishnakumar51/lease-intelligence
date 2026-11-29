@@ -8,8 +8,19 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from leaseintel.asof.resolver import Resolution, resolve
-from leaseintel.domain.models import DocumentProfile, Fact, FactType, Lease
+from leaseintel.asof.resolver import (
+    MULTIPLE_VALUES_SAME_DOCUMENT,
+    Resolution,
+    resolve,
+    same_start_values,
+)
+from leaseintel.domain.models import (
+    NEVER_SELF_EXPIRING,
+    DocumentProfile,
+    Fact,
+    FactType,
+    Lease,
+)
 from leaseintel.graph.store import GraphStore
 from leaseintel.util.text import display_clean
 
@@ -85,6 +96,8 @@ class ChangeReport(BaseModel):
     effective_date: date | None
     lease: LeasePlace | None
     notes: list[str]
+    # one document giving a single-valued term two values from the same date
+    warnings: list[str] = []
     added: list[AddedType]
     rejected: list[RejectedFact] | None  # None: not recorded for this document
     checked: list[CheckedType]
@@ -182,6 +195,27 @@ async def _check(
     return checked, found, notes
 
 
+def _warnings(doc_id: str, mine: list[Fact]) -> list[str]:
+    """The date is the one the resolver treats each value as starting on. For an expiration
+    that is the signing date, whatever later start the document states."""
+    out = []
+    for ftype, start, facts in same_start_values(mine):
+        label = ftype.value.replace("_", " ")
+        values = "; ".join(str(f.value)[:_SHOWN_CHARS] for f in facts)
+        when = f"starting {start.isoformat()}" if start else "with no start date"
+        effect = (
+            f"While these are the latest, questions are answered as conflicting "
+            f"({MULTIPLE_VALUES_SAME_DOCUMENT})."
+            if ftype in NEVER_SELF_EXPIRING
+            else "A question may still be answered with ONE of them, chosen by its quote: check it."
+        )
+        out.append(
+            f"WARNING: {doc_id} gives more than one {label} {when}, as the app dates them: "
+            f"{values}. {effect}"
+        )
+    return out
+
+
 async def _lease_of(graph: GraphStore, doc_id: str) -> Lease | None:
     return next((x for x in await graph.list_leases() if doc_id in x.doc_ids), None)
 
@@ -200,6 +234,7 @@ async def build_change_report(
     notes: list[str] = []
     place = None
     added: list[AddedType] = []
+    warnings: list[str] = []
     checked: list[CheckedType] = []
     conflicts: list[Difference] = []
 
@@ -242,6 +277,7 @@ async def build_change_report(
                 "and no facts of this copy are loaded."
             )
         mine = [f for f in await graph.facts(lease.id) if f.doc_id == doc_id]
+        warnings = _warnings(doc_id, mine)
         for ftype in sorted({f.type for f in mine}):
             added.append(
                 AddedType(
@@ -270,6 +306,7 @@ async def build_change_report(
         effective_date=profile.effective_date,
         lease=place,
         notes=notes,
+        warnings=warnings,
         added=added,
         rejected=None if rejected is None else _rejected(rejected),
         checked=checked,

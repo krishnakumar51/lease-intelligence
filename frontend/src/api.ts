@@ -25,6 +25,7 @@ export type NotFoundReason =
   | "needs_date"
   | "multiple_companies"
   | "source_unavailable"
+  | "multiple_values_same_document" // with status "conflicting"
   | "error";
 
 export type Answer = {
@@ -137,6 +138,7 @@ export type ChangeReport = {
     chain: { doc_id: string; doc_type: string; signed_date: string | null }[];
   } | null;
   notes: string[];
+  warnings: string[];
   added: {
     type: string;
     facts: {

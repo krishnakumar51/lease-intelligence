@@ -47,6 +47,19 @@ an Aura graph keeps the added document.** The two then disagree:
 So mount a volume, or do not offer adding documents there (leave `ADMIN_TOKEN` unset). Run one server
 process: jobs are kept in its memory.
 
+### Adding filings: recommendations
+
+- **Add filings on your own machine**, check the result, then publish the `data/` you are happy with.
+  **On a public deployment leave `ADMIN_TOKEN` unset**: adding documents through the API is then
+  switched off (403), and no visitor can spend model requests or change the graph that way.
+- **Try a new filing on a copy first** (`DATA_DIR=<copy>`, `GRAPH_BACKEND=memory`). Read its change
+  report: its warnings and changed values, and the rejected facts. Then ask about dates it should
+  change and compare with the filing. A verified quote does not make an answer right: one amendment
+  that replaces a rent schedule gave wrong rents for some dates (DECISIONS.md, Known limitations).
+- **There is no remove command.** To take a filing out, delete its five files in `data/` (`raw/`,
+  `text/`, `meta/`, `profiles/`, `facts/`) and restart. With Neo4j, loading is refused while its text
+  is missing, so clear the graph first and then run `leaseintel sync-graph`.
+
 ## Run it (local Python 3.11+)
 
 The UI needs Node 22 (22.18 or newer), as used by the Dockerfile and CI.
@@ -105,7 +118,8 @@ graph was last loaded and what it holds; it is read again when an ingest ends.
   sent as `X-Admin-Token`). It shows the job's progress, then a change report: the document's type,
   its lease (new or existing) and place in the chain, the facts added and rejected, and **conflicts**:
   for each term the document states, the as-of rules run with and without it on the date it takes
-  effect, and a conflict or a changed value is listed. An address added before gives its existing id
+  effect, and a conflict or a changed value is listed. It also **warns** when the filing gives a
+  single-valued term two values from the same date. An address added before gives its existing id
   without downloading or reading it again.
 - **Batch** uploads a question CSV, previews the answers and downloads them as JSONL.
 

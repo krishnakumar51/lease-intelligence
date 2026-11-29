@@ -248,9 +248,34 @@ Each item: what was unclear, what I assumed, why. Anything marked **ASK** is wor
   comma or decimal point; the stored quote is unchanged. A value absent from the quote (annual
   rent / 12, a number in words) is still allowed.
 - Everything under `data/` is read and written as UTF-8, so the cache loads on any OS.
-- Different values of equal standing inside ONE document are not a `conflicting` answer: the quote that
-  names the unit or label wins, then the earliest one, and the answer says so. This can also hide a real
-  internal inconsistency, hence the note. Different documents still give `conflicting`.
+- **Dates: no tie-break inside one document.** When one document gives two different expiration (or
+  commencement) dates that the resolver treats as starting on the same day, the answer is
+  `conflicting` with reason `multiple_values_same_document`: every candidate is listed with its quote
+  and document, and the sentence says the code cannot tell which applies on that date. Found in a
+  rehearsal with a Fourth Amendment signed 2024-01-31 that states June 14, 2024 (end of the original
+  term) and June 14, 2027 (end of an extension): a new expiration counts from signing, so both
+  started that day, the earlier quote won, and the answer was "expired June 14, 2024" with a verified
+  citation. It is now withheld as conflicting; the code still does not work out the right date (2027,
+  if the extension's condition is met).
+- **Other single-valued terms keep the tie-break:** different values of equal standing inside ONE
+  document are not a `conflicting` answer; the quote that names the unit or label wins, then the
+  earliest one, and the answer says so. This can hide a real inconsistency, including a case like the
+  one above for rent or area. Different documents still give `conflicting`.
+- **Why not apply the date rule to every term (rejected).** It was measured on the 18-document corpus:
+  five answers of D02 would turn into conflicts for earlier dates. Tenant (2019-02-13 to 2020-09-22),
+  landlord and premises address (same dates) differ only in spelling or in how the party is
+  described. The other two are D02's contradictory cached values:
+  - **monthly base rent $31,413.30 vs $31,413.20, 2019-04-15 to 2020-04-14** (basic provisions
+    against the rent table);
+  - **rentable area 24,164 vs 24,161, 2019-02-13 to 2021-06-23.** 24,161 comes from the garbled
+    "24,16-1"; today's number check would reject it, but the cached fact predates it.
+
+  Today these answer $31,413.30 and 24,164, with a note. Applying the rule to all but the three text
+  terms would still have turned the rent and area into conflicts, so it was rejected too.
+- **The change report warns for every single-valued term** when the added document gives two values
+  from the same date, using the date the resolver treats each as starting (for an expiration the
+  signing date, not the later start the document states). For terms that keep the tie-break the
+  warning says an answer may still pick one. On the present corpus only D02 is warned about.
 
 ## Answer wording
 - **Each answer about a lease opens with "For <tenant> at <premises>:"**, as the latest lease document
@@ -447,17 +472,40 @@ Each item: what was unclear, what I assumed, why. Anything marked **ASK** is wor
   D06's reduced rate for unused sublease space is not shown either. The full feature would need an
   abatement fact type (period, amount or fraction, conditions such as "no default", and whether other
   charges still apply), a verified quote for each, and resolver rules combining it with the schedule.
-- **D11's extension is conditional.** It applies only if the landlord does not use its right to
-  terminate, tied to remedial work due by January 31, 2024. The right is stored as a
-  `termination_right`, but the expiration answer (2027-04-14) does not mention the condition.
+- **(b) Conditional extensions are not modelled.** An extension that applies only if a condition is
+  met is stored as an ordinary expiration date. D11's applies only if the landlord does not use its
+  right to terminate, tied to remedial work due by January 31, 2024. The right is stored as a
+  `termination_right`, but the expiration answer (2027-04-14) does not mention the condition. The
+  rehearsed Fourth Amendment moves that deadline and conditions its new extension the same way.
+- **(a) A replaced rent schedule still applies, and gaps fall back to old rent.** An amendment that
+  replaces a rent schedule does not stop the older rows applying, and rent-free ($0) rows are not
+  stored. Seen when rehearsing the Fourth Amendment (added as D22), which replaces D11's schedule:
+  rent was wrong on 183 of the 1,231 days from its signing to June 14, 2027, all answered from D11
+  with a verified quote. D11's rows won where they start later than D22's (2024-04-15 to 2024-06-14
+  answered $30,205.00, not $35,382.24; April 15 to May 14 of 2025 and 2026 answered the next year's
+  rent), and filled D22's rent-free months of 2025 and 2026 (May 15 to June 14). **Not fixed.**
+  A test records the behaviour (`test_known_limitation_a_replaced_rent_schedule_still_applies`).
 - **D02 contradicts itself:** monthly base rent is $31,413.30 in the basic provisions and $31,413.20 in
-  the rent table. The answer uses .30 and notes that the document states more than one value.
+  the rent table, and its cached area is both 24,164 and 24,161 (see Numbers and same-document
+  disagreement). The answers use .30 and 24,164 and note that the document states more than one value.
 - **Past allowances all appear current.** Allowances are multi-valued and rarely given an end date: NVE
   on 2026-06-01 returns five (D09, D05, D20, D01, D08), including ones tied to past work deadlines.
 - **Repeated option.** D11's new five-year renewal option is returned twice, once from the main text
   and once from Exhibit A.
 - **D01's option may be stale.** Its Fourth Extended Term option is still returned after D08 extends
   the term; whether D08 supersedes it has not been checked.
+
+### Adding and removing filings
+- **(c) There is no command to remove a document.** Removing one means deleting that document's five
+  files under `data/` (`raw/`, `text/`, `meta/`, `profiles/` and `facts/`, each named by its id) and
+  restarting. With the memory graph the restart rebuilds it without the document. **With Neo4j the
+  load is rejected while the text is missing**, because the graph still holds the document, so the
+  graph has to be cleared first (by hand; there is no command for that either) and then loaded again
+  with `sync-graph`. Until then, answers that cite the document are withheld.
+- **(d) Live ingestion was rehearsed once, with SEC, Gemini and the in-memory graph, not Neo4j.** On a
+  copy of `data/`: one new filing took 2 model requests and 8.3 s; deleting its five files and
+  restarting gave back the earlier counts and the two baseline answers unchanged. That the Neo4j
+  load is rejected in that state was shown with an in-memory stand-in for a graph that persists.
 
 ### Missing facts
 - **The original 1996 QuickLogic lease is not in the corpus.** Answers before 2002 are `not_found`, as
