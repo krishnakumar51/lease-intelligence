@@ -1,91 +1,82 @@
 # Architecture
 
-Diagrams, the resolver rules with worked examples and the known weaknesses are in
-[docs/AUDIT_REPORT.md](docs/AUDIT_REPORT.md). The reasons behind the rules are in
-[DECISIONS.md](DECISIONS.md).
+Why things are this way: [DECISIONS.md](DECISIONS.md). How to run it: [README.md](README.md).
 
-## Principles
-
-1. **LLMs read; code decides.** The model proposes facts, helps with odd questions and may rephrase an
-   answer. Dates, precedence, removals, conflicts and citation checks are plain, tested code.
-2. **Every fact is traceable.** A fact exists only if its quote is located in the stored text.
-   Citations are character offsets into `data/text/<doc_id>.txt`, and each quote is located again
-   before an answer leaves. This proves the quote exists, not that every value is right. Answers are
-   deterministic by default; the optional LLM rephrasing may not add or drop numbers, dates, amounts
-   or names, but its meaning is not checked.
-3. **Ports and adapters.** Business logic depends on small interfaces (`LLM`, `GraphStore`,
-   `PassageSearch`). Any OpenAI-compatible endpoint, Neo4j and the filesystem are adapters.
-4. **Incremental.** Per-document caches; linking and graph loading are re-run for everything.
-5. **Fail loudly, degrade safely.** Partial extraction is never cached as complete; a failed LLM
-   rephrasing falls back to a deterministic sentence.
+**Principle: the model reads, code decides.** A language model profiles documents and proposes facts.
+Dates, precedence, removals, conflicts and citation checks are plain code. A fact is stored only if its
+quote is found in the filing's text. That proves the words exist, not that they were read correctly.
 
 ## Modules
 
 ```
 src/leaseintel/
-  config.py            settings from env (.env)
-  domain/models.py     pure data: DocumentProfile, Fact (with action), Lease, Answer ...
-  util/                text (quote location, windows), dates (the one reader of written dates),
-                       concurrency (run_bounded, RateLimiter)
-  llm/client.py        OpenAI-compatible client: deadline, retries, rate limit, call cap
-  ingest/              fetcher (EDGAR-polite), cleaner (html/txt -> text), store, service
-  understand/          profiler (what is this doc?), linker (group + order into leases)
-  extract/extractor.py facts via LLM, then code verification
-  asof/resolver.py     deterministic as-of resolution (no LLM, no I/O)
+  domain/models.py     pure data: DocumentProfile, Fact, Lease, Answer
+  asof/resolver.py     as-of resolution (no LLM, no I/O)
+  agent/               LangGraph agent (graph.py), question parsing, answer wording
+  ingest/              EDGAR fetcher, cleaner, document store, ingest service
+  understand/          profiler (what is this document?), linker (group and order into leases)
+  extract/             facts from the LLM, then verification in code
   graph/               GraphStore port, Neo4j adapter, in-memory adapter
-  retrieval/bm25.py    BM25 passage search (from scratch)
-  agent/               LangGraph agent (graph.py), question parsing, answer composition
+  retrieval/bm25.py    BM25 passage search, written here
+  llm/client.py        OpenAI-compatible client: deadlines, retries, rate, call cap, budget
+  util/                quote location, the one reader of written dates, bounded concurrency
   pipeline.py          process, reextract, sync_graph
-  api/app.py           FastAPI;  eval/batch.py  batch (CLI and POST /batch);  cli.py  entry point
-  ingest_job.py        the job behind POST /documents, with failures in plain words
-  change_report.py     what one added document changed, using the resolver
-  bootstrap.py         composition root (the only place that picks concrete classes)
-scripts/               audit reproductions, behaviour tests, graph export
-frontend/              React + Vite UI: Ask, Leases, Ingest, Batch, About; hash routing
+  ingest_job.py        the job behind POST /documents
+  change_report.py     what one added document changed
+  current.py, timeline.py   the lease overview and per-lease timeline
+  api/app.py, eval/batch.py, cli.py     entry points
+  bootstrap.py         composition root
+frontend/              React + Vite UI (Ask, Leases, Ingest, Batch, About; hash routing)
 ```
+
+## Ports and adapters
+
+| Port | Implementations | Used by |
+|---|---|---|
+| `LLM` (`complete_json`) | `OpenAICompatClient`; fakes in tests | profiler, extractor, agent |
+| `GraphStore` | `Neo4jGraphStore`, `MemoryGraphStore` | pipeline, agent, API |
+| `PassageSearch` | `TextRetriever` (BM25) | agent |
+
+Only [bootstrap.py](src/leaseintel/bootstrap.py) picks implementations. `GRAPH_BACKEND` is `neo4j` or
+`memory`; **the default is `memory`**.
 
 ## Pipeline (offline)
 
 ```
-manifest/URL --> EdgarFetcher (https *.sec.gov only, every redirect rechecked; UA from env, <=5 rps,
-                               retries, deadline)
-             --> cleaner  (HTML tables -> one line per row; plain text normalised)
-             --> data/raw, data/text, data/meta        (url, sha256, time, cleaner version)
-             --> Profiler (LLM): type, parties, signed/effective dates, original-lease date, successors
-             --> heuristics: a loan is never a lease; an 8-K/10-K cover body is other_lease_doc
-             --> FactExtractor (LLM, windowed): proposes facts, exact quotes and an action
-             --> build_fact: code verification, else the proposal is rejected
-             --> data/profiles, data/facts             (cache; incomplete extraction is not cached)
-sync_graph   --> mark duplicate documents (same filer, same body)
-             --> linker  (lease = filer CIK + original-lease date; ordered original, ordinal, date;
-                          duplicates and cover pages get no AMENDS edge)
-             --> load facts, except from excluded or duplicate documents and rents of 0;
-                 facts of other_lease_doc documents are marked authoritative = false
-             --> GraphStore.replace_all(snapshot)      (idempotent)
+ingest      manifest or URL -> EdgarFetcher (https *.sec.gov, redirects rechecked, <=5 req/s)
+clean       HTML (lxml) or text -> cleaned text; table rows become lines
+            -> data/raw, data/text, data/meta
+profile     LLM: type, parties, signed/effective dates, original-lease date, amendment number
+            code: a loan agreement is not a lease; an 8-K/10-K cover body is other_lease_doc
+extract     LLM, 14,000-character windows: proposed facts with exact quotes
+            code (build_fact): accept or reject
+cache       data/profiles/<id>.json, data/facts/<id>.json  (an incomplete extraction is not cached)
+link        lease = filer CIK + original-lease date; ordered original, amendment number, date
+sync_graph  duplicates marked; facts of excluded and duplicate documents and rents of 0 not loaded;
+            cover-page facts marked non-authoritative -> GraphStore.replace_all(snapshot)
 ```
 
-`leaseintel add URL` or `POST /documents` runs the same steps; only new documents cost LLM calls.
-`leaseintel reextract --doc D --types a,b` redoes some fact types of one document. A type is replaced
-only if verified facts of it come back, and nothing is written if a window fails. It does not touch
-the graph. `process --force` redoes all LLM work and discards reviewed corrections; it copies `data/`
-to `data-backups/` first. A document id is claimed with an exclusive `.lock` file before downloading,
-and `process()` runs one at a time.
+- `process` handles only documents without cached results, **all** of them: adding one filing also
+  retries any that failed before. `data/` holds 21 filings, 178 cached facts; 171 are loaded.
+- A full `process` of this corpus needs at least 69 model requests; one lease document needs 2 to 19.
+- `reextract` replaces the cached facts of chosen types in one document, only with verified ones.
+  `process --force` redoes everything and overwrites reviewed corrections; it backs up `data/` first.
+- A document id is claimed with a `.lock` file before download. One `process()` runs at a time per
+  process; two separate processes are not coordinated.
 
-## What code verifies before a fact is stored
+### What code checks before storing a fact
 
-- Known fact type and action; the value parses (numbers strictly, dates as ISO).
-- The quote is located in the document: same characters in order; whitespace, table pipes and case
-  are ignored; cp1252 punctuation decoded as control characters is read as itself. Offsets index the
-  unchanged stored text.
-- A number must not be garbled in the located text (`24,16-1`, `$53.445.40`). A value absent from the
+- Known type and action; numbers parsed strictly, dates as ISO.
+- The quote is in the stored text: every character in order, ignoring case, whitespace and table pipes;
+  mis-decoded cp1252 characters are read as intended. Offsets index the unchanged text.
+- A garbled number in the located text is rejected (`24,16-1`, `$53.445.40`). A value absent from its
   quote is allowed (annual rent / 12, numbers in words).
 - An expiration date must be written in its quote. A commencement date comes only from an original lease.
-- A rent or an allowance of 0 is rejected.
-- A right that declares a removal is rejected. `delete` and `replace_all` are allowed only for
-  renewal options, termination rights, expansion options and allowances, and only if the quote has
-  removal wording.
-- Renewal values and deletions are the quote itself. Other text values are the model's summary and are
-  not proven by the quote.
+- A rent or allowance of 0 is rejected.
+- `delete` / `replace_all` only for options, termination rights and allowances, and only with removal
+  wording in the quote. A "right" whose text declares a removal is rejected.
+- Renewal values and deletions are the quote itself. Other option and right values are model summaries.
+- A malformed proposal is rejected alone; a non-text note is dropped and the fact kept.
 
 ## Graph schema (Neo4j)
 
@@ -95,91 +86,267 @@ and `process()` runs one at a time.
 (:Party {key, name})
 (:Fact {id, type, action, value_json, unit, effective_from, effective_to, effective_inferred,
         signed_date, authoritative, quote, char_start, char_end, location, note, doc_id, lease_id})
-
-(Document)-[:PART_OF {position}]->(Lease)
-(Document)-[:AMENDS]->(Document)            later document -> previous one in the chain
-(Document)-[:TENANT_NAMED|LANDLORD_NAMED]->(Party)
-(Party)-[:SUCCEEDED_BY {doc_id}]->(Party)   name changes / assignments recited in documents
-(Document)-[:STATES]->(Fact)-[:ABOUT]->(Lease)
 ```
 
-`action` is `add`, `delete` or `replace_all`. `duplicate_of` and manual-correction notes are inside
-`profile_json`. Constraints: unique `Lease.id`, `Document.id`, `Fact.id`, `Party.key`; index on
-`Fact(type, lease_id)`. Dates are ISO strings.
+```mermaid
+graph LR
+  D["Document (18)"] -->|"PART_OF {position} (18)"| L["Lease (3)"]
+  D -->|"AMENDS (13)"| D
+  D -->|"TENANT_NAMED (18)"| P["Party (24)"]
+  D -->|"LANDLORD_NAMED (18)"| P
+  P -->|"SUCCEEDED_BY {doc_id} (11)"| P
+  D -->|"STATES (171)"| F["Fact (171)"]
+  F -->|"ABOUT (171)"| L
+```
 
-A date filter in Cypher is **not** the as-of answer: it ignores supersession, removals and the
-expiration rules. The resolver loads one lease's facts and decides in Python. Ready-made inspection
-queries are in the audit report, and `scripts/export_graph_mermaid.py` draws the live graph
-([docs/graph.mmd](docs/graph.mmd)).
+216 nodes and 420 relationships, computed offline from the committed `data/`. An earlier live check of
+Aura recorded the same counts. Unique constraints on `Lease.id`, `Document.id`, `Fact.id`,
+`Party.key`; index on `Fact(type, lease_id)`. Dates are ISO strings.
 
-## How an as-of question is answered
+Loading deletes all `Lease`, `Document`, `Fact` and `Party` nodes and recreates them with `MERGE` in
+one write transaction. A date filter in Cypher is **not** an as-of answer: it ignores supersession and
+removals. The resolver reads one lease's facts and decides in Python.
 
-LangGraph: `interpret -> locate_lease -> resolve_date -> resolve_facts -> retrieve_text -> compose
--> verify`. `locate_lease` or `resolve_date` goes to `finalize` instead when no lease matches, two
-companies are named, or a date in the question is ambiguous. One deadline covers the whole question.
+## How a question is answered
 
-1. **interpret**: keyword rules map the question to fact types; an LLM is used only if none match.
-   "the tenant" counts as a requested term only when the question asks who the tenant is. With no
-   date and no time phrase, today's date is used and stated in `notes`.
-2. **locate_lease**: if the question names two tenant companies, say so and stop. Otherwise score leases by word overlap with premises (weight 2) and party names (weight 1).
-   A score of 0 is `not_found`. Ties go to the LLM, otherwise the first id; the note names the tie.
-   **resolve_date**: with no `as_of_date`, "before the Nth Amendment" means the day before it was
-   signed; "at the time of", the signing day; "after / following / once", the later of signing and the
-   first date its asked facts apply. A single written date, month or year is read by `util/dates.py`
-   (a month or year is its first day, marked as inferred). "Before", "after" and similar words name a
-   time only when tied to an amendment, date, named or past event, change of an amount, or numbered
-   year or month; clause wording is answered normally. A time that cannot be used is answered for
-   today with `date_warning`; only an ambiguous slash date is asked about. A given `as_of_date` always
-   wins, with a note.
-3. **resolve_facts**: run `asof.resolve` for each type:
-   - only authoritative facts, where any lease or amendment states that type (rent: always, never 0);
-   - a fact is known once its document is signed, and in force from `effective_from` to
-     `effective_to`; a **new expiration counts from its signing date**;
-   - **expiration and commencement dates never end by themselves**; after the latest expiration it is
-     still the answer, with a note that the term has passed;
-   - single-valued types: the latest start wins, then the later signing date. Equal rank with different
-     values is `conflicting`. Within one document the clearest mention wins with a note, except for
-     expiration and commencement dates, which are `conflicting` (`multiple_values_same_document`);
-   - options, rights and allowances: every fact in force is returned. A `delete` or `replace_all`
-     ends all facts of its type from **earlier** documents from its effective date; a delete is never
-     itself an answer, and cover pages remove nothing.
-4. **retrieve_text**: only if every requested type is `not_found`, BM25 adds the closest passages as
-   `closest_text`, which is not an answer: lease text signed by the date used, never an amendment's
-   cover page. An original-lease year with no document is said so, in `resolve_date` or `compose`.
-5. **compose**: deterministic sentences opening "For <tenant> at <premises>:" (from the document
-   profiles, as of the date), `values`, and for `not_found` a `reason` the UI labels it by; an expired term says so in the main sentence;
-   `assumed_today` tells the UI to show that today was assumed; a term ended by a removal is reported as removed,
-   by which document and when, citing that clause. That draft is the answer unless `LLM_POLISH=true`.
-   Then, for `answered` only, an LLM rewrite (sent the draft and quotes, never the question) is used
-   if every number, date, money amount, spelled number and capitalised word in it is in the draft or
-   the cited quotes, and all of the draft's remain. A negation or a claim in ordinary words passes.
-6. **verify**: each source quote is located again in the stored text; if one fails, the whole answer is
-   withheld (`not_found`, `source_unavailable`).
-   Listed facts (`facts_used`, `superseded`) are checked the same way. The finished answer is then
-   cleaned for display. `headline`, `resolved_as_of` and these lists drive the UI's answer card.
+```mermaid
+flowchart LR
+  interpret --> locate_lease --> resolve_date --> resolve_facts --> retrieve_text --> compose --> verify
+  locate_lease --> finalize
+  resolve_date --> finalize
+```
 
-## Access control
+1. **interpret**: word rules pick the fact types and any time named. *LLM only if no rule matches.*
+2. **locate_lease**: two tenant companies named: refused. Otherwise leases are scored by word overlap
+   (premises count double). *LLM only to break a tie*; without one, the first id, named in notes.
+3. **resolve_date**: see Dates below. `finalize` is taken for no lease, two companies, an ambiguous
+   date, or an "original <year> lease" that is not in the filings and no date given.
+4. **resolve_facts**: the resolver, per fact type. No LLM.
+5. **retrieve_text**: only if every asked term is `not_found` without a removal.
+6. **compose**: deterministic sentences. *LLM rephrasing only if `LLM_POLISH=true`* and the status is
+   `answered`; it is sent the draft and quotes, not the question.
+7. **verify**: each cited quote is located again. If one fails (or the text cannot be read), the whole
+   answer is withheld: `not_found`, `source_unavailable`. The finished answer is cleaned for display.
 
-`POST /documents` needs `X-Admin-Token` equal to `ADMIN_TOKEN` (unset: disabled), compared in constant
-time. `POST /ask` has a per-address sliding-window limit. `LLM_MAX_TOTAL_CALLS` caps model requests
-per process. CORS is same-origin only unless `CORS_ORIGINS` lists others. All other routes are open;
-see README "Access and spending limits".
+So a typical question uses **no model call**. The model never chooses a value or a date.
 
-## Failure modes and how they are handled
+## As-of resolver rules
 
-| Risk | Handling | Remaining gap |
-|---|---|---|
-| LLM invents a quote | quote not located: fact rejected | a real quote can still be misread |
-| LLM garbles a number or date | number and date-in-quote checks | fragments and cut-off quotes can pass |
-| LLM call hangs or is rate-limited | deadline per call, bounded retries, semaphore and per-minute limiter | date-format `Retry-After` is not retried |
-| One extraction window fails | document not cached; retried by the next `process` | a malformed field can abort the whole run |
-| Wrong lease picked | ties are named in `notes`; two named companies are refused | a misspelt second company, or two premises, is not detected |
-| Amendment effective later than signed | separate `effective_from` and `signed_date` | |
-| Removed or replaced terms | `delete` / `replace_all` facts | ends the whole type; wording-based checks |
-| Duplicate filing, cover page | not loaded / non-authoritative | |
-| Non-lease in the corpus | excluded from the graph; heuristic override | |
-| Missing original lease | chain keyed by the original-lease date amendments cite | its terms are simply unknown |
-| OCR damage | quotes must match; nothing is silently corrected | facts can be lost |
-| Network calls | LLM and SEC calls have deadlines | Neo4j calls outside `/ask` have none of their own |
+1. A fact is known only if its document was signed on or before the date D.
+2. It is in force if `effective_from <= D <= effective_to`. A **new expiration counts from its signing
+   date**, even if the added term starts later.
+3. Single-valued terms: the latest start wins, then the later signing date.
+4. Equal rank with different values from **different** documents: `conflicting`. Within **one**
+   document: for **expiration and commencement dates** also `conflicting`, reason
+   `multiple_values_same_document`, listing every value and quote; for other terms the clearest
+   mention (names the unit or label, then earliest) wins, with a note.
+5. Options, rights and allowances: every fact in force is returned.
+6. Expiration and commencement dates never end by themselves; the latest stays the answer, with a note
+   once past.
+7. Cover-page facts count only if no lease or amendment states that type, never for rent. A rent of 0
+   is never a rent.
+8. A `delete` or `replace_all` ends **every** fact of its type from earlier documents, from its
+   effective date. Cover pages remove nothing. A removed term is reported as removed, citing the clause.
 
-The ranked list with file and line references is in section 11 of the audit report.
+A missing rent is worded by position: between two known rent periods, "the lease may waive or abate
+rent"; before the first or after the last, "outside the periods the documents cover".
+
+## Dates in questions
+
+[util/dates.py](src/leaseintel/util/dates.py) reads written dates for questions, `as_of_date` and CSV
+cells; `frontend/src/dates.ts` is its copy for the date box, tested against `tests/date_cases.json`.
+
+- Month names (full or short) in day-month-year, month-day-year, year-month-day or year-day-month
+  order; ISO; `dd-mm-yyyy` and `dd.mm.yyyy` (day first).
+- Slash dates: first part over 12 is the day, second over 12 means month/day. Both 12 or under:
+  ambiguous. Two-digit years and `yyyy/mm/dd` are not accepted.
+- "September 2009" is 2009-09-01 and "in 2009" is 2009-01-01, marked as inferred. In a question a bare
+  year needs "in", "during", "for", "as of" or "as at" before it.
+- "Before the Nth Amendment": the day before signing. "At the time of": the signing day. "After": the
+  later of signing and the first date the asked facts of that amendment apply.
+- A date after "before", "since", "until", "by", "between", "around" and the like, or describing an
+  event ("expiring on"), is not used as the as-of date. "Before/after" wording that describes a clause
+  is not a time. These are word rules and can err both ways.
+- A time that cannot be used, or an impossible date, in a question: answered for today with
+  `date_warning`. An ambiguous slash date: asks. In `as_of_date`, CSV cells and the date box, an
+  ambiguous or impossible date is an error. A given `as_of_date` always wins.
+- A year or date naming a document ("the 1996 Sunnyvale lease") is not a time. For "the original
+  <year> lease" with no document from that year and no date: "No document from that period is in the
+  provided filings."
+
+## Answer behaviour
+
+- Answers open "For <tenant> at <premises>:", from document profiles as of the date. That opening
+  identifies the lease and is not a cited fact.
+- `assumed_today` is set when today was used because no usable date was given; `date_warning` says why
+  when the question had named a time; `inferred_date_from` marks a month or year.
+- `reason`: `not_found`, `removed_term`, `needs_date`, `multiple_companies`, `source_unavailable`,
+  `error`, or `multiple_values_same_document` (with `conflicting`).
+- Shown text maps cp1252 control characters to punctuation and drops unmappable ones. Verification
+  uses the stored text; a shown quote can therefore differ from the raw characters.
+- The LLM rephrasing check compares numbers, dates, amounts and capitalised words, **not meaning**: a
+  negation would pass.
+
+## Smaller rules
+
+- "Tenant" is a requested term only for who-is-the-tenant wordings; term names match singular, plural
+  and a few variants; two premises or one company's two leases are treated as a tie.
+- The UI empties both input boxes on send; Retry resends that turn's own text and date. Each question
+  is answered on its own, and reloading clears the conversation.
+- Rent is stored per month in USD (annual figures divided by 12, with a note). A change of premises
+  size is a new total-area fact. A removal takes its document's date. The 1996 QuickLogic lease has no
+  commencement date, because only an original lease may state one.
+- Renewal values are their quotes because the model's summaries had added conditions the quotes did not
+  show; the cost is longer answers.
+- An expired term is stated in the main sentence. Only a value that is its own quote is shown in
+  quotation marks.
+- `GET /leases/{id}/current` calls the same resolver for rent, area and expiration, and flags
+  `term_ended` (other terms are not ended by the resolver). The timeline carries `duplicate_of` so a
+  copy is not counted as an amendment. Lease titles and party spellings are merged for display only
+  (`frontend/src/leases.ts`).
+- Documents are windowed at 14,000 characters with 1,000 overlap.
+- `check-config` masks secrets, the budget and both prices.
+- A one-off `bs4.FeatureNotFound` on the development machine was Windows Smart App Control blocking an
+  `lxml` file; the cleaner now reports the real cause but cannot prevent such a block.
+- The batch line format (an `/ask` reply per line) was the user's choice while section 5 of the brief
+  was unavailable; it is defined only in `eval/batch.py: to_jsonl`. `POST /batch` takes the CSV as the
+  request body (no upload library); requiring `text/csv` makes browsers preflight it.
+
+## Retrieval
+
+No vector store or embeddings. Facts come from the graph by lease and type. BM25 is used only to show
+`closest_text` ("not an answer") when nothing is found: passages from original leases and amendments
+signed by the date used, excluding duplicates and each amendment's first passage. It is word matching
+and can be off topic.
+
+## LLM guards
+
+| Guard | Behaviour |
+|---|---|
+| Per attempt | 60 s wall-clock deadline (plus httpx timeouts, connect 10 s) |
+| Retries | up to 3, on timeout, transport error, 408, 409, 425, 429, 500, 502, 503, 504 |
+| Wait | `Retry-After` (seconds or date) or exponential backoff; never over 30 s |
+| Rate | 4 at once, 20 requests per minute (defaults) |
+| Caller deadlines | profile 240 s; extraction window 120 s; question fallbacks and polish 20 s; whole question 90 s; `POST /batch` 150 s for the file |
+| Call cap | `LLM_MAX_TOTAL_CALLS`, per process, retries included |
+| Dollar budget | `LLM_MAX_BUDGET_USD` with both prices; checked before every attempt on estimated input (characters / 4), reserved for calls in flight; failed attempts count; missing usage is estimated |
+
+**The budget does not guarantee a bill.** Output cost is known only afterwards and the estimate can be
+low, so calls in flight can pass it. No `max_tokens` is sent. It is the app's arithmetic from your
+prices, kept in memory per process (a restart resets it). Reasoning-token billing and the provider's
+real charges were never compared. A budget without both prices stops the client from starting.
+
+## Loading and safety rules
+
+- **A graph load is all or nothing.** If any lease document's text file is missing or unreadable
+  (documents of the cache **and** those already in the graph), `sync_graph` raises before writing; the
+  graph is untouched. CLI commands exit 1. With the memory backend the server does not start (exit
+  code 3 from Uvicorn). With Neo4j, start-up loads nothing; answers citing a missing text are withheld.
+  Only text files are checked, not facts files.
+- Why not load the rest: with only D20's facts skipped, NVE's 2009 expiration read "answered"
+  December 31, 2008 with a verified D05 quote; the right answer is December 31, 2015.
+- `data/state.json` (not committed) records the last successful load; without it, `/status` shows the
+  newest download time. It is one machine's state and says nothing about loads made elsewhere.
+
+## API and access
+
+`POST /ask`, `POST /batch`, `GET /health`, `GET /status`, `GET /leases`, `GET /leases/{id}/timeline`,
+`GET /leases/{id}/current`, `GET /documents/{id}/text`, `POST /documents`, `GET /jobs/{id}`.
+
+- `POST /documents` needs `X-Admin-Token`; with no `ADMIN_TOKEN` it answers 403.
+- `/ask` (30/min) and `/batch` (2 files/min, 50 rows, 200 KB, `text/csv` only) are limited per
+  connection address; `X-Forwarded-For` is ignored, so behind a proxy all visitors share a limit.
+- CORS is same-origin unless `CORS_ORIGINS` lists others. Downloads accept only `https://*.sec.gov`.
+- No user login. `/health` answers 200 even when `degraded`.
+
+**Adding a filing** returns a job and then a change report: document, lease (new or existing) and place
+in the chain, facts added and rejected, and per term the resolver's result with and without the
+document on the date it takes effect (later periods are checked for conflicts only; a new spelling or
+one more option counts as a change). It warns when the filing gives a single-valued term two values
+from the same start date as the resolver dates them. A URL already added returns its id. Failures are
+reported in plain words without provider reply text. Jobs live in memory.
+
+**Batch** (the batch command is `leaseintel eval`; also `POST /batch`): one answer per row, in order; a bad row, including a bad
+date, gets its own `error` and is never treated as "no date".
+
+## Deployment
+
+```
+browser --> Railway: one Docker service (UI at /, API on the same origin, port 8000)
+                 |-- Neo4j Aura Free  (GRAPH_BACKEND=neo4j; loaded with `leaseintel sync-graph`)
+                 '-- data/ inside the image (quote verification and source text)
+```
+
+- Public URL and settings: see README. `ADMIN_TOKEN` is unset there, so public ingestion is disabled.
+  Ingestion is demonstrated locally with `leaseintel add <url>` (not yet run against live services; the
+  rehearsal used `POST /documents`).
+- Docker deployment is verified on Railway (the Dockerfile builds and runs there), per the author.
+  `docker compose up` and a clean-machine run were not run locally: Docker Desktop does not work on the
+  author's machine. The compose file has a Neo4j service only under the `local-neo4j` profile.
+- The [Dockerfile](Dockerfile) builds the UI with Node 22 (`npm install`), then installs the Python
+  package on `python:3.12-slim`. It fixes port 8000 and does not read `PORT`. It runs as root. Python
+  dependencies are not pinned in the build: `pyproject.toml` is the source of truth, and
+  `requirements.txt` is a reference snapshot that nothing installs from.
+  [.dockerignore](.dockerignore) keeps the host's `node_modules` and `.env` out of the build.
+- The server does not load Neo4j at start-up. The image needs the same `data/` as the graph.
+- Without `GRAPH_BACKEND` the app silently uses the memory graph; `/health` and `/status` report
+  `graph_backend`. The start-up log does not name it.
+- Files added at run time need a persistent volume at `/app/data`; without one a redeploy loses them
+  while Aura keeps the graph, and later loads are refused. A volume mounted there starts empty and would
+  hide the bundled data.
+- **CI is fully disabled:** every line of [.github/workflows/ci.yml](.github/workflows/ci.yml) is commented
+  out.
+
+## Cached-data corrections
+
+`process --force` would discard these, so do not run it casually. There is deliberately no
+`data/overrides.json`: fact ids depend on quote position, date and value, so an override keyed by id
+would silently stop matching after a re-extraction. The forced run's backup is the protection.
+
+- D03 (8-K body) re-typed from amendment to `other_lease_doc` (the profiler's rule now does this).
+- Removed facts: D13's renewal "option" (a removal stored as a right, later re-extracted as a
+  `delete`); commencement dates from D11, D20 and D08 (extension starts, not the lease start).
+- Renewal values were rewritten to their quotes. Selected fact types were re-extracted for some
+  documents with `reextract`.
+- **D21 rent is deliberately not re-extracted:** its 2018 row prints `$53.445.40`; re-extraction would
+  drop it and the 2018 answer would fall back to the pre-reduction rent.
+
+## Known gaps in detail
+
+The short list is in DECISIONS.md.
+
+- **Extraction.** Missing: D05 area and D16 area (not returned / misquoted), D08 renewal option, D06's
+  renewal option that D13 removes. The 1996 QuickLogic lease is not in the corpus. The first run's
+  rejected proposals were not kept. Number checks pass some fragments; cached D02 area 24,161, D18 rent
+  8,790 and D21 rent 53,445.40 predate them. Removal and "deleted right" checks are wording-based;
+  `replace_all` has not been seen from a live model. Quote matching ignores word boundaries.
+- **Answers.** D02's waived months show full rent; D11's rent-free months say no amount is stated, and
+  the last one says "outside the periods covered". D06's reduced sublease rate is not shown. Past
+  allowances all appear current; D11's new option appears twice; D01's option may be stale. After a
+  lease ends only the expiration says so. A question naming rent and security deposit is answered for
+  the deposit only; "landlord" can add a term; some two-premises or misspelt-company questions are not
+  recognised. Dates outside the documents still read "do not state" for terms other than rent. Option
+  use (for example a termination right) is not tracked.
+- **Operations.** `question_id` and the job list are unbounded; some error text reaches clients;
+  `check-config` prints the SEC contact; `neo4j+ssc` does not verify the server certificate; the SEC
+  fetcher ignores `Retry-After` and each API ingest creates a new one; only `/ask` and `/status` put
+  their own deadline on Neo4j calls. `reextract` can drop verified facts of a type; two leases signed
+  the same day by one filer would merge; a repeated quote is re-located at its first occurrence.
+- **Assumptions to confirm.** A later-signed amendment is not applied to earlier dates, even if
+  retroactive. A signed document is assumed to take effect (D04 depends on a lender consent that was
+  not verified). "Rent" means monthly base rent only. Usable area is reported under "rentable area".
+- **Also.** Option-year rent formulas ("fair market rent") are stored as text, not numbers. Heavy OCR
+  damage can lose facts, and two quote-matching bugs fixed later may have lost facts in documents not
+  re-extracted. With no QuickLogic document signed before 2002, earlier dates are `not_found`. If a
+  document of the year in "the original <year> lease" is on file, a question without a date still gets
+  today's values. Because batch files have their own limit, one address can ask up to 100 more
+  questions a minute that way (the budget and call cap still apply).
+
+## Testing
+
+Tests are offline, with the memory graph and fake model and download objects. The shared fixtures in
+`tests/conftest.py` are synthetic text modelled on figures in the real filings; some tests quote short
+passages from them. Earlier live runs used Gemini (`gemini-3.5-flash-lite`): targeted re-extractions
+(25 requests) and behaviour questions through `/ask` (18 requests, 17 of 22 passed; after fixes, 2
+requests and 21 of 22, the failure being a rent-free month, with one expected value changed to match
+the chosen date rule).
