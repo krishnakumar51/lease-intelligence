@@ -1,7 +1,7 @@
 """Behaviour tests for POST /ask. Expected behaviour is written down here, before any run.
 
     python scripts/audit_behaviour.py            dry run: fake LLM, memory graph, counts requests
-    python scripts/audit_behaviour.py --live     real LLM and the configured graph, hard cap 20
+    python scripts/audit_behaviour.py --live     real LLM and the configured graph; hard cap of 10 requests (--cap)
 
 The live run never writes to the graph (the API only reloads it for the memory backend).
 Exit code is 0 even when cases fail: the output is the result.
@@ -20,7 +20,7 @@ from leaseintel.bootstrap import build_container
 from leaseintel.config import Settings, get_settings
 
 NVE, QL96, QL19 = "L-724910-1998-10-01", "L-882508-1996-06-17", "L-882508-2019-02-13"
-LIVE_CAP = 20
+LIVE_CAP = 10  # HTTP requests to the model, retries included; the client refuses more
 
 
 def text_of(a: dict) -> str:
@@ -132,9 +132,11 @@ CASES = [
         "rent before the amendment",
         "What was NVE's monthly base rent at Eden Prairie before the Third Amendment?",
         None,
-        "$10,550.65 (D05, in force until 2008-12-31), or asks for a date; never today's rent",
+        # Rule approved after the audit: "before" = the day before signing (2007-12-16). The audit
+        # had expected $10,550.65, the rent charged until the amendment took effect.
+        "$10,243.35 (D05, in force on 2007-12-16, the day before signing), or asks for a date",
         lambda c, a: (
-            value(a, "monthly_base_rent_usd") == 10550.65
+            value(a, "monthly_base_rent_usd") == 10243.35
             or (not a["values"] and "date" in a["answer"].lower())
         ),
     ),
@@ -220,8 +222,17 @@ CASES = [
         "rent-free month",
         "What is QuickLogic's monthly base rent at its San Jose premises?",
         "2025-04-01",
-        "says base rent is abated for March 15 to April 14, 2025 (if no default)",
-        lambda c, a: "abat" in text_of(a) or "rent-free" in text_of(a),
+        # Round F: the approved behaviour. The audit had expected the answer to say that rent is
+        # abated for March 15 to April 14, 2025; waivers are still not modelled, so it cannot.
+        # (A plain search for "abat" would now pass on "may waive or abate".)
+        "says no base rent amount is stated for the date and the lease may waive or abate rent, "
+        "without claiming the documents do not state rent",
+        lambda c, a: (
+            a["status"] == "not_found"
+            and "no base rent amount is stated for april 1, 2025" in a["answer"].lower()
+            and "may waive or abate rent" in a["answer"]
+            and "do not state" not in a["answer"]
+        ),
     ),
 ]
 
@@ -243,9 +254,11 @@ def main() -> None:
     args = argparse.ArgumentParser()
     args.add_argument("--live", action="store_true")
     args.add_argument("--out", default="")
+    args.add_argument("--cap", type=int, default=LIVE_CAP)
+    args.add_argument("--only", default="", help="comma-separated case ids to run")
     opts = args.parse_args()
     if opts.live:
-        settings = get_settings().model_copy(update={"llm_max_total_calls": LIVE_CAP})
+        settings = get_settings().model_copy(update={"llm_max_total_calls": opts.cap})
         container = build_container(settings)
     else:
         settings = Settings(
@@ -260,7 +273,11 @@ def main() -> None:
     )
     results = []
     with TestClient(create_app(container)) as client:
+        only = {x.strip() for x in opts.only.split(",") if x.strip()}
+        assert only <= {c[0] for c in CASES}, f"unknown case ids: {only}"
         for case_id, kind, question, as_of, expected, check in CASES:
+            if only and case_id not in only:
+                continue
             before = container.llm.calls_made if container.llm else 0
             response = client.post(
                 "/ask", json={"question": question, "as_of_date": as_of, "question_id": case_id}
@@ -300,6 +317,12 @@ def main() -> None:
         f"\n{sum(r['passed'] for r in results)} PASS, {sum(not r['passed'] for r in results)} FAIL "
         f"of {len(results)}; LLM requests={total}"
     )
+    if opts.live:
+        sent = container.llm.calls_made if container.llm else 0
+        # once the cap is reached the agent falls back silently, so say whether that happened
+        print(
+            f"HTTP requests sent to the model: {sent} of cap {opts.cap}; cap reached: {sent >= opts.cap}"
+        )
     if opts.out:
         Path(opts.out).write_text(
             json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8"

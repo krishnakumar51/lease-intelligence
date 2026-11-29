@@ -8,6 +8,7 @@ from pydantic import BaseModel
 
 from leaseintel.domain.models import Fact
 from leaseintel.graph.store import GraphStore
+from leaseintel.util.text import display_clean
 
 
 class ChangedFact(BaseModel):
@@ -29,6 +30,7 @@ class TimelineEntry(BaseModel):
     effective_date: date | None
     summary: str
     url: str
+    duplicate_of: str | None  # the primary copy, when this filing repeats its text
     changes: list[ChangedFact]
 
 
@@ -51,7 +53,7 @@ async def build_timeline(graph: GraphStore, lease_id: str) -> list[TimelineEntry
     by_doc: dict[str, list[Fact]] = {}
     for f in facts:
         by_doc.setdefault(f.doc_id, []).append(f)
-    return [
+    entries = [
         TimelineEntry(
             doc_id=d.doc_id,
             doc_type=d.doc_type.value,
@@ -60,6 +62,7 @@ async def build_timeline(graph: GraphStore, lease_id: str) -> list[TimelineEntry
             effective_date=d.effective_date,
             summary=d.summary,
             url=d.url,
+            duplicate_of=d.duplicate_of,
             changes=[
                 _changed(f)
                 for f in sorted(
@@ -70,3 +73,4 @@ async def build_timeline(graph: GraphStore, lease_id: str) -> list[TimelineEntry
         )
         for d in docs
     ]
+    return [TimelineEntry.model_validate(display_clean(e.model_dump())) for e in entries]

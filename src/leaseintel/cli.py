@@ -11,7 +11,8 @@ from pathlib import Path
 from leaseintel.bootstrap import build_container
 from leaseintel.config import get_settings
 from leaseintel.domain.models import FactType
-from leaseintel.eval.batch import run_batch
+from leaseintel.eval.batch import BatchFileError, run_batch
+from leaseintel.pipeline import MissingTextError
 
 
 async def _ingest(args: argparse.Namespace) -> int:
@@ -31,10 +32,22 @@ async def _ingest(args: argparse.Namespace) -> int:
         await c.aclose()
 
 
+FORCE_WARNING = (
+    "WARNING: --force redoes every LLM step and replaces all cached profiles and facts, so reviewed "
+    "corrections will be overwritten: manual profile and fact corrections and targeted "
+    "re-extractions (see DECISIONS.md). data/ is copied to data-backups/ first; nothing is restored "
+    "automatically."
+)
+
+
 async def _process(args: argparse.Namespace) -> int:
     c = build_container(get_settings())
     try:
+        if args.force:
+            print(FORCE_WARNING, flush=True)
         report = await c.pipeline.process(force=args.force)
+        if report.backup:
+            print(f"data/ as it was before this run: {report.backup}")
         print(
             f"profiled={len(report.profiled)} extracted={len(report.extracted)} "
             f"excluded(not leases)={report.excluded} unlinked={report.unlinked}"
@@ -90,11 +103,18 @@ async def _eval(args: argparse.Namespace) -> int:
     c = build_container(get_settings())
     try:
         await c.pipeline.sync_graph() if get_settings().graph_backend == "memory" else None
-        answers = await run_batch(c.agent, Path(args.questions), Path(args.output))
+        try:
+            answers = await run_batch(c.agent, Path(args.questions), Path(args.output))
+        except BatchFileError as exc:
+            print(f"{args.questions}: {exc}")
+            return 1
         counts: dict[str, int] = {}
         for a in answers:
             counts[a.status] = counts.get(a.status, 0) + 1
         print(f"wrote {len(answers)} answers to {args.output}: {counts}")
+        for a in answers:
+            if a.error:
+                print(f"  ERROR {a.question_id}: {a.error}")
         return 0
     finally:
         await c.aclose()
@@ -124,7 +144,9 @@ async def _check_graph(_: argparse.Namespace) -> int:
         await c.aclose()
 
 
-SECRET_SETTINGS = {"llm_api_key", "neo4j_password"}
+SECRET_SETTINGS = {"llm_api_key", "neo4j_password", "admin_token"}
+# not secrets, but shown the same way: what is spent and paid stays off a shared screen
+BUDGET_SETTINGS = {"llm_max_budget_usd", "llm_price_in_per_mtok", "llm_price_out_per_mtok"}
 
 
 def _mask(value: str) -> str:
@@ -138,9 +160,18 @@ def _mask(value: str) -> str:
 async def _check_config(_: argparse.Namespace) -> int:
     """Show what was actually loaded, without building clients or revealing secrets."""
     for name, value in get_settings():
-        shown = _mask(value) if name in SECRET_SETTINGS else repr(value)
+        hidden = name in SECRET_SETTINGS | BUDGET_SETTINGS
+        shown = _mask("" if value is None else str(value)) if hidden else repr(value)
         print(f"{name.upper()}: {shown}")
     return 0
+
+
+async def _run(args: argparse.Namespace) -> int:
+    try:
+        return await args.fn(args)
+    except MissingTextError as exc:  # any command that loads the graph
+        print(exc)
+        return 1
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -155,7 +186,11 @@ def main(argv: list[str] | None = None) -> None:
     p.set_defaults(fn=_ingest)
 
     p = sub.add_parser("process", help="understand, extract and load the graph (incremental)")
-    p.add_argument("--force", action="store_true", help="ignore caches and redo LLM stages")
+    p.add_argument(
+        "--force",
+        action="store_true",
+        help="redo every LLM stage; overwrites reviewed corrections (data/ is backed up first)",
+    )
     p.set_defaults(fn=_process)
 
     p = sub.add_parser("add", help="add ONE new filing by URL end to end")
@@ -197,7 +232,7 @@ def main(argv: list[str] | None = None) -> None:
             "leaseintel.api.app:create_default_app", factory=True, host=args.host, port=args.port
         )
         return
-    sys.exit(asyncio.run(args.fn(args)))
+    sys.exit(asyncio.run(_run(args)))
 
 
 if __name__ == "__main__":

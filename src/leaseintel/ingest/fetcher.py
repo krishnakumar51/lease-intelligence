@@ -1,4 +1,4 @@
-"""Polite EDGAR downloader: required User-Agent, rate limit, retries, hard deadline."""
+"""Polite EDGAR downloader: SEC addresses only, required User-Agent, rate limit, retries, deadline."""
 
 from __future__ import annotations
 
@@ -11,9 +11,26 @@ from leaseintel.util.concurrency import RateLimiter
 
 log = logging.getLogger(__name__)
 
+MAX_REDIRECTS = 5
+
+
+def is_sec_url(url: str) -> bool:
+    """https on sec.gov or a subdomain, without user info. Parsed as the request itself will be."""
+    try:
+        parsed = httpx.URL(url)
+    except (httpx.InvalidURL, ValueError, TypeError):
+        return False
+    host = parsed.host.lower()
+    on_sec = host == "sec.gov" or host.endswith(".sec.gov")
+    return parsed.scheme == "https" and on_sec and not parsed.userinfo
+
 
 class FetchError(RuntimeError):
     pass
+
+
+class BlockedURL(FetchError):
+    """An address outside the allowlist, or a redirect chain that does not end. Never retried."""
 
 
 class ConfigError(RuntimeError):
@@ -42,11 +59,23 @@ class EdgarFetcher:
         self._http = client or httpx.AsyncClient(
             headers={"User-Agent": user_agent, "Accept-Encoding": "gzip, deflate"},
             timeout=httpx.Timeout(timeout_s, connect=10.0),
-            follow_redirects=True,
         )
 
     async def aclose(self) -> None:
         await self._http.aclose()
+
+    async def _get(self, url: str) -> httpx.Response:
+        """GET, following redirects by hand so that no address is requested unchecked."""
+        for hop in range(MAX_REDIRECTS + 1):
+            if not is_sec_url(url):
+                raise BlockedURL(f"refused: only https://*.sec.gov may be fetched, not {url}")
+            if hop:
+                await self._limiter.wait()
+            resp = await self._http.get(url, follow_redirects=False)
+            if not resp.has_redirect_location:
+                return resp
+            url = str(resp.url.join(resp.headers["location"]))
+        raise BlockedURL(f"refused: too many redirects, ending at {url}")
 
     async def fetch(self, url: str) -> bytes:
         last: Exception | None = None
@@ -54,11 +83,13 @@ class EdgarFetcher:
             await self._limiter.wait()
             try:
                 async with asyncio.timeout(self._timeout_s):
-                    resp = await self._http.get(url)
+                    resp = await self._get(url)
                 if resp.status_code in (429, 500, 502, 503, 504):
                     raise FetchError(f"HTTP {resp.status_code}")
                 resp.raise_for_status()
                 return resp.content
+            except BlockedURL:
+                raise
             except (TimeoutError, httpx.TransportError, FetchError) as exc:
                 last = exc
                 log.warning("fetch %s failed (%s), attempt %d", url, exc, attempt + 1)

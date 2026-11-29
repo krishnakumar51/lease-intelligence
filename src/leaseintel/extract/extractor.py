@@ -87,6 +87,7 @@ class ExtractionReport:
     facts: list[Fact] = field(default_factory=list)
     dropped: list[str] = field(default_factory=list)  # one reason per rejected fact
     failed_windows: int = 0
+    errors: list[BaseException] = field(default_factory=list)  # why windows failed
     rejected: list[tuple[str, Any]] = field(default_factory=list)  # (reason, model proposal)
 
     @property
@@ -122,6 +123,7 @@ _REMOVAL_WORDING = re.compile(
 )
 _VOIDING = re.compile(r"\bnull\s+and\s+void\b|\bno\s+further\s+force\b", re.IGNORECASE)
 UNKNOWN_ACTION = "unknown action"
+MALFORMED_PROPOSAL = "malformed proposal"
 NOT_REMOVABLE = "removal is only handled for options, rights and allowances"
 NO_REMOVAL_WORDING = "no deletion or replacement wording in quote"
 NOTHING_NEW = "a replacement must state a new term"
@@ -324,7 +326,8 @@ def build_fact(
             char_end=span[1],
             location=_location_hint(text, span[0]),
         ),
-        note=raw.get("note"),
+        # an optional caveat: one that is not text is left out, and the verified fact is kept
+        note=note if isinstance(note := raw.get("note"), str) else None,
     )
 
 
@@ -370,35 +373,59 @@ class FactExtractor:
         seen: set[tuple[Any, ...]] = set()
         for i in sorted(outcomes):
             outcome = outcomes[i]
-            if not outcome.ok or outcome.value is None:
+            proposals = (
+                outcome.value.get("facts") or []
+                if outcome.ok and outcome.value is not None
+                else None
+            )
+            if not isinstance(
+                proposals, list
+            ):  # failed, or not a list: the window is retried later
                 report.failed_windows += 1
+                report.errors.append(outcome.error or ValueError("`facts` is not a list"))
                 log.warning(
-                    "extraction window %d of %s failed: %s", i, profile.doc_id, outcome.error
+                    "extraction window %d of %s failed: %s",
+                    i,
+                    profile.doc_id,
+                    outcome.error or "`facts` is not a list",
                 )
                 continue
-            for raw in outcome.value.get("facts") or []:
-                if types and isinstance(raw, dict) and raw.get("type") not in set(types):
-                    continue  # not asked for
-                reasons: list[str] = []
-                fact = (
-                    build_fact(raw, profile=profile, text=text, dropped=reasons)
-                    if isinstance(raw, dict)
-                    else None
-                )
-                if fact is None:
-                    reason = reasons[0] if reasons else "unverifiable"
-                    report.dropped.append(reason)
-                    report.rejected.append((reason, raw))
-                    log.info("dropped a fact from %s: %s", profile.doc_id, reason)
-                    continue
-                key = (
-                    fact.type,
-                    fact.action,
-                    fact.value,
-                    fact.effective_from,
-                    fact.span.char_start,
-                )
-                if key not in seen:  # overlapping windows can repeat a fact
-                    seen.add(key)
-                    report.facts.append(fact)
+            for raw in proposals:
+                try:
+                    self._take(raw, profile, text, types, report, seen)
+                except Exception:  # noqa: BLE001 - one bad proposal must not end the run
+                    log.warning(
+                        "a proposal from %s could not be read", profile.doc_id, exc_info=True
+                    )
+                    report.dropped.append(MALFORMED_PROPOSAL)
+                    report.rejected.append((MALFORMED_PROPOSAL, raw))
         return report
+
+    @staticmethod
+    def _take(
+        raw: Any,
+        profile: DocumentProfile,
+        text: str,
+        types: Collection[FactType] | None,
+        report: ExtractionReport,
+        seen: set[tuple[Any, ...]],
+    ) -> None:
+        """Add one proposed fact to the report, as accepted or as rejected."""
+        if types and isinstance(raw, dict) and raw.get("type") not in set(types):
+            return  # not asked for
+        reasons: list[str] = []
+        fact = (
+            build_fact(raw, profile=profile, text=text, dropped=reasons)
+            if isinstance(raw, dict)
+            else None
+        )
+        if fact is None:
+            reason = reasons[0] if reasons else "unverifiable"
+            report.dropped.append(reason)
+            report.rejected.append((reason, raw))
+            log.info("dropped a fact from %s: %s", profile.doc_id, reason)
+            return
+        key = (fact.type, fact.action, fact.value, fact.effective_from, fact.span.char_start)
+        if key not in seen:  # overlapping windows can repeat a fact
+            seen.add(key)
+            report.facts.append(fact)

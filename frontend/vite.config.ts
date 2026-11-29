@@ -12,6 +12,8 @@ export default defineConfig({
       "/documents": api,
       "/health": api,
       "/jobs": api,
+      "/status": api,
+      "/batch": api,
     },
   },
 });

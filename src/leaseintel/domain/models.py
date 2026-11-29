@@ -178,15 +178,54 @@ class Source(BaseModel):
     location: str | None = None
     char_start: int | None = None
     char_end: int | None = None
+    signed_date: date | None = None  # of the quoted document
+
+
+class FactRef(BaseModel):
+    """A fact as listed under "how this was determined"."""
+
+    type: FactType
+    value: str | float | int
+    doc_id: str
+    signed_date: date | None = None
+    effective_from: date | None = None
+    effective_to: date | None = None
+    quote: str
+
+
+class NotFoundReason(StrEnum):
+    """Why an answer is `not_found`, so that a client need not read the sentence to tell."""
+
+    NOT_FOUND = "not_found"  # no matching lease, or no document states the term for that date
+    REMOVED_TERM = "removed_term"  # a later document removed every term asked about
+    NEEDS_DATE = "needs_date"  # the question has an ambiguous date, such as 03/04/2009
+    MULTIPLE_COMPANIES = "multiple_companies"
+    # a quote the answer relies on could not be found in the stored text, so nothing is stated
+    SOURCE_UNAVAILABLE = "source_unavailable"
+    ERROR = "error"  # the answer could not be completed
 
 
 class Answer(BaseModel):
     question_id: str = ""
     answer: str
     as_of_date: date | None = None
+    # the date the facts were resolved for: given, read from the question, or today
+    resolved_as_of: date | None = None
+    headline: str | None = None  # the value alone, formatted; set only when answered
+    # today's date, set only when it was used because no date was given or found in the question
+    assumed_today: date | None = None
+    # set when the question named a time that could not be used, so that today was used instead
+    date_warning: str | None = None
+    # the words of the question when the date was inferred from a month or a year ("in 2009")
+    inferred_date_from: str | None = None
     values: dict[str, Any] = Field(default_factory=dict)
     status: str = "not_found"  # answered | not_found | conflicting
+    reason: NotFoundReason | None = None  # set only when status is not_found
     sources: list[Source] = Field(default_factory=list)
+    facts_used: list[FactRef] = Field(default_factory=list)
+    superseded: list[FactRef] = Field(default_factory=list)  # overridden or removed on that date
+    # passages shown when nothing was found; never evidence for an answer
+    closest_text: list[Source] = Field(default_factory=list)
     notes: str = ""
     lease_id: str | None = None
     error: str | None = None

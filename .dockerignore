@@ -1,0 +1,24 @@
+# What never goes to the Docker build. The patterns for what the image copies matter most:
+# "COPY frontend/ ./" would otherwise lay the host's node_modules (built for the host's system)
+# over the ones just installed in the Linux build stage.
+frontend/node_modules
+frontend/dist
+
+# secrets: the image copies only named folders, but the build context would still hold these
+.env
+.env.*
+!.env.example
+
+# local environments, caches and history
+.git
+.venv
+**/__pycache__
+**/*.egg-info
+.pytest_cache
+.ruff_cache
+data-backups
+
+# state of this machine inside data/, which is otherwise built into the image
+data/state.json
+data/state.tmp
+data/**/*.lock

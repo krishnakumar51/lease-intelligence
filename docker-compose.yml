@@ -9,6 +9,7 @@ services:
     ports: ["8000:8000"]
     volumes:
       - ./data:/app/data   # processed cache and raw filings persist across restarts
+      - ./data-backups:/app/data-backups   # copies made before `process --force`
 
   neo4j:
     image: neo4j:5-community

@@ -29,14 +29,16 @@ class IngestService:
 
     async def ingest_url(self, url: str, doc_id: str | None = None) -> str:
         """Download + clean one document. Idempotent: the same URL is never fetched twice."""
-        existing = self._store.find_by_url(url)
-        if existing:
-            return existing
-        doc_id = doc_id or self._store.next_doc_id()
-        if self._store.has(doc_id):
-            raise ValueError(f"doc_id {doc_id} already used for a different URL")
-        raw = await self._fetcher.fetch(url)
-        self._store.save(doc_id, url, raw, cleaner.clean(raw, url=url))
+        async with self._store.url_lock(url):
+            existing = self._store.find_by_url(url)
+            if existing:
+                return existing
+            doc_id = self._store.reserve_id(doc_id)
+            try:
+                raw = await self._fetcher.fetch(url)
+                self._store.save(doc_id, url, raw, cleaner.clean(raw, url=url))
+            finally:
+                self._store.release_id(doc_id)
         log.info("ingested %s <- %s", doc_id, url)
         return doc_id
 

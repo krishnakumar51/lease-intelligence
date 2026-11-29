@@ -4,19 +4,35 @@ from __future__ import annotations
 
 import hashlib
 import re
+from typing import Any
 
 _WS = re.compile(r"\s+")
 # Some filings carry cp1252 bytes decoded as C1 control characters (U+0093 for a left quote).
 # One character maps to one character, so offsets do not move. Five bytes are undefined in cp1252.
+_CP1252_UNDEFINED = (0x81, 0x8D, 0x8F, 0x90, 0x9D)
 _C1_TO_CP1252 = {
-    i: bytes([i]).decode("cp1252")
-    for i in range(0x80, 0xA0)
-    if i not in (0x81, 0x8D, 0x8F, 0x90, 0x9D)
+    i: bytes([i]).decode("cp1252") for i in range(0x80, 0xA0) if i not in _CP1252_UNDEFINED
 }
+# For output: also drop what has no character, including the U+FFFD left by a failed decode.
+_DISPLAY = {**_C1_TO_CP1252, **dict.fromkeys((*_CP1252_UNDEFINED, 0xFFFD))}
 
 
 def normalize_ws(text: str) -> str:
     return _WS.sub(" ", text).strip()
+
+
+def display_clean(value: Any) -> Any:
+    """`value` as it may be shown: every string in it, at any depth, is display-safe.
+
+    For output only. Verify quotes first: dropping a character can stop a quote from matching.
+    """
+    if isinstance(value, str):
+        return value.translate(_DISPLAY)
+    if isinstance(value, dict):
+        return {key: display_clean(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [display_clean(item) for item in value]
+    return value
 
 
 def readable_quote(quote: str) -> str:

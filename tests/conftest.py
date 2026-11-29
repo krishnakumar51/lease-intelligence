@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -144,7 +145,7 @@ def nve_facts() -> list[Fact]:
 
 @pytest.fixture
 def profiles() -> list[DocumentProfile]:
-    common = {"filer_cik": "724910"}
+    common: dict[str, Any] = {"filer_cik": "724910"}
     return [
         DocumentProfile(
             doc_id="D18",

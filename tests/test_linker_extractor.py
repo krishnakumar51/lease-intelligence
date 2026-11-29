@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from leaseintel.domain.models import DocType
+from leaseintel.domain.models import DocType, FactType
 from leaseintel.extract.extractor import SYSTEM, FactExtractor, build_fact
 from leaseintel.understand.linker import assign_leases
 from leaseintel.understand.profiler import Profiler, heuristic_override
@@ -425,8 +425,60 @@ def test_renewal_value_states_only_what_the_quote_says(profiles):
     }
     fact = build_fact(raw, profile=profiles[1], text=quote)
     assert fact is not None and fact.value == " ".join(quote.split())
-    assert "June 30" not in fact.value and fact.span.quote == quote
+    assert "June 30" not in str(fact.value) and fact.span.quote == quote
 
 
 def test_prompt_describes_actions():
     assert all(word in SYSTEM for word in ('"add"', '"delete"', '"replace_all"'))
+
+
+# --- F04: one malformed proposal must not abort the extraction run --------------------------------
+
+
+class _Proposals:
+    def __init__(self, facts):
+        self._facts = facts
+
+    async def complete_json(self, *, system, user):
+        return {"facts": self._facts}
+
+
+RIGHT = {
+    "type": "termination_right",
+    "value": "Tenant may cancel effective December 31, 2012",
+    "quote": "Tenant may cancel the Lease effective December 31, 2012",
+}
+
+
+@pytest.mark.parametrize("note", [{"why": "x"}, ["a", "b"], 7, True])
+async def test_a_note_that_is_not_text_is_left_out_and_the_fact_kept(profiles, note):
+    proposals = [{**RIGHT, "note": note}]
+    report = await FactExtractor(_Proposals(proposals)).extract(profiles[1], D20_TEXT)
+    assert report.complete and [(f.type.value, f.note) for f in report.facts] == [
+        ("termination_right", None)
+    ]
+
+
+async def test_a_text_note_is_kept(profiles):
+    proposals = [{**RIGHT, "note": "one time only"}]
+    report = await FactExtractor(_Proposals(proposals)).extract(profiles[1], D20_TEXT)
+    assert report.facts[0].note == "one time only"
+
+
+async def test_a_proposal_that_raises_is_rejected_and_the_rest_are_kept(profiles):
+    unhashable = {"type": ["termination_right"], "quote": "x"}  # raises in the type filter
+    proposals = [unhashable, "not an object", RIGHT]
+    report = await FactExtractor(_Proposals(proposals)).extract(
+        profiles[1], D20_TEXT, types={FactType.TERMINATION_RIGHT}
+    )
+    assert report.complete and [f.type for f in report.facts] == [FactType.TERMINATION_RIGHT]
+    assert report.rejected == [
+        ("malformed proposal", unhashable),
+        ("unverifiable", "not an object"),
+    ]
+
+
+@pytest.mark.parametrize("facts", [7, "facts", {"type": "tenant"}])
+async def test_facts_that_are_not_a_list_leave_the_window_to_be_retried(profiles, facts):
+    report = await FactExtractor(_Proposals(facts)).extract(profiles[1], D20_TEXT)
+    assert report.failed_windows == 1 and not report.complete and report.facts == []

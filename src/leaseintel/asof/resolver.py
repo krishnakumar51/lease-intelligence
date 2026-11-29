@@ -41,6 +41,9 @@ class Resolution:
     status: str  # answered | not_found | conflicting
     facts: list[Fact] = field(default_factory=list)  # chosen fact(s)
     alternatives: list[Fact] = field(default_factory=list)  # conflicting candidates
+    removed_by: Fact | None = None  # not_found only because this removal ended the term
+    superseded: list[Fact] = field(default_factory=list)  # in force on the date but overridden
+    rent_coverage: str | None = None  # rent not_found: "gap" | "outside" (None: no rent periods)
     notes: list[str] = field(default_factory=list)
 
 
@@ -110,12 +113,41 @@ def _apply_removals(facts: list[Fact], fact_type: FactType) -> tuple[list[Fact],
     return live, list(dict.fromkeys(notes))
 
 
+def _ending_removal(candidates: list[Fact], eligible: list[Fact], as_of: date) -> Fact | None:
+    """The latest removal in force, unless a term was granted again after it (and has lapsed)."""
+    removals = [f for f in candidates if f.action != FactAction.ADD and f.authoritative]
+    if not removals:
+        return None
+    latest = max(removals, key=_document_date)
+    granted_again = any(
+        f.action == FactAction.ADD and _document_date(latest) < _document_date(f) <= as_of
+        for f in eligible
+    )
+    return None if granted_again else latest
+
+
 def _eligible(facts: Iterable[Fact], fact_type: FactType) -> list[Fact]:
     """Facts allowed to answer at all, judged over the whole lease rather than one date."""
     pool = [f for f in facts if f.type == fact_type]
     if fact_type == FactType.MONTHLY_BASE_RENT:
         return [f for f in pool if f.authoritative and float(f.value) != 0]
     return [f for f in pool if f.authoritative] or pool
+
+
+def _rent_coverage(periods: list[Fact], as_of: date) -> str | None:
+    """Where a date with no rent lies among the lease's rent periods.
+
+    "gap": among documents signed by then, one period ended before the date and another starts
+    after it, so the date is inside the term with rent priced on both sides. "outside": anything
+    else, before the first or after the last period known by then. None: the lease states no
+    rent periods at all.
+    """
+    if not periods:
+        return None
+    known = [f for f in periods if f.signed_date is None or f.signed_date <= as_of]
+    earlier = any(f.effective_to is not None and f.effective_to < as_of for f in known)
+    later = any(f.effective_from is not None and f.effective_from > as_of for f in known)
+    return "gap" if earlier and later else "outside"
 
 
 def _same_value(a: Fact, b: Fact) -> bool:
@@ -125,14 +157,22 @@ def _same_value(a: Fact, b: Fact) -> bool:
 
 
 def resolve(facts: Iterable[Fact], fact_type: FactType, as_of: date) -> Resolution:
-    candidates = [f for f in _eligible(facts, fact_type) if _in_force(f, as_of)]
+    eligible = _eligible(facts, fact_type)
+    candidates = [f for f in eligible if _in_force(f, as_of)]
     if not candidates:
-        return Resolution(status="not_found")
+        is_rent = fact_type == FactType.MONTHLY_BASE_RENT
+        coverage = _rent_coverage(eligible, as_of) if is_rent else None
+        return Resolution(status="not_found", rent_coverage=coverage)
 
     if fact_type in MULTI_VALUED:
         live, notes = _apply_removals(candidates, fact_type)
-        status = "answered" if live else "not_found"
-        return Resolution(status=status, facts=sorted(live, key=_rank), notes=notes)
+        ended = [f for f in candidates if f.action != FactAction.DELETE and f not in live]
+        if live:
+            return Resolution(
+                status="answered", facts=sorted(live, key=_rank), notes=notes, superseded=ended
+            )
+        removed_by = _ending_removal(candidates, eligible, as_of)
+        return Resolution(status="not_found", notes=notes, removed_by=removed_by, superseded=ended)
 
     top_rank = max(_rank(f) for f in candidates)
     top = [f for f in candidates if _rank(f) == top_rank]
@@ -178,4 +218,4 @@ def resolve(facts: Iterable[Fact], fact_type: FactType, as_of: date) -> Resoluti
             + ", ".join(sorted({f.doc_id for f in superseded}))
             + "."
         )
-    return Resolution(status="answered", facts=[winner], notes=notes)
+    return Resolution(status="answered", facts=[winner], notes=notes, superseded=superseded)

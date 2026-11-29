@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import ValidationInfo, field_validator
+from pydantic import Field, ValidationInfo, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _ZERO_WIDTH = dict.fromkeys(map(ord, "\u200b\u200c\u200d\ufeff"))
@@ -36,7 +36,12 @@ class Settings(BaseSettings):
     llm_max_retries: int = 3
     llm_max_concurrency: int = 4
     llm_requests_per_minute: int = 20
-    llm_max_total_calls: int | None = None  # hard spend guard; None = unlimited
+    llm_max_total_calls: int | None = None  # cap on requests, a backstop; None = unlimited
+    # Dollar budget per process; None = no budget. It needs both prices (USD per million tokens).
+    llm_max_budget_usd: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    llm_price_in_per_mtok: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    llm_price_out_per_mtok: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    llm_polish: bool = False  # let the LLM rephrase answers (checked; the draft is the default)
 
     # --- graph -------------------------------------------------------------
     graph_backend: Literal["neo4j", "memory"] = "memory"
@@ -47,8 +52,18 @@ class Settings(BaseSettings):
 
     # --- API ---------------------------------------------------------------
     request_deadline_s: float = 90.0
-    cors_origins: str = "*"
+    cors_origins: str = ""  # comma-separated; empty = same-origin only (no CORS headers)
+    admin_token: str = ""  # X-Admin-Token for POST /documents; empty = adding documents is disabled
+    ask_rate_limit_per_minute: int = 30  # POST /ask per client address; 0 = no limit
+    batch_rate_limit_per_minute: int = 2  # POST /batch (up to 50 questions each); 0 = no limit
     frontend_dir: Path = Path("frontend/dist")  # built React app, served by the API if present
+
+    @field_validator(
+        "llm_max_budget_usd", "llm_price_in_per_mtok", "llm_price_out_per_mtok", mode="before"
+    )
+    @classmethod
+    def _blank_is_unset(cls, v: object) -> object:
+        return None if isinstance(v, str) and not v.strip() else v
 
     @field_validator(
         "llm_base_url",
@@ -59,6 +74,7 @@ class Settings(BaseSettings):
         "neo4j_user",
         "neo4j_password",
         "neo4j_database",
+        "admin_token",
         mode="before",
     )
     @classmethod

@@ -396,3 +396,47 @@ def test_d04_deletes_the_third_amendments_termination_right():
     r, values = _values(facts, date(2011, 8, 2), kind)
     assert (r.status, values) == ("not_found", [])
     assert r.notes == ["D04 removed earlier termination right terms as of 2011-08-02."]
+
+
+# --- why no rent applies: a gap between rent periods, or outside them all --------------------------
+
+
+def _step(doc_id, amount, start, end, signed):
+    kind = FactType.MONTHLY_BASE_RENT
+    return _real(doc_id, kind, amount, f"rent {amount}", 1, start, signed, end)
+
+
+def _schedule():
+    """Two priced periods with April 2025 unpriced between them, then a later amendment's period."""
+    first = date(2024, 1, 1)
+    return [
+        _step("D11", 100.0, date(2024, 4, 15), date(2025, 3, 14), first),
+        _step("D11", 110.0, date(2025, 4, 15), date(2026, 3, 14), first),
+        _step("D30", 150.0, date(2027, 1, 1), date(2027, 12, 31), date(2026, 6, 1)),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("as_of", "coverage"),
+    [
+        (date(2025, 3, 15), "gap"),  # first and last day of the unpriced month
+        (date(2025, 4, 14), "gap"),
+        (date(2024, 2, 1), "outside"),  # signed, but before the first period
+        (date(2023, 1, 1), "outside"),  # before anything was signed
+        (date(2030, 1, 1), "outside"),  # after the last period
+        (date(2026, 4, 1), "outside"),  # the later period is not signed yet: nothing around it
+        (date(2026, 7, 1), "gap"),  # ... and once it is signed, the date lies between two
+    ],
+)
+def test_missing_rent_is_a_gap_only_with_rent_periods_on_both_sides(as_of, coverage):
+    r = resolve(_schedule(), FactType.MONTHLY_BASE_RENT, as_of)
+    assert (r.status, r.rent_coverage) == ("not_found", coverage)
+
+
+def test_rent_coverage_is_only_reported_for_missing_rent():
+    assert resolve(_schedule(), FactType.MONTHLY_BASE_RENT, date(2024, 5, 1)).rent_coverage is None
+    assert resolve([], FactType.MONTHLY_BASE_RENT, date(2024, 5, 1)).rent_coverage is None
+    assert resolve(_schedule(), FactType.SECURITY_DEPOSIT, date(2025, 3, 20)).rent_coverage is None
+    # a cover page or an abated "0" is not a rent period
+    cover = _schedule()[0].model_copy(update={"authoritative": False})
+    assert resolve([cover], FactType.MONTHLY_BASE_RENT, date(2030, 1, 1)).rent_coverage is None

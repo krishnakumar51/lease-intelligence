@@ -1,32 +1,144 @@
-"""Batch evaluation: questions CSV in, one answer per JSONL line out (same shape as /ask)."""
+"""Batch evaluation: questions CSV in, one answer per JSONL line out (same shape as /ask).
+
+Used by `leaseintel eval` and `POST /batch`, so that both read and write the same way. Every row
+gives one line, in order. A row that cannot be used gets a line with an `error`: nothing is
+dropped, and a date that cannot be read is never treated as "no date".
+"""
 
 from __future__ import annotations
 
+import asyncio
 import csv
+import io
 import json
+from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
 from leaseintel.agent.graph import LeaseAgent
-from leaseintel.domain.models import Answer, coerce_date
+from leaseintel.domain.models import Answer, NotFoundReason
 from leaseintel.util.concurrency import run_bounded
+from leaseintel.util.dates import DateError, parse_date_field
+
+COLUMNS = ("question_id", "question", "as_of_date")
+QUESTION_CHARS = (3, 1000)  # the limits of POST /ask
 
 
-def read_questions(csv_path: Path) -> list[tuple[str, str, date | None]]:
-    rows = []
-    with open(csv_path, newline="", encoding="utf-8-sig") as fh:
-        for i, r in enumerate(csv.DictReader(fh), start=1):
-            question = (r.get("question") or "").strip()
-            if not question:
-                continue
-            rows.append(
-                (
-                    (r.get("question_id") or f"Q{i}").strip(),
-                    question,
-                    coerce_date(r.get("as_of_date")),
-                )
-            )
+class BatchFileError(ValueError):
+    """The file as a whole cannot be read as a question list."""
+
+
+@dataclass(frozen=True)
+class QuestionRow:
+    row: int  # 1 for the first row under the header
+    question_id: str
+    question: str
+    as_of_text: str  # as written
+    as_of: date | None = None
+    error: str | None = None
+    inferred_from: str | None = None  # the cell named only a month or a year
+
+
+def parse_questions(text: str) -> list[QuestionRow]:
+    reader = csv.reader(io.StringIO(text, newline=""))
+    try:
+        records = list(reader)
+    except csv.Error as exc:
+        raise BatchFileError(f"not a readable CSV file: {exc}") from exc
+    if not records:
+        raise BatchFileError("the file is empty")
+    header = [name.strip().lower() for name in records[0]]
+    # all three are required: with a misspelt date column every row would be answered for today
+    missing = [name for name in COLUMNS if name not in header]
+    if missing:
+        raise BatchFileError(
+            f"the first line must name the columns {','.join(COLUMNS)}; missing: "
+            f"{', '.join(missing)}"
+        )
+    rows: list[QuestionRow] = []
+    for number, record in enumerate(records[1:], start=1):
+        if not any(cell.strip() for cell in record):
+            continue  # a blank line says nothing
+        cells = {name: cell.strip() for name, cell in zip(header, record, strict=False)}
+        question_id = cells.get("question_id") or f"Q{number}"
+        question = cells.get("question", "")
+        written = cells.get("as_of_date", "")
+        as_of, error, inferred_from = None, None, None
+        if len(record) > len(header):
+            error = "more fields than columns; put a field that contains a comma in double quotes"
+        elif not QUESTION_CHARS[0] <= len(question) <= QUESTION_CHARS[1]:
+            error = f"the question must have {QUESTION_CHARS[0]} to {QUESTION_CHARS[1]} characters"
+        else:
+            try:
+                read = parse_date_field(written)
+            except DateError as exc:
+                error = f"as_of_date: {exc}"
+            else:
+                if read is not None:
+                    as_of, inferred_from = read.day, read.inferred_from
+        rows.append(
+            QuestionRow(number, question_id, question, written, as_of, error, inferred_from)
+        )
+    if not rows:
+        raise BatchFileError("the file has no question rows")
     return rows
+
+
+def _unanswered(row: QuestionRow, error: str, note: str) -> Answer:
+    return Answer(
+        question_id=row.question_id,
+        answer="The system could not answer this question.",
+        as_of_date=row.as_of,
+        status="not_found",
+        reason=NotFoundReason.ERROR,
+        notes=note,
+        error=error,
+    )
+
+
+async def answer_rows(
+    agent: LeaseAgent,
+    rows: Sequence[QuestionRow],
+    *,
+    concurrency: int = 3,
+    per_question_timeout_s: float = 150.0,
+    deadline_s: float | None = None,
+) -> list[Answer]:
+    """One answer per row, in order. A failed question yields a `not_found` line with an `error`
+    field, so one bad question never loses the rest of the run. After `deadline_s` for the whole
+    batch, unfinished rows are reported as timed out."""
+    end = None if deadline_s is None else asyncio.get_running_loop().time() + deadline_s
+
+    async def ask(row: QuestionRow) -> Answer:
+        async with asyncio.timeout_at(end):
+            return await agent.ask(
+                row.question, row.as_of, row.question_id, as_of_inferred_from=row.inferred_from
+            )
+
+    # keyed by position: two rows may share a question_id
+    jobs = {i: (lambda row=row: ask(row)) for i, row in enumerate(rows) if row.error is None}
+    outcomes = await run_bounded(jobs, limit=concurrency, timeout_s=per_question_timeout_s)
+
+    answers: list[Answer] = []
+    for i, row in enumerate(rows):
+        if row.error is not None:
+            answers.append(_unanswered(row, row.error, "invalid row; see `error`"))
+            continue
+        outcome = outcomes[i]
+        if outcome.ok and outcome.value is not None:
+            answers.append(outcome.value)
+        else:
+            error = f"{type(outcome.error).__name__}: {outcome.error}"
+            answers.append(_unanswered(row, error, "system error; see `error`"))
+    return answers
+
+
+def to_jsonl(answers: Sequence[Answer]) -> str:
+    """The output format, defined here only: one answer as JSON on each line."""
+    return "".join(
+        json.dumps(a.model_dump(mode="json"), ensure_ascii=False) + "\n" for a in answers
+    )
 
 
 async def run_batch(
@@ -37,30 +149,10 @@ async def run_batch(
     concurrency: int = 3,
     per_question_timeout_s: float = 150.0,
 ) -> list[Answer]:
-    """Answers keep input order. A failed question yields a `not_found` line with an `error`
-    field, so one bad question never loses the rest of the run."""
-    questions = read_questions(csv_path)
-    jobs = {qid: (lambda q=q, d=d, qid=qid: agent.ask(q, d, qid)) for qid, q, d in questions}
-    outcomes = await run_bounded(jobs, limit=concurrency, timeout_s=per_question_timeout_s)
-
-    answers: list[Answer] = []
-    for qid, _q, d in questions:
-        outcome = outcomes[qid]
-        if outcome.ok and outcome.value is not None:
-            answers.append(outcome.value)
-        else:
-            answers.append(
-                Answer(
-                    question_id=qid,
-                    answer="The system could not answer this question.",
-                    as_of_date=d,
-                    status="not_found",
-                    notes="system error; see `error`",
-                    error=f"{type(outcome.error).__name__}: {outcome.error}",
-                )
-            )
+    rows = parse_questions(csv_path.read_text(encoding="utf-8-sig"))
+    answers = await answer_rows(
+        agent, rows, concurrency=concurrency, per_question_timeout_s=per_question_timeout_s
+    )
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as fh:
-        for a in answers:
-            fh.write(json.dumps(a.model_dump(mode="json"), ensure_ascii=False) + "\n")
+    out_path.write_text(to_jsonl(answers), encoding="utf-8", newline="\n")
     return answers

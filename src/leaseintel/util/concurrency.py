@@ -7,6 +7,8 @@ Every job gets its own deadline; failures are returned as values, not raised.
 from __future__ import annotations
 
 import asyncio
+import time
+from collections import deque
 from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from typing import Generic, TypeVar
@@ -70,3 +72,42 @@ class RateLimiter:
             delay = start - now
         if delay > 0:
             await asyncio.sleep(delay)
+
+
+class SlidingWindowLimiter:
+    """At most `limit` events per `window_s` for each key. In memory and per process; 0 = off."""
+
+    def __init__(
+        self,
+        limit: int,
+        *,
+        window_s: float = 60.0,
+        clock: Callable[[], float] = time.monotonic,
+        max_keys: int = 10_000,
+    ) -> None:
+        self._limit = limit
+        self._window = window_s
+        self._clock = clock
+        self._max_keys = max_keys
+        self._hits: dict[str, deque[float]] = {}
+
+    def __len__(self) -> int:
+        return len(self._hits)
+
+    def retry_after(self, key: str) -> float | None:
+        """Record an event and return None, or return the seconds to wait if it is refused."""
+        if self._limit <= 0:
+            return None
+        now = self._clock()
+        hits = self._hits.pop(key, deque())
+        while hits and now - hits[0] >= self._window:
+            hits.popleft()
+        wait = None
+        if len(hits) >= self._limit:
+            wait = hits[0] + self._window - now
+        else:
+            hits.append(now)
+        self._hits[key] = hits  # re-inserted last, so the first keys are the least recently seen
+        while len(self._hits) > self._max_keys:
+            del self._hits[next(iter(self._hits))]
+        return wait

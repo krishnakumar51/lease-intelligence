@@ -1,191 +1,141 @@
-import { useEffect, useState } from "react";
-import { api, Answer, Lease, Source, TextSlice, TimelineEntry } from "./api";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AboutPage } from "./AboutPage";
+import { api, Lease, Source, Status, TextSlice } from "./api";
+import { AskPage, useConversation } from "./AskPage";
+import { BatchPage, useBatch } from "./BatchPage";
+import { IngestPage, useIngest } from "./IngestPage";
+import { LeasesPage } from "./LeasesPage";
+import { parseHash, Tab, TABS } from "./route";
+import { SourceViewer } from "./SourceViewer";
+import { badgeText } from "./status";
 
-const STATUS_LABEL: Record<Answer["status"], string> = {
-  answered: "Answered",
-  not_found: "Not in the documents",
-  conflicting: "Documents conflict",
+const TAB_LABEL: Record<Tab, string> = {
+  ask: "Ask",
+  leases: "Leases",
+  ingest: "Ingest",
+  batch: "Batch",
+  about: "About",
 };
 
-function CitationViewer({ slice, onClose }: { slice: TextSlice; onClose: () => void }) {
+type NavProps = { tab: Tab; status: Status | null; statusError: string };
+
+export function NavBar({ tab, status, statusError }: NavProps) {
   return (
-    <div className="panel viewer" role="dialog" aria-label={`Source text from ${slice.doc_id}`}>
-      <div className="row">
-        <strong>Source: {slice.doc_id}</strong>
-        {slice.url && (
-          <a href={slice.url} target="_blank" rel="noreferrer">
-            open original filing
-          </a>
-        )}
-        <button onClick={onClose}>Close</button>
+    <header className="topbar">
+      <div className="topbar-inner">
+        <div className="identity">
+          <span className="brand">Lease Intelligence</span>
+          <span className="statusbadge" role="status" title={statusError || undefined}>
+            {status ? badgeText(status) : statusError ? "Status unavailable" : "Loading status…"}
+          </span>
+        </div>
+        <nav aria-label="Main">
+          {TABS.map((t) => (
+            <a key={t} href={`#/${t}`} aria-current={t === tab ? "page" : undefined}>
+              {TAB_LABEL[t]}
+            </a>
+          ))}
+        </nav>
       </div>
-      <pre>
-        {slice.before}
-        <mark>{slice.match}</mark>
-        {slice.after}
-      </pre>
-    </div>
+    </header>
   );
 }
 
-function Citations({ sources, onOpen }: { sources: Source[]; onOpen: (s: Source) => void }) {
-  if (sources.length === 0) return null;
-  return (
-    <ul className="citations">
-      {sources.map((s, i) => (
-        <li key={`${s.doc_id}-${s.char_start}-${i}`}>
-          <button className="link" onClick={() => onOpen(s)}>
-            {s.doc_id}
-            {s.location ? ` · ${s.location}` : ""}
-          </button>
-          <blockquote>{s.quote}</blockquote>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Timeline({ leases }: { leases: Lease[] }) {
-  const [leaseId, setLeaseId] = useState<string>("");
-  const [entries, setEntries] = useState<TimelineEntry[]>([]);
-  const [error, setError] = useState<string>("");
-
+function useRoute() {
+  const [hash, setHash] = useState(() => window.location.hash);
   useEffect(() => {
-    if (!leaseId && leases.length > 0) setLeaseId(leases[0].id);
-  }, [leases, leaseId]);
-
-  useEffect(() => {
-    if (!leaseId) return;
-    setError("");
-    api.timeline(leaseId).then(setEntries).catch((e: Error) => setError(e.message));
-  }, [leaseId]);
-
-  return (
-    <section className="panel">
-      <h2>Lease timeline</h2>
-      <select value={leaseId} onChange={(e) => setLeaseId(e.target.value)} aria-label="Lease">
-        {leases.map((l) => (
-          <option key={l.id} value={l.id}>
-            {l.tenant_names.join(" / ") || l.id} — {l.premises_text || "premises unknown"}
-          </option>
-        ))}
-      </select>
-      {error && <p className="error">{error}</p>}
-      <ol className="timeline">
-        {entries.map((e) => (
-          <li key={e.doc_id}>
-            <div className="row">
-              <strong>{e.title || e.doc_id}</strong>
-              <span className="tag">{e.doc_type.replace("_", " ")}</span>
-              <span className="muted">
-                signed {e.signed_date ?? "?"}
-                {e.effective_date ? ` · effective ${e.effective_date}` : ""}
-              </span>
-            </div>
-            {e.summary && <p>{e.summary}</p>}
-            {e.changes.length > 0 && (
-              <table>
-                <thead>
-                  <tr><th>Term</th><th>Value</th><th>From</th><th>To</th></tr>
-                </thead>
-                <tbody>
-                  {e.changes.map((c, i) => (
-                    <tr key={i} title={c.quote}>
-                      <td>{c.type.replaceAll("_", " ")}</td>
-                      <td>{String(c.value)}</td>
-                      <td>{c.effective_from ?? "—"}</td>
-                      <td>{c.effective_to ?? "—"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
+    const onChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  return parseHash(hash);
 }
+
+type Viewing = { docId: string; slice: TextSlice | null; error: string };
 
 export default function App() {
-  const [question, setQuestion] = useState("");
-  const [asOf, setAsOf] = useState("");
-  const [answer, setAnswer] = useState<Answer | null>(null);
-  const [slice, setSlice] = useState<TextSlice | null>(null);
-  const [leases, setLeases] = useState<Lease[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const route = useRoute();
+  const chat = useConversation(); // here, so that changing tabs keeps the conversation
+  const [status, setStatus] = useState<Status | null>(null);
+  const [statusError, setStatusError] = useState("");
+  const [leases, setLeases] = useState<Lease[] | null>(null); // null: not loaded
+  const [leaseError, setLeaseError] = useState("");
+  const [viewing, setViewing] = useState<Viewing | null>(null);
+  const wanted = useRef<Source | null>(null);
 
-  useEffect(() => {
-    api.leases().then(setLeases).catch((e: Error) => setError(e.message));
+  const loadLeases = useCallback(() => {
+    setLeases(null);
+    setLeaseError("");
+    api.leases().then(setLeases).catch((e: Error) => setLeaseError(e.message));
   }, []);
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    setError("");
-    setSlice(null);
-    try {
-      setAnswer(await api.ask(question, asOf));
-    } catch (err) {
-      setError((err as Error).message);
-    } finally {
-      setBusy(false);
-    }
+  useEffect(loadLeases, [loadLeases]);
+
+  const loadStatus = useCallback(() => {
+    api
+      .status()
+      .then((found) => {
+        setStatus(found);
+        setStatusError("");
+      })
+      .catch((e: Error) => {
+        setStatus(null); // old numbers would look current
+        setStatusError(e.message);
+      });
+  }, []);
+
+  useEffect(loadStatus, [loadStatus]);
+
+  // held here, like the conversation, so that a job or a result survives a change of tab
+  const ingest = useIngest(() => {
+    loadStatus();
+    loadLeases();
+  });
+  const batch = useBatch();
+
+  // a new tab starts at its top; the Ask tab then moves to its newest message
+  useEffect(() => {
+    if (route.tab !== "ask") window.scrollTo(0, 0);
+  }, [route.tab]);
+
+  function openSource(s: Source) {
+    if (s.char_start == null || s.char_end == null) return;
+    wanted.current = s;
+    setViewing({ docId: s.doc_id, slice: null, error: "" });
+    // shown only if this is still the source that was asked for last
+    api
+      .text(s.doc_id, s.char_start, s.char_end)
+      .then((slice) => wanted.current === s && setViewing({ docId: s.doc_id, slice, error: "" }))
+      .catch(
+        (e: Error) =>
+          wanted.current === s && setViewing({ docId: s.doc_id, slice: null, error: e.message }),
+      );
   }
 
-  async function openSource(s: Source) {
-    if (s.char_start == null || s.char_end == null) return;
-    try {
-      setSlice(await api.text(s.doc_id, s.char_start, s.char_end));
-    } catch (err) {
-      setError((err as Error).message);
-    }
+  function closeViewer() {
+    wanted.current = null;
+    setViewing(null);
   }
 
   return (
-    <main>
-      <h1>Lease Intelligence</h1>
-      <p className="muted">Ask what a lease said on any date. Every answer cites the source text.</p>
-
-      <form className="panel" onSubmit={submit}>
-        <label>
-          Question
-          <textarea
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="What was NVE's monthly base rent at its Eden Prairie premises?"
-            rows={2}
-            required
-            minLength={3}
+    <>
+      <NavBar tab={route.tab} status={status} statusError={statusError} />
+      <main className={`page page-${route.tab}`}>
+        {route.tab === "ask" && <AskPage chat={chat} onOpen={openSource} />}
+        {route.tab === "leases" && (
+          <LeasesPage
+            leases={leases}
+            loadError={leaseError}
+            selectedId={route.leaseId}
+            onRetry={loadLeases}
+            onOpen={openSource}
           />
-        </label>
-        <label>
-          As-of date (optional)
-          <input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} />
-        </label>
-        <button type="submit" disabled={busy}>
-          {busy ? "Working…" : "Ask"}
-        </button>
-      </form>
-
-      {error && <p className="error" role="alert">{error}</p>}
-
-      {answer && (
-        <section className="panel">
-          <div className="row">
-            <span className={`badge ${answer.status}`}>{STATUS_LABEL[answer.status]}</span>
-            {answer.as_of_date && <span className="muted">as of {answer.as_of_date}</span>}
-          </div>
-          <p className="answer">{answer.answer}</p>
-          {Object.keys(answer.values).length > 0 && <pre className="values">{JSON.stringify(answer.values, null, 2)}</pre>}
-          {answer.notes && <p className="muted">{answer.notes}</p>}
-          <Citations sources={answer.sources} onOpen={openSource} />
-        </section>
-      )}
-
-      {slice && <CitationViewer slice={slice} onClose={() => setSlice(null)} />}
-      <Timeline leases={leases} />
-    </main>
+        )}
+        {route.tab === "ingest" && <IngestPage ingest={ingest} />}
+        {route.tab === "batch" && <BatchPage batch={batch} />}
+        {route.tab === "about" && <AboutPage />}
+      </main>
+      {viewing && <SourceViewer {...viewing} onClose={closeViewer} />}
+    </>
   );
 }

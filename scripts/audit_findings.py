@@ -25,7 +25,7 @@ from leaseintel.domain.models import MULTI_VALUED, DocType, DocumentProfile, Fac
 from leaseintel.eval.batch import run_batch
 from leaseintel.extract.extractor import FactExtractor
 from leaseintel.graph.memory_store import MemoryGraphStore
-from leaseintel.ingest.fetcher import EdgarFetcher
+from leaseintel.ingest.fetcher import EdgarFetcher, FetchError
 from leaseintel.ingest.service import IngestService
 from leaseintel.ingest.store import DocumentStore
 from leaseintel.llm.client import LLMBudgetExceeded, OpenAICompatClient
@@ -47,21 +47,25 @@ def title(text: str) -> None:
 
 
 async def polish_checks() -> None:
-    title("F01 polish accepts invented text")
+    title("F01 polish and invented text (polish is off by default; this calls it directly)")
+    rent = "As of June 1, 2009, the monthly base rent was $11,571.08."
     for label, draft, reply in (
         (
-            "draft with no number",
+            "fake landlord",
             "As of today, the landlord was Liberty Property.",
             "The landlord is Acme Holdings LLC.",
         ),
         (
-            "extra false claim",
-            "As of June 1, 2009, the monthly base rent was $11,571.08.",
-            "As of June 1, 2009, the monthly base rent was $11,571.08. All rent has been waived "
-            "and the landlord owes NVE a $500,000 refund.",
+            "fake refund",
+            rent,
+            rent + " All rent has been waived and the landlord owes NVE a $500,000 refund.",
         ),
+        ("known gap: ordinary words only", rent, rent[:-1] + ", and all rent has been waived."),
+        ("known gap: negation", rent, rent.replace("was $", "was not $")),
+        ("known gap: evidence value misused", rent, rent + " This ends January 1, 2009."),
     ):
-        out = await compose.polish(FakeLLM({"answer": reply}), question="q", draft=draft, quotes=[])
+        quotes = ["01/01/09-12/31/09 | $6.50 | $11,571.08"]
+        out = await compose.polish(FakeLLM({"answer": reply}), draft=draft, quotes=quotes)
         print(f"{label}: accepted={out == reply}\n   returned: {out}")
 
 
@@ -133,7 +137,7 @@ async def bad_note_check() -> None:
 
 
 async def ingest_checks() -> None:
-    title("F05 two concurrent 'add document' calls get the same doc_id")
+    title("F05 two concurrent add-document calls")
 
     class SlowFetcher:
         async def fetch(self, url: str) -> bytes:
@@ -161,8 +165,11 @@ async def ingest_checks() -> None:
 
     client = httpx.AsyncClient(transport=httpx.MockTransport(handler), follow_redirects=True)
     fetcher = EdgarFetcher(user_agent="audit audit@example.com", client=client)
-    body = await fetcher.fetch("https://www.sec.gov/redirect")
-    print(f"requests={seen}\n   returned={body!r}")
+    try:
+        body = await fetcher.fetch("https://www.sec.gov/redirect")
+        print(f"requests={seen}\n   returned={body!r}")
+    except FetchError as exc:
+        print(f"requests={seen}\n   {type(exc).__name__}: {exc}")
 
 
 async def data_checks() -> None:
@@ -255,8 +262,16 @@ def api_checks() -> None:
         llm_api_key="",
         sec_user_agent="",
         llm_base_url="https://api.invalid/v1",
+        admin_token="audit-admin-token",
+        ask_rate_limit_per_minute=8,
     )
     with TestClient(create_app(build_container(settings))) as client:
+        for label, headers in (("no token", {}), ("wrong token", {"X-Admin-Token": "guess"})):
+            r = client.post(
+                "/documents", json={"url": "https://www.sec.gov/x.htm"}, headers=headers
+            )
+            print(r.status_code, label, r.json())
+        client.headers["X-Admin-Token"] = "audit-admin-token"
         for url in (
             "http://www.sec.gov/x.htm",
             "https://evil.example/x.htm",
@@ -288,6 +303,12 @@ def api_checks() -> None:
             r.status_code,
             "100000-character question_id accepted, echoed length",
             len(r.json().get("question_id", "")),
+        )
+        codes = [client.post("/ask", json={"question": "What is the rent?"}) for _ in range(9)]
+        refused = [r for r in codes if r.status_code == 429]
+        print(
+            f"rate limit 8/min, after earlier /ask calls: {len(refused)} of 9 refused,",
+            f"Retry-After={refused[0].headers['retry-after'] if refused else None}",
         )
         r = client.options(
             "/documents",

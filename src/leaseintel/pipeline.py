@@ -8,11 +8,15 @@ into the right lease without a rebuild).
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
+import shutil
 from collections.abc import Collection
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from leaseintel.domain.models import DocType, DocumentProfile, Fact, FactType
 from leaseintel.extract.extractor import ExtractionReport, FactExtractor
@@ -36,6 +40,25 @@ class ProcessReport:
     incomplete: list[str] = field(default_factory=list)  # extraction windows failed; will retry
     failed: dict[str, str] = field(default_factory=dict)
     dropped_facts: int = 0
+    backup: str | None = None  # where data/ was copied before a forced run
+    causes: dict[str, BaseException] = field(default_factory=dict)  # why failed or incomplete
+
+
+class MissingTextError(RuntimeError):
+    """The graph load was refused, and the graph left as it was: lease texts are missing."""
+
+    def __init__(self, doc_ids: list[str]) -> None:
+        self.doc_ids = doc_ids
+        super().__init__(
+            "The graph was NOT changed. The text file (data/text/<id>.txt) is missing or "
+            f"unreadable for these lease documents: {', '.join(doc_ids)}. Loading without them "
+            "could give out-of-date answers. Restore the files from version control or a backup, "
+            "then try again."
+        )
+
+
+class LLMRequired(RuntimeError):
+    """A step that reads documents was asked for and no language model is configured."""
 
 
 class Pipeline:
@@ -54,6 +77,9 @@ class Pipeline:
         self._facts_dir = store.root / "facts"
         self._profiles_dir.mkdir(parents=True, exist_ok=True)
         self._facts_dir.mkdir(parents=True, exist_ok=True)
+        self._process_lock = asyncio.Lock()
+        # proposals rejected by extractions of this process; the cache does not keep them
+        self._rejections: dict[str, list[tuple[str, Any]]] = {}
 
     # --- cache -------------------------------------------------------------
     def load_profiles(self) -> list[DocumentProfile]:
@@ -68,11 +94,67 @@ class Pipeline:
             facts.extend(Fact.model_validate(x) for x in json.loads(p.read_text(encoding="utf-8")))
         return facts
 
+    def is_processed(self, doc_id: str) -> bool:
+        """Nothing is left to read: a profile and, for a lease document, its facts are cached."""
+        path = self._profiles_dir / f"{doc_id}.json"
+        if not path.exists():
+            return False
+        profile = DocumentProfile.model_validate_json(path.read_text(encoding="utf-8"))
+        return not profile.relevant or (self._facts_dir / f"{doc_id}.json").exists()
+
+    def profile_of(self, doc_id: str) -> DocumentProfile | None:
+        """The cached profile, with `duplicate_of` set as it is in the graph."""
+        profiles = self.load_profiles()
+        self._mark_duplicates(profiles)
+        return next((p for p in profiles if p.doc_id == doc_id), None)
+
+    def rejections(self, doc_id: str) -> list[tuple[str, Any]] | None:
+        """(reason, proposal) pairs, or None if this process did not extract the document."""
+        return self._rejections.get(doc_id)
+
+    def _readable(self, doc_id: str) -> bool:
+        try:
+            self._store.text(doc_id)
+        except (OSError, UnicodeDecodeError):
+            return False
+        return True
+
+    async def check_texts(self) -> None:
+        """Raise MissingTextError if any lease document lacks a readable text file.
+
+        Lease documents are those of the cache and those already in the graph: on a host that
+        lost an added filing, its profile is gone with its text, and only the graph knows it.
+        Reads only.
+        """
+        needed = set(assign_leases(self.load_profiles()).doc_to_lease)
+        needed.update(d for lease in await self._graph.list_leases() for d in lease.doc_ids)
+        missing = sorted(d for d in needed if not self._readable(d))
+        if missing:
+            raise MissingTextError(missing)
+
     # --- stages ------------------------------------------------------------
+    def backup_data(self) -> Path:
+        """Copy the whole data directory to data-backups/<name>-<UTC time>, beside it."""
+        root = self._store.root.resolve()
+        stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M%S-%f")
+        target = root.parent / "data-backups" / f"{root.name}-{stamp}Z"
+        shutil.copytree(root, target, ignore=shutil.ignore_patterns("*.lock"))
+        return target
+
     async def process(self, *, force: bool = False) -> ProcessReport:
+        """Runs one at a time: a second call waits, then finds the first one's results cached."""
         if self._profiler is None or self._extractor is None:
-            raise RuntimeError("An LLM is required to process documents. Set LLM_API_KEY in .env.")
+            raise LLMRequired("An LLM is required to process documents. Set LLM_API_KEY in .env.")
+        async with self._process_lock:
+            return await self._process(force)
+
+    async def _process(self, force: bool) -> ProcessReport:
+        assert self._extractor is not None
         report = ProcessReport()
+        await self.check_texts()  # before any model request: the load at the end would be refused
+        if force:  # if the copy fails, this raises before anything is overwritten
+            report.backup = str(self.backup_data())
+            log.warning("forced run: data backed up to %s", report.backup)
         doc_ids = self._store.doc_ids()
 
         todo = [d for d in doc_ids if force or not (self._profiles_dir / f"{d}.json").exists()]
@@ -82,6 +164,8 @@ class Pipeline:
                 report.profiled.append(doc_id)
             else:
                 report.failed[doc_id] = f"profile: {type(outcome.error).__name__}: {outcome.error}"
+                if outcome.error is not None:
+                    report.causes[doc_id] = outcome.error
 
         profiles = {p.doc_id: p for p in self.load_profiles()}
         todo_x = [
@@ -92,6 +176,7 @@ class Pipeline:
         for doc_id in todo_x:
             result = await self._extractor.extract(profiles[doc_id], self._store.text(doc_id))
             report.dropped_facts += len(result.dropped)
+            self._rejections[doc_id] = result.rejected
             if result.complete:
                 (self._facts_dir / f"{doc_id}.json").write_text(
                     json.dumps(
@@ -104,6 +189,7 @@ class Pipeline:
                 report.extracted.append(doc_id)
             else:
                 report.incomplete.append(doc_id)  # not cached -> retried next run
+                report.causes[doc_id] = result.errors[0]
 
         link = await self.sync_graph()
         report.excluded, report.unlinked = link.excluded, link.unlinked
@@ -150,14 +236,19 @@ class Pipeline:
         """The first doc_id with a given text is the primary; later copies point to it."""
         primary: dict[tuple[str | None, str], str] = {}
         for p in sorted(profiles, key=lambda p: p.doc_id):
-            if not p.relevant:
-                continue
+            if not p.relevant or not self._readable(p.doc_id):
+                continue  # only `profile_of` gets here with such a document; a load is refused
             key = (p.filer_cik, body_fingerprint(self._store.text(p.doc_id)))
             first = primary.setdefault(key, p.doc_id)
             p.duplicate_of = None if first == p.doc_id else first
 
     async def sync_graph(self):  # noqa: ANN201
-        """Load cached profiles + facts into the graph (deterministic, idempotent)."""
+        """Load cached profiles + facts into the graph (deterministic, idempotent).
+
+        All or nothing: with any lease text missing it raises MissingTextError before writing, as
+        a load without one document's terms would present older terms as current.
+        """
+        await self.check_texts()
         profiles = self.load_profiles()
         self._mark_duplicates(profiles)
         link = assign_leases(profiles)
@@ -183,6 +274,7 @@ class Pipeline:
                 amends_edges=link.amends_edges,
             )
         )
+        self._store.mark_synced()  # only after the graph accepted the load
         log.info("graph synced: %d leases, %d facts", len(link.leases), len(facts))
         return link
 

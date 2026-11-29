@@ -1,5 +1,6 @@
 # Stage 1: build the React UI
-FROM node:20-alpine AS ui
+# the same Node line as in .github/workflows/ci.yml
+FROM node:22-alpine AS ui
 WORKDIR /ui
 COPY frontend/package.json frontend/package-lock.json* ./
 RUN npm install --no-audit --no-fund

@@ -63,6 +63,9 @@ def _build_llm(s: Settings) -> OpenAICompatClient | None:
         max_concurrency=s.llm_max_concurrency,
         requests_per_minute=s.llm_requests_per_minute,
         max_total_calls=s.llm_max_total_calls,
+        max_budget_usd=s.llm_max_budget_usd,
+        price_in_per_mtok=s.llm_price_in_per_mtok,
+        price_out_per_mtok=s.llm_price_out_per_mtok,
     )
 
 
@@ -87,7 +90,13 @@ def build_container(settings: Settings) -> Container:
         FactExtractor(llm) if llm else None,
     )
     agent = LeaseAgent(
-        AgentDeps(graph=graph, load_text=store.text, retriever=TextRetriever(store.text), llm=llm),
+        AgentDeps(
+            graph=graph,
+            load_text=store.text,
+            retriever=TextRetriever(store.text),
+            llm=llm,
+            polish=settings.llm_polish,
+        ),
         deadline_s=settings.request_deadline_s,
     )
     container = Container(settings, store, graph, llm, pipeline, agent)

@@ -8,11 +8,21 @@ __pycache__/
 node_modules/
 frontend/dist/
 out/
+data/
+examples/
 # data/ is intentionally NOT ignored: the processed cache (public SEC filings, profiles, facts)
 # lets the deployed app start without calling SEC or an LLM.
+
+# copies made before `process --force`, and id reservations of ingests in progress
+data-backups/
+data/**/*.lock
+# when this machine last loaded the graph; rewritten by every load
+data/state.json
+data/state.tmp
 
 # other local env files, logs and run outputs
 .env.*
 !.env.example
 *.log
 /*.jsonl
+docs

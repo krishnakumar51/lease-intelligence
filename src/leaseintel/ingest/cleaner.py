@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, FeatureNotFound
 from bs4.element import NavigableString
 
 CLEANER_VERSION = "1"
@@ -26,8 +26,28 @@ def _cell_text(cell) -> str:  # noqa: ANN001 - bs4 type
     return re.sub(r"\s+", " ", cell.get_text(" ")).strip()
 
 
+def _parse_html(html: str) -> BeautifulSoup:
+    """Parse with lxml, and only lxml.
+
+    Stored citation offsets index text that this parser produced. Python's built-in "html.parser"
+    gives different text for most filings in data/, so it is not a fallback. bs4 hides a failed lxml
+    import (here: Windows Smart App Control blocking one of its files) and only says the parser was
+    not found, so the real reason is looked up and raised.
+    """
+    try:
+        return BeautifulSoup(html, "lxml")
+    except FeatureNotFound as missing:
+        try:
+            import lxml.etree  # noqa: F401 - imported only to learn why it failed
+        except ImportError as why:
+            raise RuntimeError(f"lxml, the HTML parser, could not be loaded: {why}") from why
+        raise RuntimeError(
+            "lxml failed to load earlier in this process, though it loads now; run it again"
+        ) from missing
+
+
 def _html_to_text(html: str) -> str:
-    soup = BeautifulSoup(html, "lxml")
+    soup = _parse_html(html)
     for tag in soup(["script", "style", "head"]):
         tag.decompose()
     # Inner tables first so nested tables flatten cleanly. Each row becomes one line,
